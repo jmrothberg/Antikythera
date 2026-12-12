@@ -8,11 +8,11 @@
 
 **Share the live model** with the Share button at the top of the viewer or copy <https://jmrothberg.github.io/Antikythera/Antikythera.html#case>. It opens directly on the exposed front dial.
 
-**[Jonathan Rothberg's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [▶ Inside the movement · 50 seconds](https://jmrothberg.github.io/Antikythera/Social/Watch-movement.mp4) · [English captions](Social/Watch-movement.srt) · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
+**[Jonathan Rothberg's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [▶ Previous movement · 50-second film](https://jmrothberg.github.io/Antikythera/Social/Watch-movement.mp4) · [English captions](Social/Watch-movement.srt) · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
 
 Copyright 2026 JMR Enterprises, all rights reserved.
 
-Open **Jewels** to inspect the running train, **Balance** to lift the cap jewel, or **Assembly** to separate the case. **Gear fit** compares two center-distance errors at a fixed tooth phase. This is an unbuilt design study. [Earlier crown tour](https://jmrothberg.github.io/Antikythera/Social/Watch-functions.mp4)
+**Movement 03** uses the 6 mm crown and revised bearing seats. Inspect **Ratchet**, **Stem section**, **Lunar pin**, **Plate bearings** and **Spiral keeper**. Open **Jewels** to inspect the running train, **Balance** to lift the cap jewel, or **Assembly** to separate the case. **Gear fit** compares two center-distance errors at a fixed tooth phase. This is an unbuilt design study. [Earlier crown tour](https://jmrothberg.github.io/Antikythera/Social/Watch-functions.mp4)
 
 [![Jonathan Rothberg's Antikythera Watch — open the interactive 3D prototype](Social/Watch-JMR-2026.jpg)](https://jmrothberg.github.io/Antikythera/Watch.html)
 
