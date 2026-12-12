@@ -47,12 +47,15 @@ npm ci --prefix Tools
 bash Tools/viewers.sh
 node Tools/test.cjs
 node Tools/case-test.cjs
+node Tools/front-preview.cjs
 python Tools/templates.py
 python Tools/research.py
 python Tools/pdfcheck.py Workshop Templates Research
 ```
 
-The headless browser checks expect Chrome at its standard macOS path. The case test checks both editions, four PDF paths, five inscription panels, mobile sizing, the year 11 repeat the default open view, switching the case on each face, a half-turn drag and the single-turn control. It captures the case images for page 9 of the research report and page 12 of Workshop. It captures the views used in the reports. The document source uses Arial, Georgia and Courier New from the local macOS supplemental fonts. The final check uses pdftoppm. The comparison script and documentation are development tools. No such dependencies are needed to run the HTML.
+The web editions use separate geometry (`mechanism.js`) and a shared renderer (`viewer.js`) so link previews can read the small HTML page. Both editions also build a self-contained `Antikythera-offline.html`. The preview script captures the front view, its social image and the app icon directly from the renderer.
+
+The headless browser checks expect Chrome at its standard macOS path. The case test checks both editions, four PDF paths, five inscription panels, mobile sizing, the year 11 repeat, the shared front view, the default open view, switching the case on each face, a half-turn drag and the single-turn control. It captures the case images for page 9 of the research report and page 12 of Workshop. The document source uses Arial, Georgia and Courier New from the local macOS supplemental fonts. The final check uses pdftoppm. The comparison script and documentation are development tools. No such dependencies are needed to run the HTML.
 
 ## Reading the outputs
 

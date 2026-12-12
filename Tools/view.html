@@ -1,15 +1,28 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jonathan Rothberg's 2026 Antikythera</title>
-<meta name="description" content="Turn the hand-driven Antikythera reconstruction. Explore 41 gears, Greek inscriptions, X-rays and two printable models.">
-<meta property="og:title" content="Jonathan Rothberg's 2026 Antikythera">
-<meta property="og:description" content="Turn the copper knob to follow the Sun, Moon and eclipse cycles. Explore the evidence and print your own reconstruction.">
+<meta name="description" content="Turn the copper knob and watch 41 gears trace the Sun, Moon and eclipse cycles in an interactive 3D reconstruction.">
+<link rel="canonical" href="https://jmrothberg.github.io/Antikythera/Antikythera.html">
+<meta property="og:url" content="https://jmrothberg.github.io/Antikythera/Antikythera.html">
+<meta property="og:title" content="Jonathan Rothberg’s 2026 Antikythera">
+<meta property="og:description" content="Turn the copper knob and watch 41 gears trace the Sun, Moon and eclipse cycles. Explore the working 3D model.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The reconstructed front dial and copper drive of Jonathan Rothberg’s 2026 Antikythera">
+<meta property="og:site_name" content="Interactive 3D Antikythera">
+<meta property="og:image" content="https://jmrothberg.github.io/Antikythera/Social/front-2026.jpg">
+<meta property="og:image:secure_url" content="https://jmrothberg.github.io/Antikythera/Social/front-2026.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The bronze gears, copper knob and black and gold zodiac dial of the exposed Antikythera mechanism seen at an angle.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.jpg">
-
+<meta name="twitter:title" content="Jonathan Rothberg’s 2026 Antikythera">
+<meta name="twitter:description" content="Turn the copper knob and explore a working 3D reconstruction with 41 gears.">
+<meta name="twitter:image" content="https://jmrothberg.github.io/Antikythera/Social/front-2026.jpg">
+<meta name="twitter:image:alt" content="Angled close-up of the exposed front dial and gears.">
+<link rel="icon" type="image/png" sizes="256x256" href="https://jmrothberg.github.io/Antikythera/Social/dial-icon.png">
+<link rel="apple-touch-icon" href="https://jmrothberg.github.io/Antikythera/Social/dial-icon.png">
+<meta name="theme-color" content="#0b151c">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b151c;color:#e2e5dc;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;--br:#314046;--gold:#efc689;--sub:#a4b4b7;--teal:#8ed3cb}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--br);border-radius:6px;background:#18262d;padding:9px 13px;white-space:nowrap}button:hover,select:hover{background:#2a3a40;color:white}button.on,#play{background:var(--gold);color:#17232a;border-color:var(--gold)}main{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr) 324px}header,footer,nav,.line,.bar{display:flex;align-items:center;gap:9px}header{grid-column:1/-1;border-bottom:1px solid var(--br);padding:15px 22px;gap:18px}h1,h2,h3,p{margin:0}h1{font:clamp(18px,1.75vw,27px) Georgia;letter-spacing:-1px;color:#f1dec0}header small,.cap,h3{font-size:10px;color:var(--sub);letter-spacing:2px;text-transform:uppercase;font-weight:600}header small{display:block;margin-top:4px;font-size:9px}nav{margin:auto;flex-wrap:wrap;gap:5px}nav button{background:transparent;border-color:transparent;font-size:13px;color:#c1cccc}#space{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 43%,#25383f 0%,#14242d 46%,#0a141c 90%);overflow:hidden}#space canvas{display:block;width:100%;height:100%;touch-action:none}aside{background:#101c23;border-left:1px solid var(--br);overflow:auto;padding:0 19px}section{padding:17px 0;border-bottom:1px solid var(--br)}section:last-child{border:none}.line{justify-content:space-between;line-height:1.8}.line b,output{font-variant-numeric:tabular-nums;font-weight:500;color:var(--gold)}h3{margin:0 0 11px;color:var(--teal)}h2{font:23px Georgia;color:#f4e0bb;margin-bottom:6px}p{line-height:1.45;font-size:13px;color:var(--sub);margin:6px 0}#card{border-left:2px solid var(--gold);padding:0 0 0 12px;margin-top:10px}#part{width:100%;font-size:13px}input[type=range],input[type=checkbox]{accent-color:#d7b478;cursor:pointer}input[type=range]{height:14px;width:100%;margin:0}footer{border-top:1px solid var(--br);grid-column:1/-1;padding:15px 22px;background:#101b21;gap:15px}#time{flex:1;min-width:80px}#year{font:22px Georgia;min-width:94px}#play{min-width:78px}#overlay{position:absolute;top:16px;left:18px;pointer-events:none;font-size:11px;color:var(--sub);letter-spacing:1.5px}#tools{position:absolute;bottom:14px;left:14px;display:flex;gap:5px}#tools button{background:#14222dea;font-size:12px}#tools button.on{color:#f1c78a;border-color:#c49d65}#tools button:hover{background:#35494f}.options{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.options label{display:flex;align-items:center;font-size:13px;gap:3px}.muted{font-size:12px;color:var(--sub)}.bar{margin-top:10px}#ring{font-size:13px;padding:6px}dialog{color:#dfe9e3;background:#0f1a21;border:1px solid var(--br);border-radius:12px;max-width:min(1000px,95vw);padding:22px;max-height:96vh}dialog::backdrop{background:#000b}#photo{display:block;width:100%;height:61vh;object-fit:contain;cursor:zoom-in;background:#05090c;margin:12px 0}#photo.zoom{height:auto;cursor:zoom-out}#status{position:absolute;left:45%;top:40%;color:var(--gold)}.compact{font-size:12px}#gearhint{color:var(--sub);font-size:11px;position:absolute;bottom:21px;right:18px;pointer-events:none}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.gold{color:var(--gold)}#phase{height:32px;width:32px;border-radius:50%;border:1px solid #b5a77c;display:block}#month{font-size:12px}#eclipse{color:var(--teal)}#lab{cursor:pointer}#lab:hover{color:white}
 @media(max-width:1230px){header{gap:6px;padding:10px}nav button{padding:7px}header small,#gearhint{display:none}main{grid-template-columns:minmax(0,1fr) 285px}footer{gap:6px;padding:10px}button,select{padding:7px}h1{font-size:19px}}
@@ -60,15 +73,27 @@ header h1{font-size:clamp(20px,1.76vw,29px);line-height:1.13}
 @media(max-width:800px){#inscriptions .reading{grid-template-columns:64px minmax(0,1fr)}.reading span:last-child{grid-column:2}#inscriptions .line h2{font-size:20px}}
 @media(max-width:550px){#title h1{font-size:17px}#title button,#views button,#drivebar button{padding:6px 5px;font-size:11.5px}#views button{padding:7px 3px}#covers{gap:3px}#covers span{font-size:11px}#case svg{display:none}#caseFlag{font-size:9px}header{padding:8px 9px;gap:6px}#driveinfo{font-size:11px;line-height:1.25}#inscriptions .line{top:-12px}#tools{bottom:9px}#overlay{top:10px;left:12px}#tools button{font-size:11px;padding:7px 8px}#guide{bottom:9px;right:8px;max-width:55%;font-size:11px;padding:5px}#labelknob{padding:4px 6px}#evidence{font-size:0!important}#evidence:before{content:'X-rays';font-size:11.5px}}
 @media(max-width:376px){#title button,#views button,#covers button,#drivebar button{font-size:10.5px;padding:6px 3px}#covers span{font-size:10px}#title{gap:3px}#views{gap:0}#views button{font-size:10px;padding:7px 2px}#driveinfo{font-size:10.5px}#title h1{font-size:16px}}
-</style>
+#title #share{display:inline-flex;gap:6px;align-items:center;color:var(--teal);border-color:#417473}
+#share svg{width:16px;height:16px;flex:none}
+#shareStatus:not(:empty){position:fixed;z-index:12;left:50%;transform:translateX(-50%);top:18px;padding:12px 18px;background:#c7ece3;color:#0b222a;border-radius:8px;box-shadow:0 3px 24px #0008}
+@media(max-width:1150px){#share span{display:none}}
+@media(max-width:1000px){
+ #title{grid-template-columns:minmax(0,1fr) auto auto auto}
+ #title h1{grid-column:1/3}#share{grid-row:1;grid-column:4}#case{grid-row:1;grid-column:3}
+ #covers{grid-row:2;grid-column:1/3}#read{grid-row:2;grid-column:3}#evidence{grid-row:2;grid-column:4}
+ #title #share{justify-content:center}#title #share svg{height:14px;width:15px}
+}
+@media(max-width:550px){#overlay{padding:4px 7px;background:#0d1a21d9;border-radius:3px;left:8px;top:8px}}
+</style></head><body>
 <main>
 <header><div id="title"><h1>Jonathan Rothberg's 2026 Antikythera</h1>
 <button id="case" aria-pressed="false" title="Add or remove the estimated wooden enclosure"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 10 1 18 5 18 15 10 19 2 15Z M2 5 10 9 18 5 M10 9V19"/></svg>Case <span id="caseFlag">Off</span></button>
 <div id="covers" role="group" aria-label="Bronze covers"><span>Covers</span><button data-lid="open" aria-pressed="true">Off</button><button data-lid="beside" aria-pressed="false">Beside</button><button data-lid="closed" aria-pressed="false">Closed</button></div>
-<button id="read" aria-haspopup="dialog">Inscriptions</button><button id="evidence" aria-label="X-ray archive">X-ray archive ↗</button></div>
+<button id="read" aria-haspopup="dialog">Inscriptions</button><button id="evidence" aria-label="X-ray archive">X-ray archive ↗</button>
+<button id="share" aria-label="Share the 3D model" title="Share the interactive front view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V1.8m-4 4 4-4 4 4M6 8H3v10h14V8h-3"/></svg><span>Share</span></button></div>
 <nav id="views"><button data-v="train">Gear train</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="lunar">Pin &amp; slot</button><button data-v="explode">Exploded</button><button data-v="all">Assembly</button></nav>
 <div id="drivebar"><span id="driveinfo">Hand powered · No spring</span><button id="drive" aria-pressed="false">Show knob</button><button id="turn" title="Simulate one clockwise turn of the front knob">↻ 1 turn</button></div></header>
-<div id="space"><div id="status">Loading the instrument…</div><div id="overlay"></div><div id="tools"><button id="resetView">Fit</button><button id="zoomIn">＋</button><button id="zoomOut">−</button></div><div id="labelknob" hidden>↻ Drag knob</div><div id="guide">Drag clockwise to advance<br><span id="guideTurns">0.000 turns</span></div><div id="gearhint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part</div></div>
+<div id="space"><div id="status" role="status">Loading the instrument…</div><div id="overlay"></div><div id="tools"><button id="resetView">Fit</button><button id="zoomIn">＋</button><button id="zoomOut">−</button></div><div id="labelknob" hidden>↻ Drag knob</div><div id="guide">Drag clockwise to advance<br><span id="guideTurns">0.000 turns</span></div><div id="gearhint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part</div></div>
 <aside><section><div class="line"><h3>Manual drive</h3><output id="turns">0.000 turns</output></div><p id="handNote">Turn the copper center knob clockwise from the front. Play simulates turning it by hand.</p></section><section><div class="line"><h3>Dial readings</h3><canvas width=88 height=88 id=phase></canvas></div>
 <div id="values"></div><p id="month"></p><p id="eclipse"></p></section>
 <section><h3>Part inspector</h3><select id="part" aria-label="Selected component"></select><div id="card"></div><div id="layers"><button id="frame" title="Show the supporting frame">Frame</button><button id="faces">Dials</button><button id="solo">Isolate</button></div></section>
@@ -82,6 +107,7 @@ header h1{font-size:clamp(20px,1.76vw,29px);line-height:1.13}
 <input type=range min=0 max=76 step=0.00001 id=time value=0 aria-label="Model years">
 <button id="back">− Month</button><button id="next">+ Month</button><button id="more">+ Year</button></footer>
 </main>
+<div id="shareStatus" role="status"></div>
 <dialog id="inscriptions" aria-labelledby="readtitle">
 <div class="line"><h2 id="readtitle">Reading the bronze</h2><button id="closeRead">Close ✕</button></div>
 <p class="intro">The surviving fragments suggest a wooden box roughly 33 × 18 cm and over 8 cm deep. The viewer fits that outline to the enlarged model. Full-height removable covers are one possibility. Their attachments remain unknown.</p>
@@ -91,4 +117,4 @@ header h1{font-size:clamp(20px,1.76vw,29px);line-height:1.13}
 <dialog id="gallery"><div class=line><h2>Fragment A &nbsp; / &nbsp; Scan 6</h2><button id=close>Close ✕</button></div>
 <div class="bar"><button id=prevImg>←</button><select id=images></select><button id=nextImg>→</button><span class=muted>Click image to enlarge</span></div>
 <img id=photo><p id=caption></p><p class=compact>X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005. Equipment loaned by X-Tek Systems Ltd (now owned by Nikon Metrology) was used to collect the data. <a href="https://doi.org/10.7910/DVN/UCXZWU" target="_blank">Pakzad et al. / Harvard Dataverse ↗</a></p></dialog>
-<script>/*DATA*/</script><script>/*MAIN*/</script></html>
+<script>/*DATA*/</script><script>/*MAIN*/</script></body></html>

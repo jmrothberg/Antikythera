@@ -97,5 +97,5 @@ para('The box follows that outline at about 1.93 times the reference size to fit
 para('The lettering is enlarged and arranged to make selected passages legible. Brackets enclose supplied Greek letters. Dots below letters mark uncertain readings. Dotted rows show gaps or omissions without estimating their extent. The English glosses are brief interpretations.')
 link('2016 critical edition   /   IAM 1, 3, 4, 5 and 6','https://archive.nyu.edu/handle/2451/71597')
 link('Case dimensions, textual apparatus and project decisions','https://github.com/jmrothberg/Antikythera/blob/main/CASE.md')
-link('Open the model in its case','https://jmrothberg.github.io/Antikythera/Antikythera.html#case')
+link('Open the model in its case','https://jmrothberg.github.io/Antikythera/Antikythera.html#enclosed')
 end()

@@ -153,7 +153,7 @@ let carrierFocus=0,enclosure=null,cased=false,backSide=false,lid='open',turning=
 const caseViews=['front','rear','all','drive']
 const presets={
  train:[-13,-42,43,515,222,890,690,490,'e3','01   /   41 WHEELS'],
- front:[-7,-51,37,0,0,-1000,773,424,'Input','02   /   SUN & MOON'],
+ front:[-24,6,18,-420,438,-1000,360,379,'Input','02   /   SUN & MOON'],
  rear:[-7,-51,37,0,0,1000,773,424,'SpiralG','03   /   CYCLE DIALS'],
  lunar:[28,-40,76,255,-330,1000,151,186,'k2','04   /   LUNAR ANOMALY'],
  explode:[-10,-38,45,860,365,430,858,896,'e4','05   /   AXIAL SEPARATION'],
@@ -189,12 +189,23 @@ function orientCase(){
  $('handNote').textContent=lid==='closed'?'Open the covers to reach the front knob. Show knob opens them. Play and 1 turn simulate the drive.':mode==='drive'?'Drag the copper knob in a circle. Clockwise advances time. The Moon shaft takes about 13.37 turns per model year.':'Turn the copper center knob clockwise from the front. Play simulates turning it by hand.'
 }
 function poseView(){
- const [x,y,z,dx,dy,dz,h,w]=presets[mode]
+ // Match the open front view to the image used in link previews.
  const pair=lid==='beside'
+ const [x,y,z,dx,dy,dz,h,w]=mode==='front'&&cased?
+   [-7,-51,37,0,0,-1000,773,424]:presets[mode]
  span=h;wide=pair?860:w
  ctl.target.set(pair?190.5:x,y,z)
  cam.zoom=1;cam.position.set(dx,dy,dz).add(ctl.target)
  ctl.update();resize()
+}
+let presetCamera=null
+function recordPose(){
+ presetCamera={target:ctl.target.clone(),eye:cam.position.clone(),span,wide,zoom:cam.zoom}
+}
+function stillAtPreset(){
+ const pose=presetCamera
+ return pose&&pose.target.distanceTo(ctl.target)<.001&&pose.eye.distanceTo(cam.position)<.001&&
+   pose.span===span&&pose.wide===wide&&pose.zoom===cam.zoom
 }
 function view(v){
  if(!caseViews.includes(v)){cased=false;lid='open'}
@@ -206,16 +217,18 @@ function view(v){
  $('drive').classList.toggle('on',v==='drive');$('drive').textContent=v==='drive'?'Full front':'Show knob'
  $('drive').setAttribute('aria-pressed',String(v==='drive'))
  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))
- poseView();caseUI();mark();show();move()
+ poseView();recordPose();caseUI();mark();show();move()
 }
 // The case is a layer. Never rewind the camera or clock to a saved view.
 function changeCase(enable,next='open'){
  const resizePair=(lid==='beside')!==(next==='beside')
+ const frameFront=enable!==cased&&mode==='front'&&stillAtPreset()
  cased=enable;lid=next
  if(!caseViews.includes(mode)||isolated||sep||(!faces&&enable)||(!frame&&enable)){
   view(caseViews.includes(mode)&&mode!=='drive'?mode:'front');return
  }
  if((mode==='drive'&&next!=='open')||resizePair){view(cam.position.z>ctl.target.z?'rear':'front');return}
+ if(frameFront){poseView();recordPose()}
  caseUI();show()
 }
 $('case').onclick=()=>changeCase(!cased)
@@ -344,7 +357,7 @@ function knobGuide(){
  const k=$('labelknob')
  const gap=mode==='drive'?24:Math.min(r*11+12,space.clientWidth-x-r-112)
  k.style.setProperty('--lead',gap+'px')
- k.hidden=!ok||!['front','drive'].includes(mode)||!!grip||on||!!turning||lid==='beside'||gap<18||x+r+gap+96>space.clientWidth||y<45||x<0||y>space.clientHeight-60
+ k.hidden=!ok||mode!=='drive'||!!grip||on||!!turning||lid==='beside'||gap<18||x+r+gap+96>space.clientWidth||y<45||x<0||y>space.clientHeight-60
  k.style.left=(x+r+gap)+'px';k.style.top=y+'px'
  space.classList.toggle('manual',ok&&mode==='drive')
 }
@@ -427,5 +440,26 @@ function loop(now){
  requestAnimationFrame(loop)
 }
 view(location.hash==='#drive'?'drive':'front');set(0)
-if(location.hash==='#case')changeCase(true)
+// The shared #case address opens the exposed face. Use #enclosed for the box.
+if(location.hash==='#enclosed')changeCase(true)
+window.addEventListener('hashchange',()=>{
+ cased=location.hash==='#enclosed';lid='open'
+ view(location.hash==='#drive'?'drive':'front');dirty=true
+})
+const shareButton=$('share')
+const shareURL=document.querySelector('meta[property="og:url"]').content+'#case'
+let resetShare
+function shareStatus(message){
+ clearTimeout(resetShare)
+ $('shareStatus').textContent=message
+ resetShare=setTimeout(()=>$('shareStatus').textContent='',3000)
+}
+shareButton.onclick=async()=>{
+ if(navigator.share){
+  try{await navigator.share({url:shareURL,title:document.title});return}
+  catch(err){if(err.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(shareURL);shareStatus('Model link copied')}
+ catch{window.prompt('Copy the direct link to the 3D model',shareURL)}
+}
 $('status').remove();requestAnimationFrame(loop)

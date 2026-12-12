@@ -1,16 +1,18 @@
 # Jonathan Rothberg's 2026 Antikythera
 
-**[▶ Watch how it works in 50 seconds](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4)** · Narrated and captioned · [English captions (SRT)](Social/Antikythera-2026.srt)
+**[Open the interactive 3D model](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)** · **[▶ Watch how it works in 50 seconds](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4)** · Narrated and captioned · [English captions (SRT)](Social/Antikythera-2026.srt)
 
 [![The copper knob turns the Sun and Moon hands around the front dial. Watch the full video.](Social/Antikythera-2026.gif)](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4)
 
-**[Run the interactive 3D mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html)** · **[View in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
+**[View in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#enclosed)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
+
+**Share the live model** with the Share button at the top of the viewer or copy <https://jmrothberg.github.io/Antikythera/Antikythera.html#case>. It opens directly on the exposed front dial.
 
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
 ## How do I turn it?
 
-[**Show the drive knob**](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive) · [Viewer screenshot](Preview.png) · [Animated GIF](Social/Antikythera-2026.gif) · [Share image](Social/Antikythera-2026.jpg)
+[**Show the drive knob**](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive) · [Viewer screenshot](Preview.png) · [Animated GIF](Social/Antikythera-2026.gif) · [Link preview](Social/front-2026.jpg) · [Social poster](Social/Antikythera-2026.jpg)
 
 **The model runs by hand. There is no spring or motor.** Face the Sun and Moon dial. Turn the ridged copper knob at the center **clockwise** to advance. One knob turn takes the Moon hand once around the dial. A model year takes about 13.37 turns on average. The lunar correction makes the exact advance vary.
 
@@ -21,11 +23,11 @@ The central input follows a proposal by [Voulgaris and colleagues (2026)](https:
 
 **Try the lunar gearing.** Select **Pin & slot**, choose **1 day / s**, then press **Play**. Watch the red pin travel in the slot as the lunar correction changes sign. Select **Rear** and advance to cell 8 for a combined solar and lunar eclipse possibility. Open **X-ray archive** to compare detector projections with reconstructed CT sections.
 
-The viewer runs in a modern WebGL 2 browser. No account, server or installation is required after downloading [the standalone HTML](https://raw.githubusercontent.com/jmrothberg/Antikythera/main/Antikythera.html) and saving it with the .html extension. Download [the repository ZIP](https://github.com/jmrothberg/Antikythera/archive/refs/heads/main.zip) and extract it for offline access to the documents, alternate viewer and linked parts. The [animated GLB](Antikythera.glb) plays one model year in 60 seconds. The HTML calculates motion at the time you select.
+The viewer runs in a modern WebGL 2 browser. The web edition loads the model and renderer from adjacent scripts. No account, server or installation is required after downloading [the standalone HTML](https://raw.githubusercontent.com/jmrothberg/Antikythera/main/Antikythera-offline.html) and saving it with the .html extension. Download [the repository ZIP](https://github.com/jmrothberg/Antikythera/archive/refs/heads/main.zip) and extract it for offline access to the documents, alternate viewer and linked parts. The [animated GLB](Antikythera.glb) plays one model year in 60 seconds. The HTML calculates motion at the time you select.
 
 ## Case and inscriptions
 
-The viewer starts on **Front** with **Case off**. Use **Case** at the top to change the enclosure while keeping the same face and time. The neighboring **Covers** buttons control the two sheets separately from the case. Choose **Off** to expose the dials, **Beside** to read the corresponding bronze cover, or **Closed** to see it in place. **Inscriptions** opens Greek excerpts, English glosses and a key to restored letters. The [case research notes](CASE.md) distinguish evidence, estimates and modern additions. The [228T viewer](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html#case) has the same controls.
+The viewer starts on **Front** with **Case off**. Use **Case** at the top to change the enclosure while keeping the same face and time. The neighboring **Covers** buttons control the two sheets separately from the case. Choose **Off** to expose the dials, **Beside** to read the corresponding bronze cover, or **Closed** to see it in place. **Inscriptions** opens Greek excerpts, English glosses and a key to restored letters. The [case research notes](CASE.md) distinguish evidence, estimates and modern additions. The [228T viewer](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html#enclosed) has the same controls.
 
 ## PDFs in this repository
 
