@@ -2,7 +2,7 @@ id,group,axis,role,x,y,z,h,od,bore,teeth,module,fit,description,file,volume
 scale355,alternate,fix,dial,0.0,0.0,-1.6,1.6,,0,,,,exchangeable marks,Variants/scale355.stl,8393.138
 scale365,alternate,fix,dial,0.0,0.0,-1.6,1.6,,0,,,,exchangeable marks,Variants/scale365.stl,8373.585
 Bcore,main,moon,arbor,0.0,0.0,-34,83,8,0,,,bond,,Parts/Bcore.stl,4163.287
-Input,main,moon,hand,0.0,0.0,-34,16,,8.24,,,bond,turn by hand,Parts/Input.stl,4468.212
+Input,main,moon,hand,0.0,0.0,-34,16,,8.24,,,bond,Arrow faces out. Turn clockwise from front. Bond to Bcore only.,Parts/Input.stl,4435.374
 Phase,main,phase,hand,0.0,40.0,-23,4,30,5.24,,,bond,,Parts/Phase.stl,2735.425
 phaseRod,main,phase,arbor,0.0,40.0,-23,14,5.0,0,,,bond,,Parts/phaseRod.stl,274.313
 Moon,main,moon,hand,0.0,0.0,-18,3,,8.24,,,bond,reference at +Y,Parts/Moon.stl,2862.855
@@ -32,7 +32,7 @@ post04a,main,fix,post,111.0,55.0,6,16,12.4,7.36,,,bond,,Parts/post04a.stl,1248.8
 shimS1,main,S,spacer,-138.5,60.0,6.45,5.55,10,7.28,,,slip / bond,,Parts/shimS1.stl,204.449
 shimT1,main,T,spacer,-138.5,99.0,6.45,10.55,10,7.28,,,slip / bond,,Parts/shimT1.stl,388.636
 a1,main,A,wheel,-138.5,0.0,7,4,,7.24,48,1,bond,spur substitute for contrate,Parts/a1.stl,6944.282
-b1,main,year,wheel,0.0,0.0,7,4,,14.24,229,1,bond,"229 test count, four arms",Parts/b1.stl,36998.689
+b1,main,year,wheel,0.0,0.0,7,4,,14.24,229,1,bond,"comparison count, four arms",Parts/b1.stl,36998.689
 BS1,main,year,spacer,0.0,0.0,11,10.55,18,14.28,,,slip / bond,,Parts/BS1.stl,992.904
 shimA1,main,A,spacer,-138.5,0.0,11,1,10,7.28,,,slip / bond,,Parts/shimA1.stl,36.838
 r1,main,A,wheel,-138.5,0.0,12,4,,7.24,63,1,bond,Fragment D placement disputed,Parts/r1.stl,12138.538

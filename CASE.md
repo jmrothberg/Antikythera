@@ -2,7 +2,7 @@
 
 [Open the 229T model in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#case) · [Open the 228T alternative](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html#case) · [Research PDF, page 9](output/pdf/Research.pdf#page=9)
 
-Select **Case** to put the working mechanism in an estimated wooden enclosure. Select **Front** or **Rear** and choose **Set beside** to inspect one bronze sheet alongside the corresponding face. **Closed** places both covers over the instrument, and **Covers off** leaves the dials visible. Select **Inscriptions** for larger readings, English glosses and references. Select **Case** again to return to the previous working view at the current time. Gear train, Pin & slot and Exploded also leave the case view.
+The default view shows the front with the case removed. Select **Case** at the top to put the working mechanism in an estimated wooden enclosure. Select **Front** or **Rear** and choose **Beside** to inspect one bronze sheet alongside the corresponding face. **Closed** places both covers over the instrument, and **Covers off** leaves the dials visible. Select **Inscriptions** for larger readings, English glosses and references. Select **Case** again to remove it from the face you are looking at. The clock and camera stay in place when switching the case on or off with the sheets removed. **Fit** adjusts the zoom. **Frame** and **Dials** in the part inspector control the open instrument. **Show knob** goes to the hand drive. Gear train, Pin & slot and Exploded also leave the case view.
 
 ## What the evidence permits
 

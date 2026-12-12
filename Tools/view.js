@@ -26,7 +26,7 @@ for(let [x,y,z,p,c] of [[-500,600,650,2,0xffedd7],[300,40,-480,1.8,0xffe4bf],[50
  if(p>1){l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-390,right:390,top:390,bottom:-390,near:20,far:1820});l.shadow.normalBias=.21;l.shadow.bias=-.00014;l.shadow.camera.updateProjectionMatrix()}}
 const palette={frame:0x294245,steel:0xaab7b6,blue:0x36888a,gold:0xe5ac59,bronze:0xb97135,moon:0xd9ded2,copper:0xd48756,red:0xed5d36,dark:0x142f36,phase:0xfce6b9,dial:0xc18f53}
 const model={},parts=D.parts,entries=Object.values(parts).filter(a=>a.group!=='test')
-const labels={b1:'Main wheel',b2:'Annual drive',a1:'Side transmission',e3:'Apsidal carrier',e4:'Saros drive',e5:'Mean Moon input',e6:'Variable Moon return',e1:'Lunar return',b3:'Moon output',k1:'Pin wheel',k2:'Slotted follower',r1:'Fragment D trial',d2:'Sidereal multiplier',n1:'Metonic drive',n3:'Games drive',q1:'Callippic output',o1:'Games output',i1:'Exeligmos output',g1:'Saros output',m3:'Carrier drive',t1:'Draconic trial'}
+const labels={Input:'Hand drive',Bcore:'Inner Moon shaft',Bpipe:'Annual sleeve',b1:'Main wheel',b2:'Annual drive',a1:'Side transmission',e3:'Apsidal carrier',e4:'Saros drive',e5:'Mean Moon input',e6:'Variable Moon return',e1:'Lunar return',b3:'Moon output',k1:'Pin wheel',k2:'Slotted follower',r1:'Fragment D trial',d2:'Sidereal multiplier',n1:'Metonic drive',n3:'Games drive',q1:'Callippic output',o1:'Games output',i1:'Exeligmos output',g1:'Saros output',m3:'Carrier drive',t1:'Draconic trial'}
 for(const a of entries){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(bin.buffer,bin.byteOffset+a.offset,a.nv*3),3))
  g.setIndex(new T.BufferAttribute(new Uint32Array(bin.buffer,bin.byteOffset+a.offset+a.nv*12,a.nf*3),1));g.computeVertexNormals()
@@ -34,6 +34,12 @@ for(const a of entries){
  const pos=g.attributes.position;const uv=new Float32Array(a.nv*2),extent=Math.max(...a.xy)
  for(let i=0;i<a.nv;i++){uv[2*i]=.5+pos.getX(i)/extent;uv[2*i+1]=.5+pos.getY(i)/extent}
  g.setAttribute('uv',new T.BufferAttribute(uv,2))
+ // Pigment in the arrow recess matches the optional workshop paint fill.
+ if(a.id==='Input'){
+  const rgb=new Float32Array(pos.count*3).fill(1)
+  for(let i=0;i<pos.count;i++)if(abs(pos.getZ(i)-.88)<.001)rgb.fill(.045,3*i,3*i+3)
+  g.setAttribute('color',new T.BufferAttribute(rgb,3));material.vertexColors=true
+ }
  if(['wheel','dial','hand'].includes(a.role)){material.map=metal;material.roughness=.42}
  const m=new T.Mesh(g,material);m.castShadow=m.receiveShadow=true;model[a.id]=m;scene.add(m);m.name=a.id
  if(a.role==='wheel'){
@@ -122,7 +128,7 @@ function mark(){
  let a=parts[selection],mates=D.pairs.filter(e=>e.includes(selection)).flat().filter(i=>i!==selection)
  $('part').value=a.id
  $('card').innerHTML='<h2>'+a.id+' &nbsp; '+(labels[a.id]||a.role)+'</h2><p>'+(a.teeth?a.teeth+' teeth &nbsp; · &nbsp; m '+Number(a.module.toFixed(5))+' mm<br>Meshes with '+mates.join(', ')+'<br>':'')+ (a.bore?'Bore Ø '+a.bore.toFixed(2)+' mm &nbsp; · &nbsp; ':'')+'Z '+a.z.toFixed(2)+' → '+(a.z+a.h).toFixed(2)+' mm<br>'+(a.description||a.role)+(a.fit?' · '+a.fit:'')+'</p><a class="compact" href="'+a.file+'">STL ↗</a> &nbsp; <a class="compact" href="Plates/'+D.plates[selection]+'.3mf">Plate '+D.plates[selection].replace('_',' ')+' ↗</a>'
- for(let a of entries)model[a.id].material.emissive.set(a.id===selection?0x61370e:0)
+ for(let a of entries)model[a.id].material.emissive.set(a.id===selection&&a.id!=='Input'?0x61370e:0)
 }
 for(let a of [...entries].sort((a,b)=>(a.role!=='wheel')-(b.role!=='wheel')||a.id.localeCompare(b.id,'en',{numeric:true})))$('part').add(new Option(a.id+'    ·    '+(labels[a.id]||a.role),a.id))
 function show(){
@@ -136,88 +142,98 @@ function show(){
   if(isolated)yes=a.id===selection||friends.includes(a.id)
   model[a.id].visible=yes
  }
- for(let [id,v] of [['frame',frame],['faces',faces],['solo',isolated]])$(id).classList.toggle('on',v)
+ for(let [id,v] of [['frame',frame],['faces',faces],['solo',isolated]]){$(id).classList.toggle('on',v);$(id).setAttribute('aria-pressed',String(v))}
 }
 function resize(){
  let x=space.clientWidth,y=space.clientHeight,ratio=x/y;render.setSize(x,y,false)
  let h=Math.max(span,wide/ratio)/2;cam.top=h;cam.bottom=-h;cam.left=-h*ratio;cam.right=h*ratio;cam.updateProjectionMatrix()
 }
 new ResizeObserver(()=>{resize();dirty=true}).observe(space)
-let carrierFocus=0,enclosure=null,bare=null,backSide=false
-function caseUI(enabled){
- $('case').classList.toggle('on',enabled)
- $('case').setAttribute('aria-pressed',String(enabled))
- $('caseTools').hidden=!enabled
- space.classList.toggle('cased',enabled)
- if(enclosure)enclosure.root.visible=enabled
- for(const [regular,gr] of casedDecals){regular.visible=!enabled;gr.visible=enabled}
+let carrierFocus=0,enclosure=null,cased=false,backSide=false,lid='open',turning=null,grip=null
+const caseViews=['front','rear','all','drive']
+const presets={
+ train:[-13,-42,43,515,222,890,690,490,'e3','01   /   41 WHEELS'],
+ front:[-7,-51,37,0,0,-1000,773,424,'Input','02   /   SUN & MOON'],
+ rear:[-7,-51,37,0,0,1000,773,424,'SpiralG','03   /   CYCLE DIALS'],
+ lunar:[28,-40,76,255,-330,1000,151,186,'k2','04   /   LUNAR ANOMALY'],
+ explode:[-10,-38,45,860,365,430,858,896,'e4','05   /   AXIAL SEPARATION'],
+ all:[-7,-51,37,480,225,930,823,540,'ReaderN','06   /   FULL ASSEMBLY'],
+ drive:[0,0,-32,0,0,-1000,108,102,'Input','07   /   HAND DRIVE']
+}
+const notes={
+ train:'The blue side train tests one disputed use of Fragment D. Select a gear to inspect its plate and tooth count.',
+ front:'The knob and Moon hand turn together on Bcore. The Sun has a separate sleeve. Front scales are interchangeable.',
+ rear:'S and L mark solar and lunar possibilities. Lowercase denotes reconstruction. Lift the physical cursors at cycle boundaries.',
+ lunar:'The carrier turns while the pin slides. A 2.0625 mm offset on an 18 mm arm produces a ±6.58° correction.',
+ explode:'The layer spacing is exaggerated. Shaft lengths stay fixed. Turn the frame on to see the bearings.',
+ all:'Reference zero is a workshop setting. It has no assigned ancient date.',
+ drive:'The copper Input on plate 18 is bonded only to the 8 mm Bcore shaft. Keep the outer Bpipe free. One model year averages 13.37 knob turns. This input position is a reconstruction.'
+}
+function caseUI(){
+ $('case').classList.toggle('on',cased);$('case').setAttribute('aria-pressed',String(cased))
+ $('caseFlag').textContent=cased?'On':'Off'
+ $('layers').hidden=cased
+ if(cased&&!enclosure){enclosure=makeCase(scene);buildCaseLabels()}
+ if(enclosure)enclosure.root.visible=cased
+ for(const [regular,gr] of casedDecals){regular.visible=!cased;gr.visible=cased}
+ for(const b of document.querySelectorAll('[data-lid]')){
+  let active=b.dataset.lid===lid;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))
+ }
+ orientCase()
 }
 function orientCase(){
- const back=cam.position.z>ctl.target.z,lid=$('covers').value
- backSide=back;enclosure.place(lid,back)
- $('overlay').textContent='CASE ESTIMATE   /   '+(back?'REAR':'FRONT')+(lid==='beside'?' + COVER':lid==='closed'?' · CLOSED':'')
- $('note').textContent='Estimated wooden case with bronze plates. '+(lid==='closed'?(back?'The back inscription faces inward. Set the cover beside the model to read it.':'The planetary inscription faces outward.'):'Use Inscriptions for Greek, supplied letters and English glosses. Select Set beside to inspect the cover.')
+ backSide=cam.position.z>ctl.target.z
+ if(cased)enclosure.place(lid,backSide)
+ $('overlay').textContent=cased?'CASE ESTIMATE   /   '+(backSide?'REAR':'FRONT')+(lid==='beside'?' + COVER':lid==='closed'?' · CLOSED':mode==='drive'?' · DRIVE':''):presets[mode][9]
+ $('note').textContent=cased&&mode!=='drive'?'Estimated wooden case with bronze plates. '+(lid==='closed'?(backSide?'The back inscription faces inward. Use Beside to read it.':'The planetary inscription faces outward.'):'Use Inscriptions for the Greek and English readings.'):notes[mode]
+ $('handNote').textContent=lid==='closed'?'Open the covers to reach the front knob. Show knob opens them. Play and 1 turn simulate the drive.':mode==='drive'?'Drag the copper knob in a circle. Clockwise advances time. The Moon shaft takes about 13.37 turns per model year.':'Turn the copper center knob clockwise from the front. Play simulates turning it by hand.'
 }
-function caseFit(v,tilted=false){
- mode=v;isolated=false;sep=0;frame=faces=true
- const back=v==='rear',pair=$('covers').value==='beside',oblique=v==='all'||tilted
- span=oblique?818:785;wide=pair?852:oblique?525:423
- cam.zoom=1;cam.updateProjectionMatrix()
- ctl.target.set(pair?190.5:-7,-53,37)
- cam.position.set(oblique?332:0,oblique?146:0,back?1000:-1000).add(ctl.target)
- ctl.update();resize();orientCase()
- $('sep').value=0;$('dist').textContent='0%'
+function poseView(){
+ const [x,y,z,dx,dy,dz,h,w]=presets[mode]
+ const pair=lid==='beside'
+ span=h;wide=pair?860:w
+ ctl.target.set(pair?190.5:x,y,z)
+ cam.zoom=1;cam.position.set(dx,dy,dz).add(ctl.target)
+ ctl.update();resize()
+}
+function view(v){
+ if(!caseViews.includes(v)){cased=false;lid='open'}
+ if(v==='drive')lid='open'
+ carrierFocus=0;mode=v;isolated=false;sep=v==='explode'?1:0
+ frame=caseViews.includes(v);faces=frame||v==='explode'
+ selection=presets[v][8]
+ $('sep').value=sep*100;$('dist').textContent=sep*100+'%'
+ $('drive').classList.toggle('on',v==='drive');$('drive').textContent=v==='drive'?'Full front':'Show knob'
+ $('drive').setAttribute('aria-pressed',String(v==='drive'))
  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))
- selection=back?'SpiralG':'Sun';mark();show();move()
+ poseView();caseUI();mark();show();move()
 }
-function enterCase(){
- if(bare)return
- bare={mode,frame,faces,isolated,selection,sep,span,wide,zoom:cam.zoom,
-    pos:cam.position.clone(),target:ctl.target.clone(),carrierFocus}
- if(!enclosure){enclosure=makeCase(scene);buildCaseLabels()}
- caseUI(true)
- const flat=mode==='front'||mode==='rear'
- caseFit(flat?mode:'front',!flat)
+// The case is a layer. Never rewind the camera or clock to a saved view.
+function changeCase(enable,next='open'){
+ const resizePair=(lid==='beside')!==(next==='beside')
+ cased=enable;lid=next
+ if(!caseViews.includes(mode)||isolated||sep||(!faces&&enable)||(!frame&&enable)){
+  view(caseViews.includes(mode)&&mode!=='drive'?mode:'front');return
+ }
+ if((mode==='drive'&&next!=='open')||resizePair){view(cam.position.z>ctl.target.z?'rear':'front');return}
+ caseUI();show()
 }
-function leaveCase(){
- if(!bare)return
- const b=bare;bare=null;caseUI(false);view(b.mode)
- ;({frame,faces,isolated,selection,sep,span,wide,carrierFocus}=b)
- $('sep').value=sep*100;$('dist').textContent=Math.round(sep*100)+'%'
- cam.zoom=b.zoom;cam.position.copy(b.pos);ctl.target.copy(b.target);ctl.update();resize()
- mark();show();move()
+$('case').onclick=()=>changeCase(!cased)
+for(const b of document.querySelectorAll('[data-lid]'))b.onclick=()=>{
+ const next=b.dataset.lid
+ if(lid===next)return
+ changeCase(true,next)
 }
 function readCase(){
- reader($('readings'),backSide)
+ reader($('readings'),cam.position.z>ctl.target.z)
  $('inscriptions').showModal();$('inscriptions').scrollTop=0
 }
-$('case').onclick=()=>bare?leaveCase():enterCase()
 $('read').onclick=readCase
 $('closeRead').onclick=()=>$('inscriptions').close()
-$('covers').onchange=()=>caseFit(backSide?'rear':'front')
-
-function view(v){
- if(bare){
-  if(['front','rear','all'].includes(v)){caseFit(v);return}
-  bare=null;caseUI(false)
- }
- carrierFocus=0
- mode=v;isolated=false;sep=v==='explode'?1:0
- frame=['rear','front','all'].includes(v);faces=frame||v==='explode'
- let [x,y,z,dx,dy,dz,height,width,key,title]={
-  train:[-13,-42,43,515,222,890,523,471,'e3','01   /   41 WHEELS'],
-  front:[-22,0,0,0,0,-1000,337,385,'b1','02   /   SUN & MOON'],
-  rear:[0,-41,87,0,0,1000,612,375,'SpiralG','03   /   CYCLE DIALS'],
-  lunar:[28,-40,76,255,-330,1000,143,172,'k2','04   /   LUNAR ANOMALY'],
-  explode:[-10,-38,45,860,365,430,740,870,'e4','05   /   AXIAL SEPARATION'],
-  all:[-12,-42,36,480,225,930,645,462,'ReaderN','06   /   FULL ASSEMBLY']
- }[v]
- $('overlay').textContent=title;selection=key;span=height;wide=width;cam.zoom=1;ctl.target.set(x,y,z);cam.position.set(x+dx,y+dy,z+dz);ctl.update();resize()
- $('sep').value=sep*100;$('dist').textContent=sep*100+'%';$('note').textContent={train:'The blue side train tests one disputed use of Fragment D. Select a gear to inspect its plate and tooth count.',front:'Outer divisions are interchangeable. They do not set the length of the model year.',rear:'S and L mark solar and lunar possibilities. Lowercase denotes reconstruction. Physical cursors require lifting at a cycle boundary.',lunar:'The carrier turns while the pin slides. A 2.0625 mm offset on an 18 mm arm produces a ±6.58° correction.',explode:'The layer spacing is exaggerated. Shaft lengths stay fixed. Turn the frame on to see the bearings.',all:'Reference zero is a workshop setting. It has no assigned ancient date.'}[v]
- document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));mark();show();move()
-}
+$('drive').onclick=()=>view(mode==='drive'?'front':'drive')
 function move(){
  const w=solve(t)
+ $('turns').textContent=$('guideTurns').textContent=(w.moon/tau).toFixed(3)+' turns'
  if(mode==='lunar'&&!isolated){
    const delta=new T.Vector3(28*(cos(w.carrier)-cos(carrierFocus)),28*(sin(w.carrier)-sin(carrierFocus)),0)
    cam.position.add(delta);ctl.target.add(delta);carrierFocus=w.carrier
@@ -243,24 +259,140 @@ function move(){
  const c=$('phase').getContext('2d');c.fillStyle='#0a151a';c.fillRect(0,0,88,88);c.fillStyle='#efd5a6'
  for(let y=-44;y<=44;y++){let x=Math.sqrt(44**2-y**2);c.fillRect(44+(u<.5?x*cos(tau*u):-x),y+44,x*(1-cos(tau*u)),1)}
 }
-function set(y){t=Math.min(76,Math.max(0,y));move()}
+function set(y){t=Math.min(76,Math.max(0,y));move();dirty=true}
+// The physical shaft follows the true lunar angle. Invert this monotone
+// relationship to get elapsed years even while the pin changes the speed.
+function driveTo(a){
+ let lo=0,hi=76
+ if(a<=0)return set(0)
+ if(a>=solve(76).moon)return set(76)
+ for(let j=0;j<48;j++){
+  const mid=(lo+hi)/2
+  if(solve(mid).moon<a)lo=mid;else hi=mid
+ }
+ set((lo+hi)/2)
+}
+function stop(){dirty=true;on=false;turning=null;$('play').textContent='▶ Play';$('turn').textContent='↻ 1 turn'}
+function singleTurn(){
+ if(turning){stop();return}
+ stop()
+ if(lid==='closed')changeCase(true,'open')
+ if(!model.Input.visible||isolated||mode==='explode')view('front')
+ if(t>=76-1e-9)set(0)
+ const a=solve(t).moon
+ turning={a,start:performance.now(),to:Math.min(a+tau,solve(76).moon)}
+ $('turn').textContent='Ⅱ Stop'
+}
+$('turn').onclick=singleTurn
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v))
-$('part').onchange=()=>{let id=$('part').value;if(bare){bare=null;caseUI(false);view('all')};selection=id;if(!model[selection].visible){isolated=false;mark();$('solo').click()}else{mark();show()}}
-$('frame').onclick=()=>{frame=!frame;isolated=false;show()};$('faces').onclick=()=>{faces=!faces;isolated=false;show()}
-$('solo').onclick=()=>{isolated=!isolated;show();if(isolated){let m=model[selection];let box=new T.Box3().setFromObject(m);let size=box.getSize(new T.Vector3());let d=cam.position.clone().sub(ctl.target);box.getCenter(ctl.target);cam.position.copy(ctl.target).add(d);cam.zoom=Math.min(12,Math.min(cam.right,cam.top)/Math.max(size.x,size.y,size.z));cam.updateProjectionMatrix()}else view(mode)}
+$('part').onchange=()=>{
+ const id=$('part').value
+ if(id==='Input'){view('drive');return}
+ if(cased&&(!model[id].visible||!['hand','dial','slider'].includes(parts[id].role)||lid==='closed'))changeCase(false)
+ selection=id
+ if(!model[id].visible){isolated=false;mark();$('solo').click()}else{mark();show()}
+}
+$('frame').onclick=()=>{frame=!frame;isolated=false;show()}
+$('faces').onclick=()=>{faces=!faces;isolated=false;show()}
+function fit(){
+ // Orthographic fit at the current orientation. Use geometry for visible
+ // parts only so fitting still works in isolation and exploded views.
+ cam.updateMatrixWorld()
+ const box=new T.Box3(),inv=cam.matrixWorldInverse,tmp=new T.Matrix4()
+ const include=m=>{
+  if(!m.geometry)return
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox()
+  box.union(m.geometry.boundingBox.clone().applyMatrix4(tmp.multiplyMatrices(inv,m.matrixWorld)))
+ }
+ scene.updateMatrixWorld(true)
+ for(const m of Object.values(model))if(m.visible)include(m)
+ if(cased)enclosure.root.traverseVisible(include)
+ if(box.isEmpty())return
+ let center=box.getCenter(new T.Vector3()).applyMatrix4(cam.matrixWorld),d=box.getSize(new T.Vector3())
+ const offset=cam.position.clone().sub(ctl.target)
+ ctl.target.copy(center);cam.position.copy(center).add(offset)
+ span=Math.max(20,d.y*1.22);wide=Math.max(20,d.x*1.13);cam.zoom=1;ctl.update();resize()
+}
+$('solo').onclick=()=>{isolated=!isolated;show();if(isolated)fit();else view(mode)}
 $('ring').onchange=()=>{scale=+$('ring').value;view('front');selection='scale'+scale;mark()}
-$('zoomIn').onclick=()=>{cam.zoom=Math.min(26,cam.zoom*1.32);cam.updateProjectionMatrix()};$('zoomOut').onclick=()=>{cam.zoom=Math.max(.22,cam.zoom/1.32);cam.updateProjectionMatrix()}
-$('resetView').onclick=()=>bare?caseFit(backSide?'rear':'front'):view(mode);$('time').oninput=e=>set(+e.target.value);$('zero').onclick=()=>{if(on)$('play').click();set(0)}
-$('sep').oninput=e=>{const value=e.target.value;if(bare)view('explode');$('sep').value=value;sep=value/100;$('dist').textContent=e.target.value+'%';move()}
-$('play').onclick=()=>{on=!on;$('play').textContent=on?'Ⅱ Pause':'▶ Play'}
-$('back').onclick=()=>set(t-19/235);$('next').onclick=()=>set(t+19/235);$('more').onclick=()=>set(t+1)
+$('zoomIn').onclick=()=>{cam.zoom=Math.min(26,cam.zoom*1.32);cam.updateProjectionMatrix()}
+$('zoomOut').onclick=()=>{cam.zoom=Math.max(.22,cam.zoom/1.32);cam.updateProjectionMatrix()}
+$('resetView').onclick=()=>{if(mode==='drive'&&!isolated)view('front');else fit()}
+$('time').oninput=e=>{stop();set(+e.target.value)}
+$('zero').onclick=()=>{stop();set(0)}
+$('sep').oninput=e=>{const value=e.target.value;if(cased)view('explode');$('sep').value=value;sep=value/100;$('dist').textContent=value+'%';move()}
+$('play').onclick=()=>{
+ if(on){stop();return}
+ stop()
+ if(lid==='closed')changeCase(true,'open')
+ if(t>=76&&+$('speed').value>0)set(0)
+ if(t===0&&+$('speed').value<0)set(76)
+ on=true;$('play').textContent='Ⅱ Pause'
+}
+for(const [id,step] of [['back',-19/235],['next',19/235],['more',1]])$(id).onclick=()=>{stop();set(t+step)}
+const surface=render.domElement
 let prev
+function knobCenter(){
+ const a=new T.Vector3(0,0,-34).project(cam)
+ return [(a.x+1)*space.clientWidth/2,(1-a.y)*space.clientHeight/2,11*cam.zoom*space.clientHeight/(2*cam.top)]
+}
+function canTurn(){
+ return model.Input.visible&&sep===0&&!isolated&&lid!=='closed'&&cam.position.z-ctl.target.z<-360
+}
+function knobGuide(){
+ const [x,y,r]=knobCenter(),ok=canTurn()
+ const k=$('labelknob')
+ const gap=mode==='drive'?24:Math.min(r*11+12,space.clientWidth-x-r-112)
+ k.style.setProperty('--lead',gap+'px')
+ k.hidden=!ok||!['front','drive'].includes(mode)||!!grip||on||!!turning||lid==='beside'||gap<18||x+r+gap+96>space.clientWidth||y<45||x<0||y>space.clientHeight-60
+ k.style.left=(x+r+gap)+'px';k.style.top=y+'px'
+ space.classList.toggle('manual',ok&&mode==='drive')
+}
+function polar(e){
+ const rect=surface.getBoundingClientRect(),ray=new T.Raycaster()
+ ray.setFromCamera({x:(e.clientX-rect.left)*2/rect.width-1,y:1-(e.clientY-rect.top)*2/rect.height},cam)
+ const q=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,0,1),34),new T.Vector3())
+ if(!q)return null
+ return {angle:atan2(-q.x,q.y),r:Math.hypot(q.x,q.y)}
+}
+surface.addEventListener('pointerdown',e=>{
+ if(!canTurn()||e.button!==0||!e.isPrimary)return
+ const p=polar(e)
+ if(!p||p.r>11*Math.max(1,16/knobCenter()[2]))return
+ e.stopImmediatePropagation();e.preventDefault();surface.setPointerCapture(e.pointerId)
+ stop();prev=null;ctl.enabled=false
+ grip={id:e.pointerId,a:p.r<1?null:p.angle,turned:false,x:e.clientX,y:e.clientY}
+ surface.style.cursor='grabbing';dirty=true
+},true)
+surface.addEventListener('pointermove',e=>{
+ if(!grip){
+  if(e.buttons===0){let p=canTurn()?polar(e):null;surface.style.cursor=p&&p.r<11?'grab':''}
+  return
+ }
+ if(grip.id!==e.pointerId)return
+ const p=polar(e)
+ if(!p||p.r<1){grip.a=null;return}
+ if(grip.a!==null){
+  const d=p.angle-grip.a
+  driveTo(solve(t).moon+atan2(sin(d),cos(d)))
+ }
+ grip.a=p.angle
+ if(Math.hypot(e.clientX-grip.x,e.clientY-grip.y)>3)grip.turned=true
+},true)
+function release(e){
+ if(!grip||grip.id!==e.pointerId)return
+ e.stopImmediatePropagation()
+ const tap=!grip.turned&&e.type==='pointerup'
+ grip=null;ctl.enabled=true;surface.style.cursor='';dirty=true
+ if(tap){if(mode==='drive')singleTurn();else view('drive')}
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,release,true)
 render.domElement.onpointerdown=e=>prev=[e.clientX,e.clientY]
 render.domElement.onpointerup=e=>{
  if(!prev||Math.hypot(prev[0]-e.clientX,prev[1]-e.clientY)>4)return
  let b=space.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-2*(e.clientY-b.top)/b.height},cam)
  let hit=ray.intersectObjects(Object.values(model).filter(m=>m.visible),false)[0]
- if(bare){
+ if(cased){
   const surface=ray.intersectObjects(enclosure.root.children.filter(g=>g.visible),true)[0]
   if(surface&&(!hit||surface.distance<hit.distance)){
    if(surface.object.parent!==enclosure.body||surface.object.material.transparent)readCase()
@@ -279,5 +411,21 @@ let dirty=true;ctl.addEventListener('change',()=>dirty=true)
 window.addEventListener('resize',()=>dirty=true)
 for(let name of ['click','change','input','pointerup'])document.addEventListener(name,()=>dirty=true)
 let last=performance.now()
-function loop(now){if(on){set(t+Math.min(.1,(now-last)/1000)*+$('speed').value/365.25);if(t===0||t===76)$('play').click()}last=now;ctl.update();if(on||dirty){if(bare&&(cam.position.z>ctl.target.z)!==backSide)orientCase();render.render(scene,cam);dirty=false};requestAnimationFrame(loop)}
-view('train');set(0);if(location.hash==='#case')enterCase();$('status').remove();requestAnimationFrame(loop)
+function loop(now){
+ if(turning){
+  const u=Math.min(1,(now-turning.start)/2100)
+  driveTo(turning.a+(turning.to-turning.a)*u*u*(3-2*u))
+  if(u>=1)stop()
+ }else if(on){
+  set(t+Math.min(.1,(now-last)/1000)*+$('speed').value/365.25);if(t===0||t===76)stop()
+ }
+ last=now;ctl.update()
+ if(on||dirty){
+  if(cased&&(cam.position.z>ctl.target.z)!==backSide)orientCase()
+  render.render(scene,cam);knobGuide();dirty=false
+ }
+ requestAnimationFrame(loop)
+}
+view(location.hash==='#drive'?'drive':'front');set(0)
+if(location.hash==='#case')changeCase(true)
+$('status').remove();requestAnimationFrame(loop)

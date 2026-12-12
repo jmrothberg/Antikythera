@@ -6,7 +6,7 @@
 
 Jonathan Rothberg proposed this project and set three requirements that shape the instrument. Revisit recent research against primary X-rays, treat existing models as hypotheses, and make the moving reconstruction physically buildable on a desktop printer. He also asked for the evidence and the design decisions to be published together so others could test them.
 
-The December 2026 edition was developed with OpenAI Codex. Codex carried out the literature search, data analysis, programming, design and digital validation under Rothberg’s direction. “2016” is the chosen title. It does not establish a date of invention or priority.
+The December 2026 edition was developed with OpenAI Codex. Codex carried out the literature search, data analysis, programming, design and digital validation under Rothberg’s direction.
 
 ## What this project adds
 
@@ -19,6 +19,8 @@ The December 2026 edition was developed with OpenAI Codex. Codex carried out the
 **A traceable fabrication design.** The same generated mesh data feed a browser instrument, GLB animation, individual STLs and arranged 3MF files. An inspector ties each selected part to its print plate. Changeable front scales, a stepped journal and lift-out spiral followers make particular choices testable. The measured bronze object had different teeth and construction.
 
 **A reversible case study.** Jonathan Rothberg proposed a direct comparison of the working mechanism alone and in its presumed case. Both versions now offer it at the same model time. The [accompanying notes](CASE.md) identify the published readings and distinguish the project’s choices of scale, finish and text placement. The Greek readings and the correction to the intercalary month come from the cited scholars.
+
+**A hand drive shared by print and simulation.** The [central lunar input](https://doi.org/10.3390/heritage9030095) is a scholarly proposal. This project implements it with a ridged, engraved knob on Bcore. Dragging the knob uses the inverse lunar equation so the Moon hand follows the knob and the annual hand advances by the corresponding variable amount. Time-driven playback uses the same gearing. The geometry and browser tests do not establish physical performance.
 
 ## What would justify a claim of world leadership?
 

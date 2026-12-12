@@ -19,3 +19,7 @@ Variant228/Evidence/
 result.json
 Evidence/calendar.json
 Evidence/raw.json
+
+# Local posting package, including narration and caption masters
+/output/Social/
+/output/Antikythera-2026-Social.zip

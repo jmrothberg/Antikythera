@@ -182,7 +182,13 @@ hand('Node',T,-6,3,'T',21,3.62,'red',2.5,6)
 tube('Phase',U,-23,-19,15,2.62,'phase','bond','hand','phase')
 spacer('PS1',U,-14.55,-13,2.5,'phase')
 knob=c(11)-union([c(1.6,11.4*v(i*20)) for i in range(18)])-c(4.12)
-add('Input',B,-34,16,knob,'hand','moon','copper','turn by hand',8.24,'bond')
+# Turn from the front (-Z). Positive rotation appears clockwise. Cut the
+# arrow into the outward end, then orient that end upward on the print bed.
+arc=LineString([7*v(a) for a in range(-62,92,2)]).buffer(.76)
+arrow=arc|Polygon([(0.55,4.95),(-3.8,6.25),(.55,9.1)])
+assert knob.contains(arrow)
+grip=ext(knob,16)-ext(arrow,1.12,-.24)
+add('Input',B,-34,16,grip,'hand','moon','copper','Arrow faces out. Turn clockwise from front. Bond to Bcore only.',8.24,'bond',flip=True)
 for ax,p in [('I',I),('Q',Q),('O',O)]:hand('hand'+ax,p,95.5,3,ax,13,3.62,'red',2.4,6)
 for ax,p,turns,count,ds,bores in [('N',N,5,235,RN,[O,P,Q]),('G',G,4,223,RG,[F,H,I])]:
  t=np.linspace(0,turns*tau,turns*360+1)

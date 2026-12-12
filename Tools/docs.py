@@ -16,7 +16,7 @@ d=json.load(open('Assembly.json'));parts=d['parts'];axes=d['axes']
 def start(doc):
  global canvas,num,name
  name=doc;num=0;canvas=Canvas(str(dest/(doc+'.pdf')),pagesize=(620,850),pageCompression=1)
- canvas.setTitle("Jonathan Rothberg's 2016 Antikythera | "+doc);canvas.setAuthor('Antikythera project')
+ canvas.setTitle("Jonathan Rothberg's 2026 Antikythera | "+doc);canvas.setAuthor('Antikythera project')
 def txt(x,y,text,f='body',sz=11,col=ink,anchor='left'):
  canvas.setFillColor(HexColor(col));canvas.setFont(f,sz)
  {'left':canvas.drawString,'right':canvas.drawRightString,'center':canvas.drawCentredString}[anchor](x,y,str(text))
@@ -31,7 +31,7 @@ def page(tag,title):
   canvas.showPage()
  num+=1
  rect(0,0,620,850,'#FCFBF8');rect(0,841,620,9,teal)
- txt(37,810,"JONATHAN ROTHBERG'S 2016 ANTIKYTHERA",'bold',9,teal);txt(583,810,name.upper()+'    /    '+tag.upper(),'bold',9,copper,'right')
+ txt(37,810,"JONATHAN ROTHBERG'S 2026 ANTIKYTHERA",'bold',9,teal);txt(583,810,name.upper()+'    /    '+tag.upper(),'bold',9,copper,'right')
  rule(37,794,583,794,'#A4B8B8');txt(37,753,title,'serif',25)
  if fm.stringWidth(title,'serif',25)>546:print('title wide',title)
  rule(37,42,583,42,'#A4B8B8');txt(37,25,'RESEARCH EDITION     /     12 DECEMBER 2026','bold',8,grey);txt(583,25,'%02d'%num,'bold',10,teal,'right')
@@ -63,7 +63,7 @@ def photo(f,x,t,w,h,bb=None):
  canvas.drawImage(ImageReader(im),x+(w-a*im.width)/2,t-h+(h-a*im.height)/2,im.width*a,im.height*a)
 def shot(f,h):
  global y
- photo('tmp/'+f+'.png',37,y+6,546,h,(0,81,1086,864));y-=h+13
+ photo('tmp/'+f+'.png',37,y+6,546,h,(0,106,1086,865));y-=h+13
 def link(title,url):
  global y
  txt(37,y,title,'bold',11,teal);canvas.linkURL(url,(37,y-3,583,y+12),relative=0);y-=18
@@ -74,7 +74,7 @@ start('Workshop')
 page('01   |   Start','Build the comparison instrument')
 para('Print one 168-part instrument with 41 gears. The default uses a 229-tooth main wheel. The second kit changes six wheels and uses exactly the same frame. Choose before bonding the shafts.',13)
 shot('explode',283)
-table([['Kit','Bambu Studio estimate','Use'],['229T • main folder','1,515 g  /  52.74 h','First build. Larger minimum tooth tips.'],['228T • Variant228','1,515 g  /  52.74 h','Second experiment. Tips as thin as 0.429 mm.'],['00 Fit • separate','28 g  /  1.15 h','Gauge, pins and an e1–b3 mesh.']],[124,150,272])
+table([['Kit','Bambu Studio estimate','Use'],['229T • main folder','1,515 g  /  52.75 h','First build. Larger minimum tooth tips.'],['228T • Variant228','1,516 g  /  52.74 h','Second experiment. Tips as thin as 0.429 mm.'],['00 Fit • separate','28 g  /  1.15 h','Gauge, pins and an e1–b3 mesh.']],[124,150,272])
 heading('What the checks establish')
 para('This is an unbuilt prototype. All plates sliced on the X1 Carbon profile. Gear profiles, ideal motion and the reference pose were checked digitally. Flatness, friction, shaft stiffness, backlash and handling still need measurement. Allow for reprints.')
 para('The open frame spans about 310 × 564 × 142 mm, including the projecting control. Work from the rear with the Metonic dial at the top. In this orientation the auxiliary train is on the left. All dimensions are millimetres.')
@@ -131,7 +131,7 @@ heading('10   /   Front and phase differential')
 para('Turn the frame over without the sliders. Attach Zodiac, NodeDial and one outer ring to the front, centred on their respective shafts. Use removable adhesive on the exchangeable ring. Its zero is at the top. Bond Node to T, then Sun, BS2 and phaseSun to the annual tube in increasing distance from Face. The Moon pointer goes on Bcore with its second bore 40 mm above B at zero.')
 para('Slip phaseRod through Moon. The order from the viewer towards the mechanism is Phase, Moon, PS1, phaseMoon. Phase and phaseMoon are fixed to phaseRod. The rod turns inside the Moon pointer. Mesh phaseMoon with phaseSun before bonding Moon to Bcore and fitting Input. Use the arm’s outward direction as the phase index. Mark NEW there, FULL opposite and FIRST a quarter turn to the left on the face. This is an elongation dial.')
 heading('11   /   Commission under hand power')
-para('Turn the central Input clockwise as seen from the front. A year requires about 13.37 turns plus a small variable correction. Stop at the first sign of resistance and isolate the binding layer. The annual hand turns once and the node hand makes about 13.42 turns in a model year. With the rear up, support the frame on blocks clear of both hands and the control. Never rest it on the pointers.')
+para('There is no spring. With the engraved arrow facing out, bond Input to Bcore only. Turn clockwise from the front. See the illustrated guide on page 12. Stop at the first sign of resistance and isolate the binding layer. The annual hand turns once and the node hand makes about 13.42 turns in a model year. With the rear up, support the frame on blocks clear of both hands and the control. Never rest it on the pointers.')
 para('Lower each slider through the arm into the groove at the current radius. Lift and return it to the inner end before each track runs out. Remove sliders for transport, inversion and reverse travel near zero. Record play on reversal. Compare the first Saros after 223 model months and the Metonic return after 235. Physical performance is unverified.')
 def stack(names):
  rows=[['ID','Moving group','Z start','Z end','OD / bore','Mount or action']]
@@ -144,4 +144,17 @@ for label,ns in [('Front control and side branch',['year','moon','phase','A','S'
  para('All heights reference the front face at Z = 0. Shaft and sleeve diameters are in millimetres. A dash indicates an inapplicable diameter. Use the kit’s Parts.csv for full XY coordinates and gear counts.',10.8)
  stack(ns)
  para('A running bore turns freely. Bond spacers only to a member of the same moving group if needed for location. ES1 joins e3 to e4 and must remain free on Epipe. No shim may bridge independent shafts.',10.5,grey)
+page('12   |   Operation','Turn the instrument by hand')
+para('Face the Sun and Moon dial. The small ridged knob at its center is the only part you need to turn. Rotate it clockwise to advance time. The model has no spring, battery or motor.',13)
+photo('tmp/case-knob.png',37,y+6,546,206,(275,304,841,683))
+y-=218
+para('The black arrow shows the turning direction. The silver circle in the middle is the end of the shaft.',10.5,grey)
+heading('Find and install the knob')
+para('Use Input from plate 18, Display. The knob is about 22 mm across and 16 mm long, with an 8.24 mm bore. Print it with the engraved end up. For contrast, fill the recessed arrow with a dark paint pen. Keep paint away from the bore.')
+para('Slide the plain end onto the 8 mm Bcore shaft. Set the engraved face flush with the shaft end at Z = −34 mm. Bond only to Bcore. The Moon pointer shares this shaft. The outer Bpipe carries the Sun and must remain free to rotate independently.')
+heading('Check the drive')
+para('A complete turn moves the Moon pointer through one revolution. The Sun moves much less. About 13.37 knob turns make a model year on average. The exact advance varies as the lunar pin moves in its slot. Stop if anything binds. Lift the spiral sliders before they run out of track.')
+heading('Try the same motion in the viewer')
+para('Select Show knob and drag around the arrow, or press 1 turn. Full front returns to the full dial. Play supplies continuous simulated motion. The central input is a design choice based on a published hypothesis. This printed mechanism has yet to be tested by hand.')
+link('Open the drive close-up','https://jmrothberg.github.io/Antikythera/Antikythera.html#drive')
 end()

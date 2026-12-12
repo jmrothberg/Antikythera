@@ -9,7 +9,7 @@
       "role": "wheel",
       "axis": "year",
       "color": "gold",
-      "description": "229 test count, four arms",
+      "description": "comparison count, four arms",
       "bore": 14.24,
       "fit": "bond",
       "flip": false,
@@ -3597,17 +3597,17 @@
       "role": "hand",
       "axis": "moon",
       "color": "copper",
-      "description": "turn by hand",
+      "description": "Arrow faces out. Turn clockwise from front. Bond to Bcore only.",
       "bore": 8.24,
       "fit": "bond",
-      "flip": false,
+      "flip": true,
       "group": "main",
       "file": "Parts/Input.stl",
       "xy": [
         21.766,
         22.0
       ],
-      "volume": 4468.212
+      "volume": 4435.374
     },
     "handI": {
       "id": "handI",

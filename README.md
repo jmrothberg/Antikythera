@@ -1,18 +1,29 @@
-# Jonathan Rothberg's 2016 Antikythera
+# Jonathan Rothberg's 2026 Antikythera
 
 **[Run the interactive 3D mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html)** · **[View in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
 
-[![The moving gears, dial readings and part inspector](Preview.png)](https://jmrothberg.github.io/Antikythera/Antikythera.html)
+[![Jonathan Rothberg’s 2026 Antikythera, showing the front dial and hand drive](Social/Antikythera-2026.jpg)](https://jmrothberg.github.io/Antikythera/Antikythera.html)
 
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
-**Try this first.** Select **Pin & slot**, choose **1 day / s**, then press **Play**. Watch the red pin travel in the slot as the lunar correction changes sign. Select **Rear** and advance to cell 8 for a combined solar and lunar eclipse possibility. Open **X-ray archive** to compare detector projections with reconstructed CT sections.
+## How do I turn it?
+
+[**Show the drive knob**](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive) · [Viewer screenshot](Preview.png) · [Animated GIF](Social/Antikythera-2026.gif) · [Share image](Social/Antikythera-2026.jpg)
+
+**The model runs by hand. There is no spring or motor.** Face the Sun and Moon dial. Turn the ridged copper knob at the center **clockwise** to advance. One knob turn takes the Moon hand once around the dial. A model year takes about 13.37 turns on average. The lunar correction makes the exact advance vary.
+
+- **In the viewer** select **Show knob** and drag around the engraved arrow. Press **1 turn** to watch a full revolution or **Play** for continuous simulated turning. **Full front** takes you back to the dial. The counter reports turns of the Moon shaft.
+- **On the print** use [Input.stl](Parts/Input.stl) on [plate 18](Plates/18_Display.3mf). Point the engraved arrow outward and bond Input to the 8 mm inner Bcore shaft only. Keep the outer Bpipe free. See [Workshop, pp. 7 and 12](output/pdf/Workshop.pdf#page=12) for the assembly sequence, arrow and spiral resets.
+
+The central input follows a proposal by [Voulgaris and colleagues (2026)](https://doi.org/10.3390/heritage9030095). Other researchers propose a side drive. The knob, its engraved arrow and the hand controls are modern design choices.
+
+**Try the lunar gearing.** Select **Pin & slot**, choose **1 day / s**, then press **Play**. Watch the red pin travel in the slot as the lunar correction changes sign. Select **Rear** and advance to cell 8 for a combined solar and lunar eclipse possibility. Open **X-ray archive** to compare detector projections with reconstructed CT sections.
 
 The viewer runs in a modern WebGL 2 browser. No account, server or installation is required after downloading [the standalone HTML](https://raw.githubusercontent.com/jmrothberg/Antikythera/main/Antikythera.html) and saving it with the .html extension. Download [the repository ZIP](https://github.com/jmrothberg/Antikythera/archive/refs/heads/main.zip) and extract it for offline access to the documents, alternate viewer and linked parts. The [animated GLB](Antikythera.glb) plays one model year in 60 seconds. The HTML calculates motion at the time you select.
 
 ## Case and inscriptions
 
-Select **Case** to add or remove the estimated wooden enclosure. Choose **Front** or **Rear**, then **Set beside** to read the corresponding bronze cover, or **Closed** to see it in place. **Inscriptions** opens Greek excerpts, English glosses and a key to restored letters. The [case research notes](CASE.md) distinguish evidence, estimates and modern additions. The [228T viewer](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html#case) has the same controls.
+The viewer starts on **Front** with **Case off**. Use **Case** at the top to change the enclosure while keeping the same face and time. The neighboring **Covers** buttons control the two sheets separately from the case. Choose **Off** to expose the dials, **Beside** to read the corresponding bronze cover, or **Closed** to see it in place. **Inscriptions** opens Greek excerpts, English glosses and a key to restored letters. The [case research notes](CASE.md) distinguish evidence, estimates and modern additions. The [228T viewer](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html#case) has the same controls.
 
 ## PDFs in this repository
 
@@ -33,7 +44,7 @@ Could two proposed draconic gear trains be compared while keeping the frame, lun
 | Draconic turns per Saros | 242.000290135 | 242.000179130 |
 | Drift relative to 242 turns | +0.104449° | +0.064487° |
 | Minimum nominal tip width | 0.562 mm | 0.429 mm |
-| X1 Carbon slice estimate | 1,515 g · 52.74 h | 1,515 g · 52.74 h |
+| X1 Carbon slice estimate | 1,515 g · 52.75 h | 1,516 g · 52.74 h |
 
 The difference in angular drift is below ordinary printed play. The [audit](Validation/node-audit.csv) also identifies a numerical discrepancy in a published preprint. The [independent hole fit](Evidence/hole-fit.csv) and [angular frequency tests](Evidence/periods.csv) address different parts of the surviving object. None identifies a unique original instrument.
 
@@ -47,6 +58,6 @@ The difference in angular drift is below ordinary printed play. The [audit](Vali
 
 ## Historical scope
 
-This is a lunisolar reconstruction with a disputed node train, a hypothetical Callippic dial and a modern planar phase display. The HTML case is a visual hypothesis with selected inscription readings. The downloadable GLB and print kit retain the open frame. The model omits speculative five-planet gearing and an ancient absolute epoch. The eclipse table gives cyclic possibilities, not a modern ephemeris. The word “2016” belongs to the project title. This research edition dates to **12 December 2026**.
+This is a lunisolar reconstruction with a disputed node train, a hypothetical Callippic dial and a modern planar phase display. The HTML case is a visual hypothesis with selected inscription readings. The downloadable GLB and print kit retain the open frame. The model omits speculative five-planet gearing and an ancient absolute epoch. The eclipse table gives cyclic possibilities, not a modern ephemeris. This research edition dates to **12 December 2026**.
 
 [Research dossier](output/pdf/Research.pdf) · [Build and audit source](Tools) · [Data and software credits](THIRD_PARTY.md) · [Reproduction instructions](REPRODUCE.md)

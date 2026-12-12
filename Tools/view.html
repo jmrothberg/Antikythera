@@ -1,5 +1,15 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Jonathan Rothberg's 2016 Antikythera</title>
+<title>Jonathan Rothberg's 2026 Antikythera</title>
+<meta name="description" content="Turn the hand-driven Antikythera reconstruction. Explore 41 gears, Greek inscriptions, X-rays and two printable models.">
+<meta property="og:title" content="Jonathan Rothberg's 2026 Antikythera">
+<meta property="og:description" content="Turn the copper knob to follow the Sun, Moon and eclipse cycles. Explore the evidence and print your own reconstruction.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The reconstructed front dial and copper drive of Jonathan Rothberg’s 2026 Antikythera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.jpg">
+
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b151c;color:#e2e5dc;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;--br:#314046;--gold:#efc689;--sub:#a4b4b7;--teal:#8ed3cb}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--br);border-radius:6px;background:#18262d;padding:9px 13px;white-space:nowrap}button:hover,select:hover{background:#2a3a40;color:white}button.on,#play{background:var(--gold);color:#17232a;border-color:var(--gold)}main{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr) 324px}header,footer,nav,.line,.bar{display:flex;align-items:center;gap:9px}header{grid-column:1/-1;border-bottom:1px solid var(--br);padding:15px 22px;gap:18px}h1,h2,h3,p{margin:0}h1{font:clamp(18px,1.75vw,27px) Georgia;letter-spacing:-1px;color:#f1dec0}header small,.cap,h3{font-size:10px;color:var(--sub);letter-spacing:2px;text-transform:uppercase;font-weight:600}header small{display:block;margin-top:4px;font-size:9px}nav{margin:auto;flex-wrap:wrap;gap:5px}nav button{background:transparent;border-color:transparent;font-size:13px;color:#c1cccc}#space{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 43%,#25383f 0%,#14242d 46%,#0a141c 90%);overflow:hidden}#space canvas{display:block;width:100%;height:100%;touch-action:none}aside{background:#101c23;border-left:1px solid var(--br);overflow:auto;padding:0 19px}section{padding:17px 0;border-bottom:1px solid var(--br)}section:last-child{border:none}.line{justify-content:space-between;line-height:1.8}.line b,output{font-variant-numeric:tabular-nums;font-weight:500;color:var(--gold)}h3{margin:0 0 11px;color:var(--teal)}h2{font:23px Georgia;color:#f4e0bb;margin-bottom:6px}p{line-height:1.45;font-size:13px;color:var(--sub);margin:6px 0}#card{border-left:2px solid var(--gold);padding:0 0 0 12px;margin-top:10px}#part{width:100%;font-size:13px}input[type=range],input[type=checkbox]{accent-color:#d7b478;cursor:pointer}input[type=range]{height:14px;width:100%;margin:0}footer{border-top:1px solid var(--br);grid-column:1/-1;padding:15px 22px;background:#101b21;gap:15px}#time{flex:1;min-width:80px}#year{font:22px Georgia;min-width:94px}#play{min-width:78px}#overlay{position:absolute;top:16px;left:18px;pointer-events:none;font-size:11px;color:var(--sub);letter-spacing:1.5px}#tools{position:absolute;bottom:14px;left:14px;display:flex;gap:5px}#tools button{background:#14222dea;font-size:12px}#tools button.on{color:#f1c78a;border-color:#c49d65}#tools button:hover{background:#35494f}.options{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.options label{display:flex;align-items:center;font-size:13px;gap:3px}.muted{font-size:12px;color:var(--sub)}.bar{margin-top:10px}#ring{font-size:13px;padding:6px}dialog{color:#dfe9e3;background:#0f1a21;border:1px solid var(--br);border-radius:12px;max-width:min(1000px,95vw);padding:22px;max-height:96vh}dialog::backdrop{background:#000b}#photo{display:block;width:100%;height:61vh;object-fit:contain;cursor:zoom-in;background:#05090c;margin:12px 0}#photo.zoom{height:auto;cursor:zoom-out}#status{position:absolute;left:45%;top:40%;color:var(--gold)}.compact{font-size:12px}#gearhint{color:var(--sub);font-size:11px;position:absolute;bottom:21px;right:18px;pointer-events:none}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.gold{color:var(--gold)}#phase{height:32px;width:32px;border-radius:50%;border:1px solid #b5a77c;display:block}#month{font-size:12px}#eclipse{color:var(--teal)}#lab{cursor:pointer}#lab:hover{color:white}
 @media(max-width:1230px){header{gap:6px;padding:10px}nav button{padding:7px}header small,#gearhint{display:none}main{grid-template-columns:minmax(0,1fr) 285px}footer{gap:6px;padding:10px}button,select{padding:7px}h1{font-size:19px}}
@@ -8,9 +18,6 @@ main>*{min-width:0}h1{line-height:1.12}#part{max-width:100%}#card{overflow-wrap:
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}nav{min-width:0}header>div{flex:1;min-width:185px}nav button{flex-shrink:0}header{padding:10px 12px 7px}header h1{max-width:100%;text-wrap:balance;letter-spacing:-.4px}#overlay{font-size:10px}#tools{left:8px;gap:4px}#tools button{padding:8px}#evidence{font-size:12px}#images{min-width:0}}
 @media(max-width:550px){footer{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;padding:8px;gap:5px}footer>*{min-width:0}#time{grid-column:1/-1}#speed{grid-column:3}#year{white-space:nowrap;font-size:16px}#back,#next,#more{grid-row:2}#more{grid-column:3/5}nav button{padding:7px 6px;font-size:12px}#gearhint{display:none}#play{min-width:0}dialog{padding:12px}}
 @media(max-width:550px){nav{justify-content:space-between;gap:0}nav button{padding:7px 3px;font-size:11.6px}}@media(max-width:360px){nav{display:grid;grid-template-columns:repeat(3,1fr)}}
-#case{display:flex;align-items:center;gap:6px;color:var(--gold);border-color:#a57c4a}#case.on{background:#efc689;color:#111e25}#case svg{width:17px;height:17px}
-#caseTools{display:flex;gap:5px}#caseTools[hidden],.cased #gearhint,.cased #frame,.cased #faces,.cased #solo{display:none}
-#tools #read{border-color:#78b6ac;color:var(--teal)}#covers{font-size:12px;background:#14222dea;padding:7px}
 #inscriptions{width:790px;max-height:88dvh}#inscriptions h2{font-size:22px}#inscriptions h3{margin:0 0 5px}
 #inscriptions .intro{font-size:14px;line-height:1.56;margin:10px 0 14px;color:#c1ced0}
 #inscriptions section{padding:22px 0 6px}#inscriptions em{font-style:normal;color:var(--teal)}
@@ -18,20 +25,53 @@ main>*{min-width:0}h1{line-height:1.12}#part{max-width:100%}#card{overflow-wrap:
 .reading small{color:var(--sub)}.reading [lang]{color:var(--gold);font:16px/1.5 Georgia,serif;overflow-wrap:anywhere}
 #inscriptions .line{position:sticky;top:-22px;background:#0f1a21;padding:7px 0;border-bottom:1px solid var(--br)}
 #inscriptions a{font-size:13px}#inscriptions .line h2{margin:0}
-@media(min-width:1001px) and (max-width:1390px){header{gap:9px;padding:12px}nav button{padding:7px}header h1{font-size:20px;letter-spacing:-.5px}}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 18px;padding:12px 20px;background:#0d1a21}
+header h1{font-size:clamp(20px,1.76vw,29px);line-height:1.13}
+#title{display:flex;align-items:center;gap:12px;grid-column:1/-1}
+#title h1{margin-right:auto}
+#case,#covers,#drivebar,#layers{display:flex;align-items:center;gap:6px}
+#title button,#drivebar button,#layers button{padding:8px 12px;font-size:13px}
+#case{border-color:#c99a61;color:var(--gold);font-weight:600}
+#case.on,#drive.on{color:#10202b}
+#case svg{width:16px;height:16px}
+#caseFlag{font-size:11px;border:1px solid currentColor;padding:1px 4px;border-radius:4px;text-transform:uppercase}
+#covers{padding-left:12px;border-left:1px solid #35494f}
+#covers span{font-size:12px;color:var(--sub);padding-right:2px}
+#covers button{background:transparent;color:#d7e3e2;font-size:12px;padding:7px 10px}
+#covers button.on{background:#264548;color:#a3e1d5;border-color:#608c86}
+#views{order:initial;margin:0;gap:4px;display:flex;flex-wrap:nowrap;width:100%}
+#views button{font-size:13px;padding:8px 12px}
+#read,#evidence,#drive{color:var(--teal)}
+#drivebar{justify-content:flex-end}#turn{border-color:#cc8954;color:var(--gold)}
+#driveinfo{color:#a8bebf;font-size:12px;margin-right:5px}
+#handNote{color:#ccd6d3}#turns{font-size:15px;white-space:nowrap}
+#layers{margin-top:11px}#layers button{font-size:12px;flex:1}
+#layers[hidden],#gearhint[hidden]{display:none}
+#tools{bottom:13px}
+#tools button{padding:7px 12px}
+#gearhint{font-size:12px}
+#guide{display:none;position:absolute;bottom:12px;right:14px;text-align:right;pointer-events:none;font-size:13px;color:#fae1b6;background:#0b151ce8;border:1px solid #593e2d;border-radius:6px;padding:8px 12px}
+#space.manual #guide{display:block}#space.manual #gearhint{display:none}
+#guide span{font-weight:600;color:#ffce8a}
+#labelknob{position:absolute;color:#f8cb92;border:1px solid #ab7949;border-radius:99px;background:#121d24f2;font-size:12px;white-space:nowrap;pointer-events:none;padding:5px 9px;transform:translate(0,-50%)}
+#labelknob:before{content:"";position:absolute;top:50%;left:calc(-1 * var(--lead));width:var(--lead);border-bottom:1px solid #ffd59c}
+@media(max-width:1220px){header{padding:10px 12px;gap:8px}#title{gap:7px}#views button,#title button,#drivebar button{padding:7px 8px}#driveinfo{font-size:11px}#title h1{font-size:20px}#covers{padding-left:7px}#gearhint{display:none}}
+@media(max-width:1000px){header{display:flex;flex-direction:column;align-items:stretch;gap:8px}header>div{flex:auto}#title{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}#title h1{grid-column:1/3}#case{justify-self:end}#covers{padding-left:0;border:none}#views{justify-content:space-between;gap:1px}#drivebar{justify-content:space-between}main{grid-template-rows:auto clamp(340px,54dvh,640px) auto auto}#title button,#views button,#drivebar button{font-size:12px;padding:7px 8px}#gearhint{display:none}#labelknob{font-size:11px}}
 @media(max-width:800px){#inscriptions .reading{grid-template-columns:64px minmax(0,1fr)}.reading span:last-child{grid-column:2}#inscriptions .line h2{font-size:20px}}
-@media(max-width:550px){header>div{min-width:0}#case{font-size:12px;padding:7px;gap:4px}#case svg{width:14px}#evidence{font-size:0}#evidence:before{content:'X-rays';font-size:12px}#inscriptions .line{top:-12px}#tools #read,#tools #covers{padding:7px 5px;font-size:12px}#tools{bottom:10px}#overlay{top:10px;left:12px}}
-@media(max-width:360px){.cased #tools button{padding:6px}#tools #covers{max-width:87px}}
+@media(max-width:550px){#title h1{font-size:17px}#title button,#views button,#drivebar button{padding:6px 5px;font-size:11.5px}#views button{padding:7px 3px}#covers{gap:3px}#covers span{font-size:11px}#case svg{display:none}#caseFlag{font-size:9px}header{padding:8px 9px;gap:6px}#driveinfo{font-size:11px;line-height:1.25}#inscriptions .line{top:-12px}#tools{bottom:9px}#overlay{top:10px;left:12px}#tools button{font-size:11px;padding:7px 8px}#guide{bottom:9px;right:8px;max-width:55%;font-size:11px;padding:5px}#labelknob{padding:4px 6px}#evidence{font-size:0!important}#evidence:before{content:'X-rays';font-size:11.5px}}
+@media(max-width:376px){#title button,#views button,#covers button,#drivebar button{font-size:10.5px;padding:6px 3px}#covers span{font-size:10px}#title{gap:3px}#views{gap:0}#views button{font-size:10px;padding:7px 2px}#driveinfo{font-size:10.5px}#title h1{font-size:16px}}
 </style>
 <main>
-<header><div><h1>Jonathan Rothberg's 2016 Antikythera</h1><small>Research edition &nbsp; / &nbsp; December 2026</small></div>
+<header><div id="title"><h1>Jonathan Rothberg's 2026 Antikythera</h1>
+<button id="case" aria-pressed="false" title="Add or remove the estimated wooden enclosure"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 10 1 18 5 18 15 10 19 2 15Z M2 5 10 9 18 5 M10 9V19"/></svg>Case <span id="caseFlag">Off</span></button>
+<div id="covers" role="group" aria-label="Bronze covers"><span>Covers</span><button data-lid="open" aria-pressed="true">Off</button><button data-lid="beside" aria-pressed="false">Beside</button><button data-lid="closed" aria-pressed="false">Closed</button></div>
+<button id="read" aria-haspopup="dialog">Inscriptions</button><button id="evidence" aria-label="X-ray archive">X-ray archive ↗</button></div>
 <nav id="views"><button data-v="train">Gear train</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="lunar">Pin &amp; slot</button><button data-v="explode">Exploded</button><button data-v="all">Assembly</button></nav>
-<button id="case" aria-pressed="false" title="Show or remove the reconstructed case"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 10 1 18 5 18 15 10 19 2 15Z M2 5 10 9 18 5 M10 9V19"/></svg>Case</button>
-<button id="evidence">X-ray archive ↗</button></header>
-<div id="space"><div id="status">Loading the instrument…</div><div id="overlay"></div><div id="tools"><button id="resetView">Fit</button><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="frame">Frame</button><button id="faces">Dials</button><button id="solo">Isolate</button><div id="caseTools" hidden><select id="covers" aria-label="Position of the bronze covers"><option value="open">Covers off</option><option value="beside">Set beside</option><option value="closed">Closed</option></select><button id="read" aria-haspopup="dialog">Inscriptions</button></div></div><div id="gearhint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part</div></div>
-<aside><section><div class="line"><h3>Dial readings</h3><canvas width=88 height=88 id=phase></canvas></div>
+<div id="drivebar"><span id="driveinfo">Hand powered · No spring</span><button id="drive" aria-pressed="false">Show knob</button><button id="turn" title="Simulate one clockwise turn of the front knob">↻ 1 turn</button></div></header>
+<div id="space"><div id="status">Loading the instrument…</div><div id="overlay"></div><div id="tools"><button id="resetView">Fit</button><button id="zoomIn">＋</button><button id="zoomOut">−</button></div><div id="labelknob" hidden>↻ Drag knob</div><div id="guide">Drag clockwise to advance<br><span id="guideTurns">0.000 turns</span></div><div id="gearhint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part</div></div>
+<aside><section><div class="line"><h3>Manual drive</h3><output id="turns">0.000 turns</output></div><p id="handNote">Turn the copper center knob clockwise from the front. Play simulates turning it by hand.</p></section><section><div class="line"><h3>Dial readings</h3><canvas width=88 height=88 id=phase></canvas></div>
 <div id="values"></div><p id="month"></p><p id="eclipse"></p></section>
-<section><h3>Part inspector</h3><select id="part" aria-label="Selected component"></select><div id="card"></div></section>
+<section><h3>Part inspector</h3><select id="part" aria-label="Selected component"></select><div id="card"></div><div id="layers"><button id="frame" title="Show the supporting frame">Frame</button><button id="faces">Dials</button><button id="solo">Isolate</button></div></section>
 <section><h3>Reconstruction</h3><a href="Variant228/Antikythera.html">229T · Switch to 228T ↗</a><div class=line>Front divisions<select id="ring"><option>354</option><option>355</option><option>365</option></select></div>
 <div class=line>Separate layers <output id="dist">0%</output></div><input id="sep" aria-label="Explode" type="range" min=0 max=100 value=0>
 <p id="note"></p><div class=options><a href="output/pdf/Workshop.pdf">Workshop ↗</a><a href="output/pdf/Research.pdf">Research ↗</a><a href="output/pdf/Templates.pdf">Templates ↗</a><a href="Evidence/composite.pdf">Fragment C ↗</a><a href="https://github.com/jmrothberg/Antikythera/blob/main/PUBLICATIONS.md">Publications ↗</a><a href="https://github.com/jmrothberg/Antikythera/blob/main/CONTRIBUTIONS.md">Contributions ↗</a><a href="Parts.csv">Parts ↗</a></div></section>

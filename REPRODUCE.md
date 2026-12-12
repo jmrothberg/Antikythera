@@ -52,7 +52,7 @@ python Tools/research.py
 python Tools/pdfcheck.py Workshop Templates Research
 ```
 
-The headless browser checks expect Chrome at its standard macOS path. The case test checks both editions, four PDF paths, five inscription panels, mobile sizing, the year 11 repeat and restoration of the previous view. It captures the case images for page 9 of the research report. It captures the views used in the reports. The document source uses Arial, Georgia and Courier New from the local macOS supplemental fonts. The final check uses pdftoppm. The comparison script and documentation are development tools. No such dependencies are needed to run the HTML.
+The headless browser checks expect Chrome at its standard macOS path. The case test checks both editions, four PDF paths, five inscription panels, mobile sizing, the year 11 repeat the default open view, switching the case on each face, a half-turn drag and the single-turn control. It captures the case images for page 9 of the research report and page 12 of Workshop. It captures the views used in the reports. The document source uses Arial, Georgia and Courier New from the local macOS supplemental fonts. The final check uses pdftoppm. The comparison script and documentation are development tools. No such dependencies are needed to run the HTML.
 
 ## Reading the outputs
 

@@ -21,8 +21,12 @@ def channel(target,path,array):
 for i,key in enumerate(main):
  a=parts[key];m=geo[key];gl['scenes'][0]['nodes'].append(i)
  g=dict(name=key,primitives=[dict(attributes=dict(POSITION=acc(m.vertices/1000,'VEC3',b=True)),indices=acc(m.faces.flatten(),'SCALAR',5125),material=list(palette).index(a['color']))])
+ if key=='Input':
+  tint=np.ones_like(m.vertices)
+  tint[np.abs(m.vertices[:,2]-.88)<.001]=.045
+  g['primitives'][0]['attributes']['COLOR_0']=acc(tint,'VEC3')
  gl['meshes'].append(g)
- gl['nodes'].append(dict(mesh=i,name=key,translation=[a[k]/1000 for k in ['x','y','z']],extras={'axis':a['axis'],'part':key}))
+ gl['nodes'].append(dict(mesh=i,name=key,translation=[a[k]/1000 for k in ['x','y','z']],extras={'axis':a['axis'],'part':key,**({'operation':'Manual drive on Bcore. Turn clockwise from the front. No spring.'} if key=='Input' else {})}))
  if a['axis']=='fix':continue
  seq=np.array([transform(a,w,t) for t,w in zip(times,angles)])
  if np.ptp(seq[:,:3],axis=0).max()>1e-7:channel(i,'translation',seq[:,:3]/1000)

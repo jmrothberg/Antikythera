@@ -7,7 +7,7 @@ def paper(tag,title,note):
  if num:canvas.showPage()
  num+=1;canvas.setPageSize((297*mm,420*mm))
  canvas.saveState();canvas.scale(mm,mm)
- txt(16,400,"JONATHAN ROTHBERG'S 2016 ANTIKYTHERA",'bold',3.1,teal);txt(281,400,'%s     /     %02d'%(tag,num),'bold',3.1,copper,'right')
+ txt(16,400,"JONATHAN ROTHBERG'S 2026 ANTIKYTHERA",'bold',3.1,teal);txt(281,400,'%s     /     %02d'%(tag,num),'bold',3.1,copper,'right')
  rule(16,395,281,395,teal,.25);txt(16,378,title,'serif',8.3)
  for i,s in enumerate(simpleSplit(note,'body',4,262)):txt(16,366-5.7*i,s,'body',4,grey)
  txt(16,31,'A3     /     PRINT AT 100%     /     VERIFY THIS 100 mm LINE BEFORE USING AS A PATTERN','bold',3,teal)
