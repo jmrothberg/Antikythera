@@ -12,7 +12,7 @@
 
 Copyright 2026 JMR Enterprises, all rights reserved.
 
-[![Jonathan Rothberg's Antikythera Watch — open the interactive 3D prototype](Watch.png)](https://jmrothberg.github.io/Antikythera/Watch.html)
+[![Jonathan Rothberg's Antikythera Watch — open the interactive 3D prototype](Social/Watch-JMR-2026.jpg)](https://jmrothberg.github.io/Antikythera/Watch.html)
 
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
