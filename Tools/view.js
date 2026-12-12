@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
 import {gunzipSync} from 'fflate'
 const $=id=>document.getElementById(id),space=$('space'),tau=2*Math.PI,{sin,cos,abs,atan2}=Math,frac=x=>x-Math.floor(x)
+if(!document.createElement('canvas').getContext('webgl2')){$('status').style.left='10%';$('status').textContent='Enable WebGL 2 to run this model, or open the GLB in a 3D viewer.';throw Error('WebGL 2 required')}
 const bin=gunzipSync(Uint8Array.from(atob(B64),v=>v.charCodeAt(0))),scene=new T.Scene(),cam=new T.OrthographicCamera(-300,300,300,-300,1,5000),render=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
 render.setPixelRatio(Math.min(devicePixelRatio,2));space.prepend(render.domElement)
 const ctl=new OrbitControls(cam,render.domElement);ctl.enableDamping=true;ctl.dampingFactor=.16;ctl.minZoom=.22;ctl.maxZoom=26;ctl.zoomToCursor=true
@@ -79,7 +80,7 @@ const months=[];for(let j=1;j<=19;j++)for(let name of 'Phoinikaios Kraneios Lano
 function mark(){
  let a=parts[selection],mates=D.pairs.filter(e=>e.includes(selection)).flat().filter(i=>i!==selection)
  $('part').value=a.id
- $('card').innerHTML='<h2>'+a.id+' &nbsp; '+(labels[a.id]||a.role)+'</h2><p>'+(a.teeth?a.teeth+' teeth &nbsp; · &nbsp; m '+a.module+' mm<br>Meshes with '+mates.join(', ')+'<br>':'')+ (a.bore?'Bore Ø '+a.bore.toFixed(2)+' mm &nbsp; · &nbsp; ':'')+'Z '+a.z.toFixed(2)+' → '+(a.z+a.h).toFixed(2)+' mm<br>'+(a.description||a.role)+' · '+(a.fit||'')+'</p><a class="compact" href="'+a.file+'">STL ↗</a> &nbsp; <a class="compact" href="Plates/'+D.plates[selection]+'.3mf">Plate '+D.plates[selection].replace('_',' ')+' ↗</a>'
+ $('card').innerHTML='<h2>'+a.id+' &nbsp; '+(labels[a.id]||a.role)+'</h2><p>'+(a.teeth?a.teeth+' teeth &nbsp; · &nbsp; m '+Number(a.module.toFixed(5))+' mm<br>Meshes with '+mates.join(', ')+'<br>':'')+ (a.bore?'Bore Ø '+a.bore.toFixed(2)+' mm &nbsp; · &nbsp; ':'')+'Z '+a.z.toFixed(2)+' → '+(a.z+a.h).toFixed(2)+' mm<br>'+(a.description||a.role)+(a.fit?' · '+a.fit:'')+'</p><a class="compact" href="'+a.file+'">STL ↗</a> &nbsp; <a class="compact" href="Plates/'+D.plates[selection]+'.3mf">Plate '+D.plates[selection].replace('_',' ')+' ↗</a>'
  for(let a of entries)model[a.id].material.emissive.set(a.id===selection?0x61370e:0)
 }
 for(let a of [...entries].sort((a,b)=>(a.role!=='wheel')-(b.role!=='wheel')||a.id.localeCompare(b.id,'en',{numeric:true})))$('part').add(new Option(a.id+'    ·    '+(labels[a.id]||a.role),a.id))
@@ -101,7 +102,9 @@ function resize(){
  let h=Math.max(span,wide/ratio)/2;cam.top=h;cam.bottom=-h;cam.left=-h*ratio;cam.right=h*ratio;cam.updateProjectionMatrix()
 }
 new ResizeObserver(()=>{resize();dirty=true}).observe(space)
+let carrierFocus=0
 function view(v){
+ carrierFocus=0
  mode=v;isolated=false;sep=v==='explode'?1:0
  frame=['rear','front','all'].includes(v);faces=frame||v==='explode'
  let [x,y,z,dx,dy,dz,height,width,key,title]={
@@ -118,6 +121,10 @@ function view(v){
 }
 function move(){
  const w=solve(t)
+ if(mode==='lunar'&&!isolated){
+   const delta=new T.Vector3(28*(cos(w.carrier)-cos(carrierFocus)),28*(sin(w.carrier)-sin(carrierFocus)),0)
+   cam.position.add(delta);ctl.target.add(delta);carrierFocus=w.carrier
+ }
  for(let a of entries){
   let m=model[a.id],{x,y,z,axis:s}=a,b=w[s]||0
   if(['K','J','carrier'].includes(s)&&x>0){
