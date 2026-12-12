@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 dest=Variant228
-mkdir -p $dest/Tools $dest/Evidence
+mkdir -p $dest/Tools $dest/Evidence $dest/tmp
 cp Tools/{build,kinematics,check,plates,verify,slice}.py $dest/Tools/
 cp Evidence/EP.json $dest/Evidence/
 cd $dest
