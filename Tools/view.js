@@ -1,0 +1,172 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
+import {gunzipSync} from 'fflate'
+const $=id=>document.getElementById(id),space=$('space'),tau=2*Math.PI,{sin,cos,abs,atan2}=Math,frac=x=>x-Math.floor(x)
+const bin=gunzipSync(Uint8Array.from(atob(B64),v=>v.charCodeAt(0))),scene=new T.Scene(),cam=new T.OrthographicCamera(-300,300,300,-300,1,5000),render=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
+render.setPixelRatio(Math.min(devicePixelRatio,2));space.prepend(render.domElement)
+const ctl=new OrbitControls(cam,render.domElement);ctl.enableDamping=true;ctl.dampingFactor=.16;ctl.minZoom=.22;ctl.maxZoom=26;ctl.zoomToCursor=true
+const env=new T.PMREMGenerator(render);scene.environment=env.fromScene(new RoomEnvironment(),.035).texture;scene.environmentIntensity=.58
+render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
+render.toneMapping=T.ACESFilmicToneMapping;render.toneMappingExposure=1.08
+const patina=document.createElement('canvas');patina.width=patina.height=768
+const ctx=patina.getContext('2d'),pixels=ctx.createImageData(768,768)
+let seed=23;function uniform(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let j=0;j<768;j++)for(let i=0;i<768;i++){
+ let r=Math.hypot(i-384,j-384),b=227+10*sin(r*2.9)+7*sin(i*.03)*cos(j*.05)+20*(uniform()-.5)+6*cos(r*.7)
+ let k=(j*768+i)*4;pixels.data.set([b,b,b,255],k)
+}
+ctx.putImageData(pixels,0,0)
+const metal=new T.CanvasTexture(patina);metal.colorSpace=T.SRGBColorSpace;metal.anisotropy=8
+
+for(let [x,y,z,p,c] of [[-500,600,650,2,0xffedd7],[300,40,-480,1.8,0xffe4bf],[500,-400,500,.64,0xc7dcff]]){
+ const l=new T.DirectionalLight(c,p);l.position.set(x,y,z);scene.add(l)
+ if(p>1){l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-390,right:390,top:390,bottom:-390,near:20,far:1820});l.shadow.normalBias=.21;l.shadow.bias=-.00014;l.shadow.camera.updateProjectionMatrix()}}
+const palette={frame:0x294245,steel:0xaab7b6,blue:0x36888a,gold:0xe5ac59,bronze:0xb97135,moon:0xd9ded2,copper:0xd48756,red:0xed5d36,dark:0x142f36,phase:0xfce6b9,dial:0xc18f53}
+const model={},parts=D.parts,entries=Object.values(parts).filter(a=>a.group!=='test')
+const labels={b1:'Main wheel',b2:'Annual drive',a1:'Side transmission',e3:'Apsidal carrier',e4:'Saros drive',e5:'Mean Moon input',e6:'Variable Moon return',e1:'Lunar return',b3:'Moon output',k1:'Pin wheel',k2:'Slotted follower',r1:'Fragment D trial',d2:'Sidereal multiplier',n1:'Metonic drive',n3:'Games drive',q1:'Callippic output',o1:'Games output',i1:'Exeligmos output',g1:'Saros output',m3:'Carrier drive',t1:'Draconic trial'}
+for(const a of entries){
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(bin.buffer,bin.byteOffset+a.offset,a.nv*3),3))
+ g.setIndex(new T.BufferAttribute(new Uint32Array(bin.buffer,bin.byteOffset+a.offset+a.nv*12,a.nf*3),1));g.computeVertexNormals()
+ const material=new T.MeshStandardMaterial({color:palette[a.color],metalness:a.color==='frame'?.46:.69,roughness:a.role==='wheel'?.33:.49,flatShading:true})
+ const pos=g.attributes.position;const uv=new Float32Array(a.nv*2),extent=Math.max(...a.xy)
+ for(let i=0;i<a.nv;i++){uv[2*i]=.5+pos.getX(i)/extent;uv[2*i+1]=.5+pos.getY(i)/extent}
+ g.setAttribute('uv',new T.BufferAttribute(uv,2))
+ if(['wheel','dial','hand'].includes(a.role)){material.map=metal;material.roughness=.42}
+ const m=new T.Mesh(g,material);m.castShadow=m.receiveShadow=true;model[a.id]=m;scene.add(m);m.name=a.id
+ if(a.role==='wheel'){
+  const edge=new T.EdgesGeometry(g,40);let line=new T.LineSegments(edge,new T.LineBasicMaterial({color:0xffdf9c,transparent:true,opacity:.10}));m.add(line)
+ }
+}
+function decal(id,r,z,front,draw){
+ const can=document.createElement('canvas');can.width=can.height=r>60?2048:512
+ const c=can.getContext('2d');c.translate(can.width/2,can.width/2);c.scale(can.width/(2*r),can.width/(2*r));c.fillStyle='#201f19';c.textAlign='center';c.textBaseline='middle'
+ draw(c,(s,theta,rr,size,col='#24211b',bold='500')=>{c.save();c.rotate(theta);c.font=bold+' '+size+'px Georgia';c.fillStyle=col;c.fillText(s,0,-rr);c.restore()})
+ let tex=new T.CanvasTexture(can);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8
+ let p=new T.Mesh(new T.PlaneGeometry(r*2,r*2),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,alphaTest:.2}));p.position.z=z;p.rotation.y=front?Math.PI:0;model[id].add(p)
+}
+for(let [id,u,tr] of [['SpiralN',235,5],['SpiralG',223,4]]){
+ decal(id,116,6.04,false,(c,f)=>{
+  c.strokeStyle='#614528';c.lineWidth=1.32;c.beginPath()
+  for(let i=0;i<=2000;i++){let th=tau*tr*i/2000,r=81+31*i/2000;c.lineTo(r*sin(th),-r*cos(th))}c.stroke()
+  for(let i=0;i<u;i++){
+   let a=tau*(i+.5)*tr/u,r=81+31*(i+.5)/u;let txt=id==='SpiralG'?D.ep[i+1]:''
+   f((i+1)+(txt?' '+txt:''),a,r-3.05,txt?2.24:2.1,txt?'#72271d':'#382814','bold')
+  }
+  c.strokeStyle='#52391a';for(let r of [18,78,114.8]){c.beginPath();c.arc(0,0,r,0,tau);c.lineWidth=.48;c.stroke()}
+  f(id==='SpiralN'?'METONIC':'SAROS',0,47,9)
+  f(id==='SpiralN'?'235 MONTHS   /   19 YEARS':'223 MONTHS   /   4 TURNS',0,36,3.8)
+  f(id==='SpiralN'?'FIVE TURNS':'ECLIPSE POSSIBILITIES',0,-48,4.2)
+  let axes=id==='SpiralN'?['O','Q']:['I']
+  for(let name of axes){
+   let x=D.axes[name][0]-D.axes[id.slice(-1)][0];c.save();c.translate(x,0)
+   let v=name==='I'?3:4;c.beginPath();c.arc(0,0,14,0,tau);c.lineWidth=.6;c.stroke()
+   for(let j=0;j<v;j++){let a=(name==='O'?-1:1)*tau*j/v;f(name==='I'?['0','+8','+16'][j]:String(j+1),a+(name==='O'?-1:1)*Math.PI/v,10,3.3)
+    c.beginPath();c.moveTo(6*sin(a),-6*cos(a));c.lineTo(14*sin(a),-14*cos(a));c.stroke()}
+   f({O:'GAMES',Q:'CALLIPPIC',I:'EXELIGMOS'}[name],0,-18,3.4);c.restore()
+  }
+ })
+}
+decal('Zodiac',108,-.06,true,(c,f)=>'ARIES TAURUS GEMINI CANCER LEO VIRGO LIBRA SCORPIO SAGITTARIUS CAPRICORN AQUARIUS PISCES'.split(' ').forEach((s,i)=>f(s,tau*(i+.5)/12,99,4.3,'#f5cf91')))
+for(let n of [354,355,365])decal('scale'+n,117,-.05,true,(c,f)=>{for(let j=0;j<n-5;j+=10)f(String(j),tau*j/n,111.35,2.5)})
+decal('Phase',15,-.08,true,(c,f)=>{c.fillStyle='#142128';c.beginPath();c.arc(0,0,15,Math.PI,2*Math.PI);c.fill();['NEW','FIRST','FULL','LAST'].forEach((x,i)=>f(x,-tau*i/4,10.5,2.8,i===0?'#eee0b8':'#ae6e32','bold'))})
+function solve(t){
+ let y=t*tau,h=-y*64/38,mean=-y*254/19,carrier=-y*477/4237,K=2*carrier-mean,k=K-carrier,d=atan2(2.0625*sin(k),18-2.0625*cos(k)),moon=-mean+d,A=-y*parts.b1.teeth/48,S=-A*63/parts.s1.teeth,F=-carrier*188/53,G=-F*30/54
+ return {year:y,fix:0,A,S,T:-S*parts.s2.teeth/parts.t1.teeth,L:h,C:h,D:-2*h,M:-h*53/96,mean,carrier,K,J:K+d,moon,return:-moon,phase:2*moon-y,N:-y*5/19,P:y*5/76,Q:-y/76,O:y/4,F,G,H:-G/3,I:G/12,d}
+}
+let t=0,mode='train',frame=false,faces=false,isolated=false,selection='e3',on=false,sep=0,scale=354,span=600,wide=450,hover=false
+const months=[];for(let j=1;j<=19;j++)for(let name of 'Phoinikaios Kraneios Lanotropios Machaneus Dodekateus Eukleios Artemisios Psydreus Gameilios Agrianios Panamos Apellaios'.split(' ')){months.push([j,name]);if(name==='Eukleios'&&[1,3,6,9,11,14,17].includes(j))months.push([j,name+' II'])}
+function mark(){
+ let a=parts[selection],mates=D.pairs.filter(e=>e.includes(selection)).flat().filter(i=>i!==selection)
+ $('part').value=a.id
+ $('card').innerHTML='<h2>'+a.id+' &nbsp; '+(labels[a.id]||a.role)+'</h2><p>'+(a.teeth?a.teeth+' teeth &nbsp; · &nbsp; m '+a.module+' mm<br>Meshes with '+mates.join(', ')+'<br>':'')+ (a.bore?'Bore Ø '+a.bore.toFixed(2)+' mm &nbsp; · &nbsp; ':'')+'Z '+a.z.toFixed(2)+' → '+(a.z+a.h).toFixed(2)+' mm<br>'+(a.description||a.role)+' · '+(a.fit||'')+'</p><a class="compact" href="'+a.file+'">STL ↗</a> &nbsp; <a class="compact" href="Plates/'+D.plates[selection]+'.3mf">Plate '+D.plates[selection].replace('_',' ')+' ↗</a>'
+ for(let a of entries)model[a.id].material.emissive.set(a.id===selection?0x61370e:0)
+}
+for(let a of [...entries].sort((a,b)=>(a.role!=='wheel')-(b.role!=='wheel')||a.id.localeCompare(b.id,'en',{numeric:true})))$('part').add(new Option(a.id+'    ·    '+(labels[a.id]||a.role),a.id))
+function show(){
+ const train=['K','J','mean','return','carrier'],friends=D.pairs.filter(e=>e.includes(selection)).flat()
+ for(let a of entries){
+  let yes=true
+  if(['post','tie','frame'].includes(a.role))yes=frame
+  if(['hand','slider','dial'].includes(a.role)||a.id.startsWith('phase')||a.id==='PS1')yes=faces
+  if(a.id.startsWith('scale'))yes=faces&&a.id==='scale'+scale
+  if(mode==='lunar'&&!frame)yes=train.includes(a.axis)&&a.z>=62
+  if(isolated)yes=a.id===selection||friends.includes(a.id)
+  model[a.id].visible=yes
+ }
+ for(let [id,v] of [['frame',frame],['faces',faces],['solo',isolated]])$(id).classList.toggle('on',v)
+}
+function resize(){
+ let x=space.clientWidth,y=space.clientHeight,ratio=x/y;render.setSize(x,y,false)
+ let h=Math.max(span,wide/ratio)/2;cam.top=h;cam.bottom=-h;cam.left=-h*ratio;cam.right=h*ratio;cam.updateProjectionMatrix()
+}
+new ResizeObserver(()=>{resize();dirty=true}).observe(space)
+function view(v){
+ mode=v;isolated=false;sep=v==='explode'?1:0
+ frame=['rear','front','all'].includes(v);faces=frame||v==='explode'
+ let [x,y,z,dx,dy,dz,height,width,key,title]={
+  train:[-13,-42,43,515,222,890,523,471,'e3','01   /   41 WHEELS'],
+  front:[-22,0,0,0,0,-1000,337,385,'b1','02   /   SUN & MOON'],
+  rear:[0,-41,87,0,0,1000,612,375,'SpiralG','03   /   CYCLE DIALS'],
+  lunar:[28,-40,76,255,-330,1000,143,172,'k2','04   /   LUNAR ANOMALY'],
+  explode:[-10,-38,45,860,365,430,740,870,'e4','05   /   AXIAL SEPARATION'],
+  all:[-12,-42,36,480,225,930,645,462,'ReaderN','06   /   FULL ASSEMBLY']
+ }[v]
+ $('overlay').textContent=title;selection=key;span=height;wide=width;cam.zoom=1;ctl.target.set(x,y,z);cam.position.set(x+dx,y+dy,z+dz);ctl.update();resize()
+ $('sep').value=sep*100;$('dist').textContent=sep*100+'%';$('note').textContent={train:'The blue side train tests one disputed use of Fragment D. Select a gear to inspect its plate and tooth count.',front:'Outer divisions are interchangeable. They do not set the length of the model year.',rear:'S and L mark solar and lunar possibilities. Lowercase denotes reconstruction. Physical cursors require lifting at a cycle boundary.',lunar:'The carrier turns while the pin slides. A 2.0625 mm offset on an 18 mm arm produces a ±6.58° correction.',explode:'The layer spacing is exaggerated. Shaft lengths stay fixed. Turn the frame on to see the bearings.',all:'Reference zero is a workshop setting. It has no assigned ancient date.'}[v]
+ document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));mark();show();move()
+}
+function move(){
+ const w=solve(t)
+ for(let a of entries){
+  let m=model[a.id],{x,y,z,axis:s}=a,b=w[s]||0
+  if(['K','J','carrier'].includes(s)&&x>0){
+   let d=s==='J'?52.0625:50;x=d*cos(w.carrier);y=-40+d*sin(w.carrier)
+   if(a.id==='Kpin'){x+=18*cos(w.K);y+=18*sin(w.K)}
+  }
+  if(s==='phase'){x=-40*sin(w.moon);y=40*cos(w.moon)}
+  if(s.startsWith('cursor')){
+   let k=s.at(-1);b=w[k];let r=81+31*frac(-b/tau/(k==='N'?5:4));x-=r*sin(b);y+=r*cos(b)-81
+  }
+  m.rotation.z=b;m.position.set(x,y,z+sep*4.6*(z+a.h/2-42))
+ }
+ let u=frac((w.moon-w.year)/tau),l=t*235/19,cell=Math.floor((l+1e-8)%223)+1,n=Math.floor((l+1e-8)%235),yr=months[n]
+ const deg=a=>(frac(a/tau)*360).toFixed(1)+'°'
+ $('values').innerHTML=[['Mean Sun',deg(w.year)],['Moon',deg(w.moon)],['Lunar correction',(w.d*360/tau).toFixed(2)+'°'],['Illumination',Math.round(50-50*cos(tau*u))+'%'],['Metonic cell',n+1+' / 235'],['Saros cell',cell+' / 223'],['Games year',Math.floor((t+1e-8)%4)+1+' / 4'],['Exeligmos','+'+(Math.floor(((l+1e-8)/223)%3)*8)+' h'],['Callippic cycle',Math.floor((t/19+1e-8)%4)+1+' / 4']].map(([k,v])=>'<div class=line>'+k+'<b>'+v+'</b></div>').join('')
+ $('month').textContent='Year '+yr[0]+'   ·   '+yr[1]+'   ·   Node trial '+deg(-w.T)
+ let e=D.ep[cell];$('eclipse').textContent=e?'Possibility • '+[...e].map(a=>({L:'lunar',S:'solar',l:'lunar (restored)',s:'solar (restored)','?':'solar uncertain'})[a]).join(' + '):'No eclipse entry in this cell'
+ $('time').value=t;$('year').textContent=t.toFixed(3)+' y'
+ const c=$('phase').getContext('2d');c.fillStyle='#0a151a';c.fillRect(0,0,88,88);c.fillStyle='#efd5a6'
+ for(let y=-44;y<=44;y++){let x=Math.sqrt(44**2-y**2);c.fillRect(44+(u<.5?x*cos(tau*u):-x),y+44,x*(1-cos(tau*u)),1)}
+}
+function set(y){t=Math.min(76,Math.max(0,y));move()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v))
+$('part').onchange=()=>{selection=$('part').value;if(!model[selection].visible){isolated=false;mark();$('solo').click()}else{mark();show()}}
+$('frame').onclick=()=>{frame=!frame;isolated=false;show()};$('faces').onclick=()=>{faces=!faces;isolated=false;show()}
+$('solo').onclick=()=>{isolated=!isolated;show();if(isolated){let m=model[selection];let box=new T.Box3().setFromObject(m);let size=box.getSize(new T.Vector3());let d=cam.position.clone().sub(ctl.target);box.getCenter(ctl.target);cam.position.copy(ctl.target).add(d);cam.zoom=Math.min(12,Math.min(cam.right,cam.top)/Math.max(size.x,size.y,size.z));cam.updateProjectionMatrix()}else view(mode)}
+$('ring').onchange=()=>{scale=+$('ring').value;view('front');selection='scale'+scale;mark()}
+$('zoomIn').onclick=()=>{cam.zoom=Math.min(26,cam.zoom*1.32);cam.updateProjectionMatrix()};$('zoomOut').onclick=()=>{cam.zoom=Math.max(.22,cam.zoom/1.32);cam.updateProjectionMatrix()}
+$('resetView').onclick=()=>view(mode);$('time').oninput=e=>set(+e.target.value);$('zero').onclick=()=>{if(on)$('play').click();set(0)}
+$('sep').oninput=e=>{sep=e.target.value/100;$('dist').textContent=e.target.value+'%';move()}
+$('play').onclick=()=>{on=!on;$('play').textContent=on?'Ⅱ Pause':'▶ Play'}
+$('back').onclick=()=>set(t-19/235);$('next').onclick=()=>set(t+19/235);$('more').onclick=()=>set(t+1)
+let prev
+render.domElement.onpointerdown=e=>prev=[e.clientX,e.clientY]
+render.domElement.onpointerup=e=>{
+ if(!prev||Math.hypot(prev[0]-e.clientX,prev[1]-e.clientY)>4)return
+ let b=space.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-2*(e.clientY-b.top)/b.height},cam)
+ let hit=ray.intersectObjects(Object.values(model).filter(m=>m.visible),false)[0]
+ if(hit){selection=hit.object.name;mark();show()}
+}
+for(let k of Object.keys(D.images))$('images').add(new Option(k.replace('tiff','CT slice ').replace('raw','Raw projection '),k))
+function gallery(n=0){
+ const s=$('images');s.selectedIndex=(s.selectedIndex+s.length+n)%s.length;$('photo').src=D.images[s.value];$('photo').classList.remove('zoom')
+ $('caption').textContent=s.value.startsWith('raw')?'Detector projection, square-root intensity display. Overlapping layers obscure individual tooth counts.':({tiff310:'The broken main rim shows teeth along the upper right arc. The bore and surviving arm directions constrain the main wheel. The exact tooth count remains open.',tiff355:'Several smaller wheels emerge behind the main wheel. Surviving outlines are incomplete and some edges merge into corrosion.',tiff425:'Part of the paired wheels survives near the right edge. The short arc gives several competing tooth counts.',tiff382:'The small wheel at upper right gives a peak of 32 teeth. The dark stripe across its hub is not used as evidence for the lunar pin and slot.'}[s.value]||'Reconstructed transverse section from the A6 AV TIFF stack. Consecutive slice spacing is 0.1 mm. Bright structures include metal, corrosion and imaging artifacts.')
+}
+$('evidence').onclick=()=>{$('images').value='tiff310';gallery();$('gallery').showModal()};$('photo').onclick=()=>$('photo').classList.toggle('zoom');$('images').onchange=()=>gallery();$('prevImg').onclick=()=>gallery(-1);$('nextImg').onclick=()=>gallery(1);$('close').onclick=()=>$('gallery').close()
+let dirty=true;ctl.addEventListener('change',()=>dirty=true)
+window.addEventListener('resize',()=>dirty=true)
+for(let name of ['click','change','input','pointerup'])document.addEventListener(name,()=>dirty=true)
+let last=performance.now()
+function loop(now){if(on){set(t+Math.min(.1,(now-last)/1000)*+$('speed').value/365.25);if(t===0||t===76)$('play').click()}last=now;ctl.update();if(on||dirty){render.render(scene,cam);dirty=false};requestAnimationFrame(loop)}
+view('train');set(0);$('status').remove();requestAnimationFrame(loop)

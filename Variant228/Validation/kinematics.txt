@@ -1,0 +1,3 @@
+Draconic mismatch per Saros, degrees 0.06448685857321652
+max geometric error 9.660120851975599e-12 max phase residual 9.22355525290186e-11 slot range 15.9375 20.0624999816371
+PASS

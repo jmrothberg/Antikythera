@@ -1,0 +1,181 @@
+id,group,axis,role,x,y,z,h,od,bore,teeth,module,fit,description,file,volume
+scale355,alternate,fix,dial,0.0,0.0,-1.6,1.6,,0,,,,exchangeable marks,Variants/scale355.stl,8393.138
+scale365,alternate,fix,dial,0.0,0.0,-1.6,1.6,,0,,,,exchangeable marks,Variants/scale365.stl,8373.585
+Bcore,main,moon,arbor,0.0,0.0,-34,83,8,0,,,bond,,Parts/Bcore.stl,4163.287
+Input,main,moon,hand,0.0,0.0,-34,16,,8.24,,,bond,turn by hand,Parts/Input.stl,4468.212
+Phase,main,phase,hand,0.0,40.0,-23,4,30,5.24,,,bond,,Parts/Phase.stl,2735.425
+phaseRod,main,phase,arbor,0.0,40.0,-23,14,5.0,0,,,bond,,Parts/phaseRod.stl,274.313
+Moon,main,moon,hand,0.0,0.0,-18,3,,8.24,,,bond,reference at +Y,Parts/Moon.stl,2862.855
+PS1,main,phase,spacer,0.0,40.0,-14.55,1.55,9.0,5.28,,,slip / bond,,Parts/PS1.stl,64.533
+Bpipe,main,year,arbor,0.0,0.0,-13,46,14,8.44,,,run on B core,,Parts/Bpipe.stl,4498.148
+phaseMoon,main,phase,wheel,0.0,40.0,-13,4,,5.24,32,1.25,bond,modern differential,Parts/phaseMoon.stl,4810.915
+phaseSun,main,year,wheel,0.0,0.0,-13,4,,14.24,32,1.25,bond,modern differential,Parts/phaseSun.stl,4261.286
+BS2,main,year,spacer,0.0,0.0,-9,4,18,14.28,,,slip / bond,,Parts/BS2.stl,376.456
+Node,main,T,hand,-138.5,99.0,-6,3,,7.24,,,bond,reference at +Y,Parts/Node.stl,351.186
+rodT,main,T,arbor,-138.5,99.0,-6,33.6,7.0,0,,,bond,,Parts/rodT.stl,1290.368
+Sun,main,year,hand,0.0,0.0,-5,3,,14.24,,,bond,reference at +Y,Parts/Sun.stl,2770.633
+NodeDial,main,fix,dial,-138.5,99.0,-1.6,1.6,,0,,,,mount to Face1,Parts/NodeDial.stl,2039.261
+Zodiac,main,fix,dial,0.0,0.0,-1.6,1.6,,0,,,,equal degrees,Parts/Zodiac.stl,13511.075
+scale354,main,fix,dial,0.0,0.0,-1.6,1.6,,0,,,,exchangeable marks,Parts/scale354.stl,8394.722
+Face1,main,fix,frame,0.0,0.0,0,6,,0,,,,bearing plate,Parts/Face1.stl,54113.313
+Face2,main,fix,frame,0.0,0.0,0,6,,0,,,,bearing plate,Parts/Face2.stl,126349.12
+tie01,main,fix,tie,-111.0,-99.0,0,94,7.0,0,,,bond,,Parts/tie01.stl,3609.959
+tie02,main,fix,tie,111.0,-99.0,0,94,7.0,0,,,bond,,Parts/tie02.stl,3609.959
+tie03,main,fix,tie,-111.0,84.0,0,94,7.0,0,,,bond,,Parts/tie03.stl,3609.959
+tie04,main,fix,tie,111.0,55.0,0,94,7.0,0,,,bond,,Parts/tie04.stl,3609.959
+rodA,main,A,arbor,-138.5,0.0,0.4,27.2,7.0,0,,,bond,,Parts/rodA.stl,1044.584
+rodS,main,S,arbor,-138.5,60.0,0.4,27.2,7.0,0,,,bond,,Parts/rodS.stl,1044.584
+post01a,main,fix,post,-111.0,-99.0,6,16,12.4,7.36,,,bond,,Parts/post01a.stl,1248.866
+post02a,main,fix,post,111.0,-99.0,6,16,12.4,7.36,,,bond,,Parts/post02a.stl,1248.866
+post03a,main,fix,post,-111.0,84.0,6,16,12.4,7.36,,,bond,,Parts/post03a.stl,1248.866
+post04a,main,fix,post,111.0,55.0,6,16,12.4,7.36,,,bond,,Parts/post04a.stl,1248.866
+shimS1,main,S,spacer,-138.5,60.0,6.45,5.55,10,7.28,,,slip / bond,,Parts/shimS1.stl,204.449
+shimT1,main,T,spacer,-138.5,99.0,6.45,10.55,10,7.28,,,slip / bond,,Parts/shimT1.stl,388.636
+a1,main,A,wheel,-138.5,0.0,7,4,,7.24,48,1.00362,bond,spur substitute for contrate,Parts/a1.stl,6996.13
+b1,main,year,wheel,0.0,0.0,7,4,,14.24,228,1.00362,bond,"comparison count, four arms",Parts/b1.stl,36968.198
+BS1,main,year,spacer,0.0,0.0,11,10.55,18,14.28,,,slip / bond,,Parts/BS1.stl,992.904
+shimA1,main,A,spacer,-138.5,0.0,11,1,10,7.28,,,slip / bond,,Parts/shimA1.stl,36.838
+r1,main,A,wheel,-138.5,0.0,12,4,,7.24,63,1.23711,bond,Fragment D placement disputed,Parts/r1.stl,18690.418
+s1,main,S,wheel,-138.5,60.0,12,4,,7.24,34,1.23711,bond,proposed restoration,Parts/s1.stl,5260.073
+shimA2,main,A,spacer,-138.5,0.0,16,5.55,10,7.28,,,slip / bond,,Parts/shimA2.stl,204.449
+shimS2,main,S,spacer,-138.5,60.0,16,1,10,7.28,,,slip / bond,,Parts/shimS2.stl,36.838
+s2,main,S,wheel,-138.5,60.0,17,4,,7.24,61,0.77228,bond,proposed restoration,Parts/s2.stl,6696.495
+t1,main,T,wheel,-138.5,99.0,17,4,,7.24,40,0.77228,bond,proposed restoration,Parts/t1.stl,2757.917
+Middle1,main,fix,frame,0.0,0.0,22,6,,0,,,,bearing plate,Parts/Middle1.stl,52300.904
+Middle2,main,fix,frame,0.0,0.0,22,6,,0,,,,bearing plate,Parts/Middle2.stl,123664.084
+rodC,main,C,arbor,53.55,0.0,22.4,21.2,7.0,0,,,bond,,Parts/rodC.stl,814.161
+rodD,main,D,arbor,82.07905,-24.79785,22.4,38.2,7.0,0,,,bond,,Parts/rodD.stl,1467.026
+rodL,main,L,arbor,-46.37566,26.775,22.4,21.2,7.0,0,,,bond,,Parts/rodL.stl,814.161
+rodM,main,M,arbor,6.02569,84.85468,22.4,48.6,7.0,0,,,bond,,Parts/rodM.stl,1866.425
+post01b,main,fix,post,-111.0,-99.0,28,10,12.4,7.36,,,bond,,Parts/post01b.stl,780.541
+post02b,main,fix,post,111.0,-99.0,28,10,12.4,7.36,,,bond,,Parts/post02b.stl,780.541
+post03b,main,fix,post,-111.0,84.0,28,10,12.4,7.36,,,bond,,Parts/post03b.stl,780.541
+post04b,main,fix,post,111.0,55.0,28,10,12.4,7.36,,,bond,,Parts/post04b.stl,780.541
+shimM1,main,M,spacer,6.02569,84.85468,28.45,5.05,10,7.28,,,slip / bond,,Parts/shimM1.stl,186.03
+b2,main,year,wheel,0.0,0.0,29,4,,14.24,64,1.05,bond,inferred,Parts/b2.stl,13370.084
+c1,main,C,wheel,53.55,0.0,29,4,,7.24,38,1.05,bond,inferred,Parts/c1.stl,4723.384
+l1,main,L,wheel,-46.37566,26.775,29,4,,7.24,38,1.05,bond,inferred,Parts/l1.stl,4723.384
+shimC1,main,C,spacer,53.55,0.0,33,0.5,10,7.28,,,slip / bond,,Parts/shimC1.stl,18.419
+shimL1,main,L,spacer,-46.37566,26.775,33,0.5,10,7.28,,,slip / bond,,Parts/shimL1.stl,18.419
+BS3,main,moon,spacer,0.0,0.0,33.5,4.05,12,8.28,,,slip / bond,,Parts/BS3.stl,239.466
+c2,main,C,wheel,53.55,0.0,33.5,4,,7.24,48,1.05,bond,inferred,Parts/c2.stl,7676.429
+d1,main,D,wheel,82.07905,-24.79785,33.5,4,,7.24,24,1.05,bond,inferred,Parts/d1.stl,1751.118
+l2,main,L,wheel,-46.37566,26.775,33.5,4,,7.24,53,1.05,bond,inferred,Parts/l2.stl,9412.555
+m1,main,M,wheel,6.02569,84.85468,33.5,4,,7.24,96,1.05,bond,inferred,Parts/m1.stl,15736.144
+Return,main,fix,frame,0.0,0.0,38,6,,0,,,,bearing plate,Parts/Return.stl,146815.405
+Ecore,main,return,arbor,0.0,-40.0,38.4,55.2,8,0,,,bond,,Parts/Ecore.stl,2768.837
+post01c,main,fix,post,-111.0,-99.0,44,11,12.4,7.36,,,bond,,Parts/post01c.stl,858.595
+post02c,main,fix,post,111.0,-99.0,44,11,12.4,7.36,,,bond,,Parts/post02c.stl,858.595
+post03c,main,fix,post,-111.0,84.0,44,11,12.4,7.36,,,bond,,Parts/post03c.stl,858.595
+post04c,main,fix,post,111.0,55.0,44,11,12.4,7.36,,,bond,,Parts/post04c.stl,858.595
+shimD1,main,D,spacer,82.07905,-24.79785,44.45,5.55,10,7.28,,,slip / bond,,Parts/shimD1.stl,204.449
+b3,main,moon,wheel,0.0,0.0,45,4,,8.24,32,1.25,bond,inferred,Parts/b3.stl,4684.135
+e1,main,return,wheel,0.0,-40.0,45,4,,8.24,32,1.25,bond,inferred,Parts/e1.stl,4684.135
+Epipe,main,mean,arbor,0.0,-40.0,50,26,14,8.44,,,run on E core,,Parts/Epipe.stl,2542.432
+d2,main,D,wheel,82.07905,-24.79785,50,4,,7.24,127,1.05,bond,inferred,Parts/d2.stl,21248.529
+e2,main,mean,wheel,0.0,-40.0,50,4,,14.24,32,1.05,bond,inferred,Parts/e2.stl,2812.144
+ES3,main,mean,spacer,0.0,-40.0,54,0.55,18,14.28,,,slip / bond,,Parts/ES3.stl,51.763
+Deck1,main,fix,frame,0.0,0.0,55,6,,0,,,,bearing plate,Parts/Deck1.stl,104586.499
+Deck2,main,fix,frame,0.0,0.0,55,6,,0,,,,bearing plate,Parts/Deck2.stl,131233.325
+Deck3,main,fix,frame,0.0,0.0,55,6,,0,,,,bearing plate,Parts/Deck3.stl,63719.679
+tie05,main,fix,tie,-83.97431,88.65468,55,35.4,7.0,0,,,bond,,Parts/tie05.stl,1359.495
+tie06,main,fix,tie,96.02569,88.65468,55,35.4,7.0,0,,,bond,,Parts/tie06.stl,1359.495
+tie07,main,fix,tie,-58.97431,185.65468,55,35.4,7.0,0,,,bond,,Parts/tie07.stl,1359.495
+tie08,main,fix,tie,71.02569,185.65468,55,35.4,7.0,0,,,bond,,Parts/tie08.stl,1359.495
+tie09,main,fix,tie,-90.0,-169.7,55,35.4,7.0,0,,,bond,,Parts/tie09.stl,1359.495
+tie10,main,fix,tie,90.0,-169.7,55,35.4,7.0,0,,,bond,,Parts/tie10.stl,1359.495
+tie11,main,fix,tie,-65.0,-266.7,55,35.4,7.0,0,,,bond,,Parts/tie11.stl,1359.495
+tie12,main,fix,tie,65.0,-266.7,55,35.4,7.0,0,,,bond,,Parts/tie12.stl,1359.495
+rodF,main,F,arbor,0.0,-160.5,55.4,38.2,7.0,0,,,bond,,Parts/rodF.stl,1467.026
+rodG,main,G,arbor,0.0,-206.7,55.4,49.6,7.0,0,,,bond,,Parts/rodG.stl,1904.829
+rodH,main,H,arbor,-34.16594,-237.50078,55.4,38.2,7.0,0,,,bond,,Parts/rodH.stl,1467.026
+rodI,main,I,arbor,-64.35,-206.7,55.4,43.1,7.0,0,,,bond,,Parts/rodI.stl,1655.204
+rodN,main,N,arbor,6.02569,125.65468,55.4,49.6,7.0,0,,,bond,,Parts/rodN.stl,1904.829
+rodO,main,O,arbor,-58.32431,125.65468,55.4,43.1,7.0,0,,,bond,,Parts/rodO.stl,1655.204
+rodP,main,P,arbor,39.43426,155.80211,55.4,38.2,7.0,0,,,bond,,Parts/rodP.stl,1467.026
+rodQ,main,Q,arbor,70.37569,125.65468,55.4,43.1,7.0,0,,,bond,,Parts/rodQ.stl,1655.204
+post01d,main,fix,post,-111.0,-99.0,61,27,12.4,7.36,,,bond,,Parts/post01d.stl,2107.461
+post02d,main,fix,post,111.0,-99.0,61,27,12.4,7.36,,,bond,,Parts/post02d.stl,2107.461
+post03d,main,fix,post,-111.0,84.0,61,27,12.4,7.36,,,bond,,Parts/post03d.stl,2107.461
+post04d,main,fix,post,111.0,55.0,61,27,12.4,7.36,,,bond,,Parts/post04d.stl,2107.461
+post05a,main,fix,post,-83.97431,88.65468,61,27,12.4,7.36,,,bond,,Parts/post05a.stl,2107.461
+post06a,main,fix,post,96.02569,88.65468,61,27,12.4,7.36,,,bond,,Parts/post06a.stl,2107.461
+post07a,main,fix,post,-58.97431,185.65468,61,27,12.4,7.36,,,bond,,Parts/post07a.stl,2107.461
+post08a,main,fix,post,71.02569,185.65468,61,27,12.4,7.36,,,bond,,Parts/post08a.stl,2107.461
+post09a,main,fix,post,-90.0,-169.7,61,27,12.4,7.36,,,bond,,Parts/post09a.stl,2107.461
+post10a,main,fix,post,90.0,-169.7,61,27,12.4,7.36,,,bond,,Parts/post10a.stl,2107.461
+post11a,main,fix,post,-65.0,-266.7,61,27,12.4,7.36,,,bond,,Parts/post11a.stl,2107.461
+post12a,main,fix,post,65.0,-266.7,61,27,12.4,7.36,,,bond,,Parts/post12a.stl,2107.461
+shimF1,main,F,spacer,0.0,-160.5,61.45,5.55,10,7.28,,,slip / bond,,Parts/shimF1.stl,204.449
+shimG1,main,G,spacer,0.0,-206.7,61.45,10.55,10,7.28,,,slip / bond,,Parts/shimG1.stl,388.636
+shimH1,main,H,spacer,-34.16594,-237.50078,61.45,15.55,10,7.28,,,slip / bond,,Parts/shimH1.stl,572.824
+shimI1,main,I,spacer,-64.35,-206.7,61.45,20.55,10,7.28,,,slip / bond,,Parts/shimI1.stl,757.012
+shimM2,main,M,spacer,6.02569,84.85468,61.45,0.55,10,7.28,,,slip / bond,,Parts/shimM2.stl,20.261
+shimN1,main,N,spacer,6.02569,125.65468,61.45,5.55,10,7.28,,,slip / bond,,Parts/shimN1.stl,204.449
+shimO1,main,O,spacer,-58.32431,125.65468,61.45,10.55,10,7.28,,,slip / bond,,Parts/shimO1.stl,388.636
+shimP1,main,P,spacer,39.43426,155.80211,61.45,15.55,10,7.28,,,slip / bond,,Parts/shimP1.stl,572.824
+shimQ1,main,Q,spacer,70.37569,125.65468,61.45,20.55,10,7.28,,,slip / bond,,Parts/shimQ1.stl,757.012
+e3,main,carrier,wheel,0.0,-40.0,62,4,,14.44,223,1,run on E sleeve,inferred,Parts/e3.stl,41643.703
+m3,main,M,wheel,6.02569,84.85468,62,4,,7.24,27,1,bond,proposed restoration,Parts/m3.stl,2045.301
+ES1,main,carrier,spacer,0.0,-40.0,66,1,22,14.48,,,slip / bond,,Parts/ES1.stl,215.006
+shimM3,main,M,spacer,6.02569,84.85468,66,1,10,7.28,,,slip / bond,,Parts/shimM3.stl,36.838
+Kstep,main,carrier,arbor,50.0,-40.0,67,17,,0,,,bond lower 4 mm in e4,stepped journal,Parts/Kstep.stl,1149.273
+e4,main,carrier,wheel,0.0,-40.0,67,4,,14.44,188,1,run on E sleeve,inferred,Parts/e4.stl,34824.557
+f1,main,F,wheel,0.0,-160.5,67,4,,7.24,53,1,bond,inferred,Parts/f1.stl,8518.664
+m2,main,M,wheel,6.02569,84.85468,67,4,,7.24,15,1.2,bond,inferred,Parts/m2.stl,785.813
+n1,main,N,wheel,6.02569,125.65468,67,4,,7.24,53,1.2,bond,proposed restoration,Parts/n1.stl,12356.936
+shimF2,main,F,spacer,0.0,-160.5,71,1,10,7.28,,,slip / bond,,Parts/shimF2.stl,36.838
+shimN2,main,N,spacer,6.02569,125.65468,71,1,10,7.28,,,slip / bond,,Parts/shimN2.stl,36.838
+Kpin,main,K,arbor,68.0,-40.0,72,9.5,3.3,0,,,bond,,Parts/Kpin.stl,81.083
+e5,main,mean,wheel,0.0,-40.0,72,4,,14.24,50,1,bond,inferred,Parts/e5.stl,7083.813
+f2,main,F,wheel,0.0,-160.5,72,4,,7.24,30,1.1,bond,inferred,Parts/f2.stl,3155.82
+g1,main,G,wheel,0.0,-206.7,72,4,,7.24,54,1.1,bond,inferred,Parts/g1.stl,10754.186
+k1,main,K,wheel,50.0,-40.0,72,4,,11.44,50,1,free on step,inferred,Parts/k1.stl,7269.5
+n3,main,N,wheel,6.02569,125.65468,72,4,,7.24,57,1.1,bond,proposed restoration,Parts/n3.stl,12011.656
+o1,main,O,wheel,-58.32431,125.65468,72,4,,7.24,60,1.1,bond,inferred,Parts/o1.stl,13337.535
+shimF3,main,F,spacer,0.0,-160.5,76,11.55,10,7.28,,,slip / bond,,Parts/shimF3.stl,425.474
+shimG2,main,G,spacer,0.0,-206.7,76,1,10,7.28,,,slip / bond,,Parts/shimG2.stl,36.838
+shimN3,main,N,spacer,6.02569,125.65468,76,1,10,7.28,,,slip / bond,,Parts/shimN3.stl,36.838
+shimO2,main,O,spacer,-58.32431,125.65468,76,11.55,10,7.28,,,slip / bond,,Parts/shimO2.stl,425.474
+e6,main,return,wheel,0.0,-40.0,77,4,,8.24,50,1.04125,bond,inferred,Parts/e6.stl,8159.655
+g2,main,G,wheel,0.0,-206.7,77,4,,7.24,20,1.15,bond,inferred,Parts/g2.stl,1417.523
+h1,main,H,wheel,-34.16594,-237.50078,77,4,,7.24,60,1.15,bond,inferred,Parts/h1.stl,14597.256
+k2,main,J,wheel,52.0625,-40.0,77,4,,6.94,50,1.04125,free on step,inferred,Parts/k2.stl,8095.173
+n2,main,N,wheel,6.02569,125.65468,77,4,,7.24,15,1.2,bond,proposed restoration,Parts/n2.stl,785.813
+p1,main,P,wheel,39.43426,155.80211,77,4,,7.24,60,1.2,bond,proposed restoration,Parts/p1.stl,15913.151
+ES2,main,return,spacer,0.0,-40.0,81,6.55,12,8.28,,,slip / bond,,Parts/ES2.stl,387.285
+shimG3,main,G,spacer,0.0,-206.7,81,6.55,10,7.28,,,slip / bond,,Parts/shimG3.stl,241.286
+shimH2,main,H,spacer,-34.16594,-237.50078,81,1,10,7.28,,,slip / bond,,Parts/shimH2.stl,36.838
+shimN4,main,N,spacer,6.02569,125.65468,81,6.55,10,7.28,,,slip / bond,,Parts/shimN4.stl,241.286
+shimP2,main,P,spacer,39.43426,155.80211,81,1,10,7.28,,,slip / bond,,Parts/shimP2.stl,36.838
+Kcap,main,carrier,spacer,52.0625,-40.0,81.65,2.35,10.6,6.72,,,bond tip,,Parts/Kcap.stl,123.773
+h2,main,H,wheel,-34.16594,-237.50078,82,4,,7.24,15,1.15,bond,inferred,Parts/h2.stl,707.299
+i1,main,I,wheel,-64.35,-206.7,82,4,,7.24,60,1.15,bond,inferred,Parts/i1.stl,14597.256
+p2,main,P,wheel,39.43426,155.80211,82,4,,7.24,12,1.2,bond,proposed restoration,Parts/p2.stl,431.979
+q1,main,Q,wheel,70.37569,125.65468,82,4,,7.24,60,1.2,bond,proposed restoration,Parts/q1.stl,15913.151
+shimH3,main,H,spacer,-34.16594,-237.50078,86,1.55,10,7.28,,,slip / bond,,Parts/shimH3.stl,57.098
+shimI2,main,I,spacer,-64.35,-206.7,86,1.55,10,7.28,,,slip / bond,,Parts/shimI2.stl,57.098
+shimP3,main,P,spacer,39.43426,155.80211,86,1.55,10,7.28,,,slip / bond,,Parts/shimP3.stl,57.098
+shimQ2,main,Q,spacer,70.37569,125.65468,86,1.55,10,7.28,,,slip / bond,,Parts/shimQ2.stl,57.098
+Keystone,main,fix,frame,0.0,0.0,88,6,,0,,,,bearing plate,Parts/Keystone.stl,69313.931
+SpiralG,main,fix,dial,0.0,-206.7,88,6,,0,,,,recessed track,Parts/SpiralG.stl,232449.357
+SpiralN,main,fix,dial,6.02569,125.65468,88,6,,0,,,,recessed track,Parts/SpiralN.stl,227554.07
+CursorG,main,cursorG,slider,0.0,-125.7,92.2,15.4,,0,,,,"lift-out, gravity seated",Parts/CursorG.stl,229.714
+CursorN,main,cursorN,slider,6.02569,206.65468,92.2,15.4,,0,,,,"lift-out, gravity seated",Parts/CursorN.stl,229.714
+shimG4,main,G,spacer,0.0,-206.7,94.55,6.45,10,7.28,,,slip / bond,,Parts/shimG4.stl,237.602
+shimN5,main,N,spacer,6.02569,125.65468,94.55,6.45,10,7.28,,,slip / bond,,Parts/shimN5.stl,237.602
+handI,main,I,hand,-64.35,-206.7,95.5,3,,7.24,,,bond,reference at +Y,Parts/handI.stl,261.238
+handO,main,O,hand,-58.32431,125.65468,95.5,3,,7.24,,,bond,reference at +Y,Parts/handO.stl,261.238
+handQ,main,Q,hand,70.37569,125.65468,95.5,3,,7.24,,,bond,reference at +Y,Parts/handQ.stl,261.238
+ReaderG,main,G,hand,0.0,-206.7,101,4,,7.24,,,bond,lift follower before reset,Parts/ReaderG.stl,4823.401
+ReaderN,main,N,hand,6.02569,125.65468,101,4,,7.24,,,bond,lift follower before reset,Parts/ReaderN.stl,4823.401
+gauge,test,fix,coupon,0.0,0.0,0,6,,0,,,,,Parts/gauge.stl,14728.806
+test0,test,fix,coupon,0.0,0.0,0,12,2.62,0,,,bond,,Parts/test0.stl,64.56
+test1,test,fix,coupon,0.0,0.0,0,12,3.3,0,,,bond,,Parts/test1.stl,102.421
+test2,test,fix,coupon,0.0,0.0,0,12,7.0,0,,,bond,,Parts/test2.stl,460.846
+test3,test,fix,coupon,0.0,0.0,0,12,8,0,,,bond,,Parts/test3.stl,601.921
+test4,test,fix,coupon,0.0,0.0,0,12,14,0,,,bond,,Parts/test4.stl,1843.383
+testBed,test,fix,coupon,0.0,0.0,0,5,,0,,,,,Parts/testBed.stl,4337.529
+testPeg,test,fix,coupon,0.0,0.0,0,12,8,0,,,bond,,Parts/testPeg.stl,601.921
+testb3,test,fix,coupon,0.0,0.0,0,4,,0,,,,,Parts/testb3.stl,4684.135
+teste1,test,fix,coupon,0.0,0.0,0,4,,0,,,,,Parts/teste1.stl,4684.135
