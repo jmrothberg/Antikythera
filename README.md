@@ -1,6 +1,6 @@
 # Jonathan Rothberg's 2016 Antikythera
 
-**[Run the interactive 3D mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
+**[Run the interactive 3D mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html)** · **[View in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
 
 [![The moving gears, dial readings and part inspector](Preview.png)](https://jmrothberg.github.io/Antikythera/Antikythera.html)
 
@@ -9,6 +9,19 @@ Turn the instrument through 76 model years. Follow the Moon’s changing speed, 
 **Try this first.** Select **Pin & slot**, choose **1 day / s**, then press **Play**. Watch the red pin travel in the slot as the lunar correction changes sign. Select **Rear** and advance to cell 8 for a combined solar and lunar eclipse possibility. Open **X-ray archive** to compare detector projections with reconstructed CT sections.
 
 The viewer runs in a modern WebGL 2 browser. No account, server or installation is required after downloading [the standalone HTML](https://raw.githubusercontent.com/jmrothberg/Antikythera/main/Antikythera.html) and saving it with the .html extension. Download [the repository ZIP](https://github.com/jmrothberg/Antikythera/archive/refs/heads/main.zip) and extract it for offline access to the documents, alternate viewer and linked parts. The [animated GLB](Antikythera.glb) plays one model year in 60 seconds. The HTML calculates motion at the time you select.
+
+## Case and inscriptions
+
+Select **Case** to add or remove the estimated wooden enclosure. Choose **Front** or **Rear**, then **Set beside** to read the corresponding bronze cover, or **Closed** to see it in place. **Inscriptions** opens Greek excerpts, English glosses and a key to restored letters. The [case research notes](CASE.md) distinguish evidence, estimates and modern additions. The [228T viewer](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html#case) has the same controls.
+
+## PDFs in this repository
+
+| Document | Contents |
+|---|---|
+| [Research](output/pdf/Research.pdf) | Evidence, ratios, calendar correction and illustrated case study on page 9 |
+| [Workshop](output/pdf/Workshop.pdf) | Print settings, fit checks and assembly |
+| [Templates](output/pdf/Templates.pdf) | Print plate maps and full-size dial artwork |
+| [Fragment C composite](Evidence/composite.pdf) | Original numbered calendar-hole image from [Thoeni, Budiselic & Ramsey](https://doi.org/10.7910/DVN/VJGLVS) |
 
 ## What is being tested?
 
@@ -34,6 +47,6 @@ The difference in angular drift is below ordinary printed play. The [audit](Vali
 
 ## Historical scope
 
-This is a lunisolar reconstruction with a disputed node train, a hypothetical Callippic dial and a modern planar phase display. It omits speculative five-planet gearing, an ancient absolute epoch, a bronze case and a reproduction of the original inscriptions. The eclipse table gives cyclic possibilities, not a modern ephemeris. The word “2016” belongs to the project title. This research edition dates to **12 December 2026**.
+This is a lunisolar reconstruction with a disputed node train, a hypothetical Callippic dial and a modern planar phase display. The HTML case is a visual hypothesis with selected inscription readings. The downloadable GLB and print kit retain the open frame. The model omits speculative five-planet gearing and an ancient absolute epoch. The eclipse table gives cyclic possibilities, not a modern ephemeris. The word “2016” belongs to the project title. This research edition dates to **12 December 2026**.
 
 [Research dossier](output/pdf/Research.pdf) · [Build and audit source](Tools) · [Data and software credits](THIRD_PARTY.md) · [Reproduction instructions](REPRODUCE.md)

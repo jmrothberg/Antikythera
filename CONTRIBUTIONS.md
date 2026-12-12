@@ -18,6 +18,8 @@ The December 2026 edition was developed with OpenAI Codex. Codex carried out the
 
 **A traceable fabrication design.** The same generated mesh data feed a browser instrument, GLB animation, individual STLs and arranged 3MF files. An inspector ties each selected part to its print plate. Changeable front scales, a stepped journal and lift-out spiral followers make particular choices testable. The measured bronze object had different teeth and construction.
 
+**A reversible case study.** Jonathan Rothberg proposed a direct comparison of the working mechanism alone and in its presumed case. Both versions now offer it at the same model time. The [accompanying notes](CASE.md) identify the published readings and distinguish the project’s choices of scale, finish and text placement. The Greek readings and the correction to the intercalary month come from the cited scholars.
+
 ## What would justify a claim of world leadership?
 
 No ranking of surviving museum displays or published models has been established. The project’s strongest claim is that its tests can be repeated. A credible comparison would use the same blinded CT landmarks, inscription constraints, tooth-count uncertainty, torque, lost motion, wear and cycle-closure tests for every candidate. An independent team should build both variants and publish measurements, including failures. Until then, “the world’s most advanced Antikythera” describes an ambition, not a verified archaeological result.

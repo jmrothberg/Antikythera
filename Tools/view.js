@@ -1,3 +1,4 @@
+import {makeCase,reader} from './case.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -46,6 +47,47 @@ function decal(id,r,z,front,draw){
  let tex=new T.CanvasTexture(can);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8
  let p=new T.Mesh(new T.PlaneGeometry(r*2,r*2),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,alphaTest:.2}));p.position.z=z;p.rotation.y=front?Math.PI:0;model[id].add(p)
 }
+// The fourth month is doubled in year 11 (IAM 4, Table 4.1 and n. 57).
+// Extending it to the other six intercalations is a display hypothesis.
+const months=[],greek='ΦΟΙΝΙΚΑΙΟΣ ΚΡΑΝΕΙΟΣ ΛΑΝΟΤΡΟΠΙΟΣ ΜΑΧΑΝΕΥΣ ΔΩΔΕΚΑΤΕΥΣ ΕΥΚΛΕΙΟΣ ΑΡΤΕΜΙΣΙΟΣ ΨΥΔΡΕΥΣ ΓΑΜΕΙΛΙΟΣ ΑΓΡΙΑΝΙΟΣ ΠΑΝΑΜΟΣ ΑΠΕΛΛΑΙΟΣ'.split(' ')
+for(let j=1;j<=19;j++)'Phoinikaios Kraneios Lanotropios Machaneus Dodekateus Eukleios Artemisios Psydreus Gameilios Agrianios Panamos Apellaios'.split(' ').forEach((name,k)=>{
+ months.push([j,name,greek[k]])
+ if(k===3&&[1,3,6,9,11,14,17].includes(j))months.push([j,name+' II',greek[k]])
+})
+const casedDecals=[]
+function buildCaseLabels(){
+ // The ordinary view retains numbered cells and English orientation aids.
+ for(const id of ['Zodiac','SpiralN']){
+  const regular=model[id].children.at(-1),front=id==='Zodiac'
+  decal(id,front?108:116,front?-.06:6.04,front,(c,f)=>{
+   if(front){
+    const signs='[ΚΡΙΟΣ] [ΤΑΥΡΟΣ] [ΔΙΔΥΜΟΙ] [ΚΑΡΚΙΝΟΣ] [ΛΕΩΝ] [ΠΑΡΘ]ΕΝΟΣ̣ ΧΗΛΑΙ ΣΚ̣ΟΡΠΙ̣ΟΣ [ΤΟΞΟΤΗΣ] [ΑΙΓΟΚΕΡΩΣ] [ΥΔΡΟΧΟΟΣ] [ΙΧΘΥΕΣ]'.split(' ')
+    signs.forEach((s,i)=>f(s,tau*(i+.5)/12,99,4.7,'#ffe2ab'))
+    return
+   }
+   c.strokeStyle='#614528';c.lineWidth=1.32;c.beginPath()
+   for(let i=0;i<=2000;i++){let th=tau*5*i/2000,r=81+31*i/2000;c.lineTo(r*sin(th),-r*cos(th))}c.stroke()
+   c.font='2px Georgia';c.fillStyle='#291f12'
+   months.forEach((a,i)=>{
+    const theta=tau*(i+.5)/47,r=81+31*(i+.5)/235
+    c.save();c.rotate(theta);c.fillText(a[2],0,3-r,r*.117);c.restore()
+   })
+   for(let r of [18,78,114.8]){c.beginPath();c.arc(0,0,r,0,tau);c.lineWidth=.48;c.stroke()}
+   f('Σ̅Λ̅Ε̅',0,46,10)
+   for(let name of ['O','Q']){
+    c.save();c.translate(D.axes[name][0]-D.axes.N[0],0)
+    c.beginPath();c.arc(0,0,14,0,tau);c.lineWidth=.6;c.stroke()
+    for(let j=0;j<4;j++){
+     let a=(name==='O'?-1:1)*tau*j/4
+     f('ΑΒΓΔ'[j],a+(name==='O'?-1:1)*tau/8,10,3.3)
+     c.beginPath();c.moveTo(6*sin(a),-6*cos(a));c.lineTo(14*sin(a),-14*cos(a));c.stroke()
+    }
+    c.restore()
+   }
+  })
+  casedDecals.push([regular,model[id].children.at(-1)])
+ }
+}
 for(let [id,u,tr] of [['SpiralN',235,5],['SpiralG',223,4]]){
  decal(id,116,6.04,false,(c,f)=>{
   c.strokeStyle='#614528';c.lineWidth=1.32;c.beginPath()
@@ -76,7 +118,6 @@ function solve(t){
  return {year:y,fix:0,A,S,T:-S*parts.s2.teeth/parts.t1.teeth,L:h,C:h,D:-2*h,M:-h*53/96,mean,carrier,K,J:K+d,moon,return:-moon,phase:2*moon-y,N:-y*5/19,P:y*5/76,Q:-y/76,O:y/4,F,G,H:-G/3,I:G/12,d}
 }
 let t=0,mode='train',frame=false,faces=false,isolated=false,selection='e3',on=false,sep=0,scale=354,span=600,wide=450,hover=false
-const months=[];for(let j=1;j<=19;j++)for(let name of 'Phoinikaios Kraneios Lanotropios Machaneus Dodekateus Eukleios Artemisios Psydreus Gameilios Agrianios Panamos Apellaios'.split(' ')){months.push([j,name]);if(name==='Eukleios'&&[1,3,6,9,11,14,17].includes(j))months.push([j,name+' II'])}
 function mark(){
  let a=parts[selection],mates=D.pairs.filter(e=>e.includes(selection)).flat().filter(i=>i!==selection)
  $('part').value=a.id
@@ -102,8 +143,64 @@ function resize(){
  let h=Math.max(span,wide/ratio)/2;cam.top=h;cam.bottom=-h;cam.left=-h*ratio;cam.right=h*ratio;cam.updateProjectionMatrix()
 }
 new ResizeObserver(()=>{resize();dirty=true}).observe(space)
-let carrierFocus=0
+let carrierFocus=0,enclosure=null,bare=null,backSide=false
+function caseUI(enabled){
+ $('case').classList.toggle('on',enabled)
+ $('case').setAttribute('aria-pressed',String(enabled))
+ $('caseTools').hidden=!enabled
+ space.classList.toggle('cased',enabled)
+ if(enclosure)enclosure.root.visible=enabled
+ for(const [regular,gr] of casedDecals){regular.visible=!enabled;gr.visible=enabled}
+}
+function orientCase(){
+ const back=cam.position.z>ctl.target.z,lid=$('covers').value
+ backSide=back;enclosure.place(lid,back)
+ $('overlay').textContent='CASE ESTIMATE   /   '+(back?'REAR':'FRONT')+(lid==='beside'?' + COVER':lid==='closed'?' · CLOSED':'')
+ $('note').textContent='Estimated wooden case with bronze plates. '+(lid==='closed'?(back?'The back inscription faces inward. Set the cover beside the model to read it.':'The planetary inscription faces outward.'):'Use Inscriptions for Greek, supplied letters and English glosses. Select Set beside to inspect the cover.')
+}
+function caseFit(v,tilted=false){
+ mode=v;isolated=false;sep=0;frame=faces=true
+ const back=v==='rear',pair=$('covers').value==='beside',oblique=v==='all'||tilted
+ span=oblique?818:785;wide=pair?852:oblique?525:423
+ cam.zoom=1;cam.updateProjectionMatrix()
+ ctl.target.set(pair?190.5:-7,-53,37)
+ cam.position.set(oblique?332:0,oblique?146:0,back?1000:-1000).add(ctl.target)
+ ctl.update();resize();orientCase()
+ $('sep').value=0;$('dist').textContent='0%'
+ document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))
+ selection=back?'SpiralG':'Sun';mark();show();move()
+}
+function enterCase(){
+ if(bare)return
+ bare={mode,frame,faces,isolated,selection,sep,span,wide,zoom:cam.zoom,
+    pos:cam.position.clone(),target:ctl.target.clone(),carrierFocus}
+ if(!enclosure){enclosure=makeCase(scene);buildCaseLabels()}
+ caseUI(true)
+ const flat=mode==='front'||mode==='rear'
+ caseFit(flat?mode:'front',!flat)
+}
+function leaveCase(){
+ if(!bare)return
+ const b=bare;bare=null;caseUI(false);view(b.mode)
+ ;({frame,faces,isolated,selection,sep,span,wide,carrierFocus}=b)
+ $('sep').value=sep*100;$('dist').textContent=Math.round(sep*100)+'%'
+ cam.zoom=b.zoom;cam.position.copy(b.pos);ctl.target.copy(b.target);ctl.update();resize()
+ mark();show();move()
+}
+function readCase(){
+ reader($('readings'),backSide)
+ $('inscriptions').showModal();$('inscriptions').scrollTop=0
+}
+$('case').onclick=()=>bare?leaveCase():enterCase()
+$('read').onclick=readCase
+$('closeRead').onclick=()=>$('inscriptions').close()
+$('covers').onchange=()=>caseFit(backSide?'rear':'front')
+
 function view(v){
+ if(bare){
+  if(['front','rear','all'].includes(v)){caseFit(v);return}
+  bare=null;caseUI(false)
+ }
  carrierFocus=0
  mode=v;isolated=false;sep=v==='explode'?1:0
  frame=['rear','front','all'].includes(v);faces=frame||v==='explode'
@@ -140,7 +237,7 @@ function move(){
  let u=frac((w.moon-w.year)/tau),l=t*235/19,cell=Math.floor((l+1e-8)%223)+1,n=Math.floor((l+1e-8)%235),yr=months[n]
  const deg=a=>(frac(a/tau)*360).toFixed(1)+'°'
  $('values').innerHTML=[['Mean Sun',deg(w.year)],['Moon',deg(w.moon)],['Lunar correction',(w.d*360/tau).toFixed(2)+'°'],['Illumination',Math.round(50-50*cos(tau*u))+'%'],['Metonic cell',n+1+' / 235'],['Saros cell',cell+' / 223'],['Games year',Math.floor((t+1e-8)%4)+1+' / 4'],['Exeligmos','+'+(Math.floor(((l+1e-8)/223)%3)*8)+' h'],['Callippic cycle',Math.floor((t/19+1e-8)%4)+1+' / 4']].map(([k,v])=>'<div class=line>'+k+'<b>'+v+'</b></div>').join('')
- $('month').textContent='Year '+yr[0]+'   ·   '+yr[1]+'   ·   Node trial '+deg(-w.T)
+ $('month').textContent='Year '+yr[0]+'   ·   '+yr[1]+(yr[1].endsWith(' II')?(yr[0]===11?' (attested)':' (proposed)'):'')+'   ·   Node trial '+deg(-w.T)
  let e=D.ep[cell];$('eclipse').textContent=e?'Possibility • '+[...e].map(a=>({L:'lunar',S:'solar',l:'lunar (restored)',s:'solar (restored)','?':'solar uncertain'})[a]).join(' + '):'No eclipse entry in this cell'
  $('time').value=t;$('year').textContent=t.toFixed(3)+' y'
  const c=$('phase').getContext('2d');c.fillStyle='#0a151a';c.fillRect(0,0,88,88);c.fillStyle='#efd5a6'
@@ -148,13 +245,13 @@ function move(){
 }
 function set(y){t=Math.min(76,Math.max(0,y));move()}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v))
-$('part').onchange=()=>{selection=$('part').value;if(!model[selection].visible){isolated=false;mark();$('solo').click()}else{mark();show()}}
+$('part').onchange=()=>{let id=$('part').value;if(bare){bare=null;caseUI(false);view('all')};selection=id;if(!model[selection].visible){isolated=false;mark();$('solo').click()}else{mark();show()}}
 $('frame').onclick=()=>{frame=!frame;isolated=false;show()};$('faces').onclick=()=>{faces=!faces;isolated=false;show()}
 $('solo').onclick=()=>{isolated=!isolated;show();if(isolated){let m=model[selection];let box=new T.Box3().setFromObject(m);let size=box.getSize(new T.Vector3());let d=cam.position.clone().sub(ctl.target);box.getCenter(ctl.target);cam.position.copy(ctl.target).add(d);cam.zoom=Math.min(12,Math.min(cam.right,cam.top)/Math.max(size.x,size.y,size.z));cam.updateProjectionMatrix()}else view(mode)}
 $('ring').onchange=()=>{scale=+$('ring').value;view('front');selection='scale'+scale;mark()}
 $('zoomIn').onclick=()=>{cam.zoom=Math.min(26,cam.zoom*1.32);cam.updateProjectionMatrix()};$('zoomOut').onclick=()=>{cam.zoom=Math.max(.22,cam.zoom/1.32);cam.updateProjectionMatrix()}
-$('resetView').onclick=()=>view(mode);$('time').oninput=e=>set(+e.target.value);$('zero').onclick=()=>{if(on)$('play').click();set(0)}
-$('sep').oninput=e=>{sep=e.target.value/100;$('dist').textContent=e.target.value+'%';move()}
+$('resetView').onclick=()=>bare?caseFit(backSide?'rear':'front'):view(mode);$('time').oninput=e=>set(+e.target.value);$('zero').onclick=()=>{if(on)$('play').click();set(0)}
+$('sep').oninput=e=>{const value=e.target.value;if(bare)view('explode');$('sep').value=value;sep=value/100;$('dist').textContent=e.target.value+'%';move()}
 $('play').onclick=()=>{on=!on;$('play').textContent=on?'Ⅱ Pause':'▶ Play'}
 $('back').onclick=()=>set(t-19/235);$('next').onclick=()=>set(t+19/235);$('more').onclick=()=>set(t+1)
 let prev
@@ -163,6 +260,13 @@ render.domElement.onpointerup=e=>{
  if(!prev||Math.hypot(prev[0]-e.clientX,prev[1]-e.clientY)>4)return
  let b=space.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-2*(e.clientY-b.top)/b.height},cam)
  let hit=ray.intersectObjects(Object.values(model).filter(m=>m.visible),false)[0]
+ if(bare){
+  const surface=ray.intersectObjects(enclosure.root.children.filter(g=>g.visible),true)[0]
+  if(surface&&(!hit||surface.distance<hit.distance)){
+   if(surface.object.parent!==enclosure.body||surface.object.material.transparent)readCase()
+   return
+  }
+ }
  if(hit){selection=hit.object.name;mark();show()}
 }
 for(let k of Object.keys(D.images))$('images').add(new Option(k.replace('tiff','CT slice ').replace('raw','Raw projection '),k))
@@ -175,5 +279,5 @@ let dirty=true;ctl.addEventListener('change',()=>dirty=true)
 window.addEventListener('resize',()=>dirty=true)
 for(let name of ['click','change','input','pointerup'])document.addEventListener(name,()=>dirty=true)
 let last=performance.now()
-function loop(now){if(on){set(t+Math.min(.1,(now-last)/1000)*+$('speed').value/365.25);if(t===0||t===76)$('play').click()}last=now;ctl.update();if(on||dirty){render.render(scene,cam);dirty=false};requestAnimationFrame(loop)}
-view('train');set(0);$('status').remove();requestAnimationFrame(loop)
+function loop(now){if(on){set(t+Math.min(.1,(now-last)/1000)*+$('speed').value/365.25);if(t===0||t===76)$('play').click()}last=now;ctl.update();if(on||dirty){if(bare&&(cam.position.z>ctl.target.z)!==backSide)orientCase();render.render(scene,cam);dirty=false};requestAnimationFrame(loop)}
+view('train');set(0);if(location.hash==='#case')enterCase();$('status').remove();requestAnimationFrame(loop)

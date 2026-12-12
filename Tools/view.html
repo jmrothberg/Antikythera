@@ -8,18 +8,33 @@ main>*{min-width:0}h1{line-height:1.12}#part{max-width:100%}#card{overflow-wrap:
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}nav{min-width:0}header>div{flex:1;min-width:185px}nav button{flex-shrink:0}header{padding:10px 12px 7px}header h1{max-width:100%;text-wrap:balance;letter-spacing:-.4px}#overlay{font-size:10px}#tools{left:8px;gap:4px}#tools button{padding:8px}#evidence{font-size:12px}#images{min-width:0}}
 @media(max-width:550px){footer{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;padding:8px;gap:5px}footer>*{min-width:0}#time{grid-column:1/-1}#speed{grid-column:3}#year{white-space:nowrap;font-size:16px}#back,#next,#more{grid-row:2}#more{grid-column:3/5}nav button{padding:7px 6px;font-size:12px}#gearhint{display:none}#play{min-width:0}dialog{padding:12px}}
 @media(max-width:550px){nav{justify-content:space-between;gap:0}nav button{padding:7px 3px;font-size:11.6px}}@media(max-width:360px){nav{display:grid;grid-template-columns:repeat(3,1fr)}}
+#case{display:flex;align-items:center;gap:6px;color:var(--gold);border-color:#a57c4a}#case.on{background:#efc689;color:#111e25}#case svg{width:17px;height:17px}
+#caseTools{display:flex;gap:5px}#caseTools[hidden],.cased #gearhint,.cased #frame,.cased #faces,.cased #solo{display:none}
+#tools #read{border-color:#78b6ac;color:var(--teal)}#covers{font-size:12px;background:#14222dea;padding:7px}
+#inscriptions{width:790px;max-height:88dvh}#inscriptions h2{font-size:22px}#inscriptions h3{margin:0 0 5px}
+#inscriptions .intro{font-size:14px;line-height:1.56;margin:10px 0 14px;color:#c1ced0}
+#inscriptions section{padding:22px 0 6px}#inscriptions em{font-style:normal;color:var(--teal)}
+#inscriptions .reading{display:grid;grid-template-columns:84px 1.25fr 1fr;gap:8px;padding:9px 0;border-top:1px solid #27373e;align-items:baseline;font-size:13px;line-height:1.45}
+.reading small{color:var(--sub)}.reading [lang]{color:var(--gold);font:16px/1.5 Georgia,serif;overflow-wrap:anywhere}
+#inscriptions .line{position:sticky;top:-22px;background:#0f1a21;padding:7px 0;border-bottom:1px solid var(--br)}
+#inscriptions a{font-size:13px}#inscriptions .line h2{margin:0}
+@media(min-width:1001px) and (max-width:1390px){header{gap:9px;padding:12px}nav button{padding:7px}header h1{font-size:20px;letter-spacing:-.5px}}
+@media(max-width:800px){#inscriptions .reading{grid-template-columns:64px minmax(0,1fr)}.reading span:last-child{grid-column:2}#inscriptions .line h2{font-size:20px}}
+@media(max-width:550px){header>div{min-width:0}#case{font-size:12px;padding:7px;gap:4px}#case svg{width:14px}#evidence{font-size:0}#evidence:before{content:'X-rays';font-size:12px}#inscriptions .line{top:-12px}#tools #read,#tools #covers{padding:7px 5px;font-size:12px}#tools{bottom:10px}#overlay{top:10px;left:12px}}
+@media(max-width:360px){.cased #tools button{padding:6px}#tools #covers{max-width:87px}}
 </style>
 <main>
 <header><div><h1>Jonathan Rothberg's 2016 Antikythera</h1><small>Research edition &nbsp; / &nbsp; December 2026</small></div>
 <nav id="views"><button data-v="train">Gear train</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="lunar">Pin &amp; slot</button><button data-v="explode">Exploded</button><button data-v="all">Assembly</button></nav>
+<button id="case" aria-pressed="false" title="Show or remove the reconstructed case"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 10 1 18 5 18 15 10 19 2 15Z M2 5 10 9 18 5 M10 9V19"/></svg>Case</button>
 <button id="evidence">X-ray archive ↗</button></header>
-<div id="space"><div id="status">Loading the instrument…</div><div id="overlay"></div><div id="tools"><button id="resetView">Fit</button><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="frame">Frame</button><button id="faces">Dials</button><button id="solo">Isolate</button></div><div id="gearhint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part</div></div>
+<div id="space"><div id="status">Loading the instrument…</div><div id="overlay"></div><div id="tools"><button id="resetView">Fit</button><button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="frame">Frame</button><button id="faces">Dials</button><button id="solo">Isolate</button><div id="caseTools" hidden><select id="covers" aria-label="Position of the bronze covers"><option value="open">Covers off</option><option value="beside">Set beside</option><option value="closed">Closed</option></select><button id="read" aria-haspopup="dialog">Inscriptions</button></div></div><div id="gearhint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part</div></div>
 <aside><section><div class="line"><h3>Dial readings</h3><canvas width=88 height=88 id=phase></canvas></div>
 <div id="values"></div><p id="month"></p><p id="eclipse"></p></section>
 <section><h3>Part inspector</h3><select id="part" aria-label="Selected component"></select><div id="card"></div></section>
 <section><h3>Reconstruction</h3><a href="Variant228/Antikythera.html">229T · Switch to 228T ↗</a><div class=line>Front divisions<select id="ring"><option>354</option><option>355</option><option>365</option></select></div>
 <div class=line>Separate layers <output id="dist">0%</output></div><input id="sep" aria-label="Explode" type="range" min=0 max=100 value=0>
-<p id="note"></p><div class=options><a href="output/pdf/Workshop.pdf">Workshop ↗</a><a href="output/pdf/Research.pdf">Research ↗</a><a href="https://github.com/jmrothberg/Antikythera/blob/main/PUBLICATIONS.md">Publications ↗</a><a href="https://github.com/jmrothberg/Antikythera/blob/main/CONTRIBUTIONS.md">Contributions ↗</a><a href="Parts.csv">Parts ↗</a></div></section>
+<p id="note"></p><div class=options><a href="output/pdf/Workshop.pdf">Workshop ↗</a><a href="output/pdf/Research.pdf">Research ↗</a><a href="output/pdf/Templates.pdf">Templates ↗</a><a href="Evidence/composite.pdf">Fragment C ↗</a><a href="https://github.com/jmrothberg/Antikythera/blob/main/PUBLICATIONS.md">Publications ↗</a><a href="https://github.com/jmrothberg/Antikythera/blob/main/CONTRIBUTIONS.md">Contributions ↗</a><a href="Parts.csv">Parts ↗</a></div></section>
 </aside>
 <footer><button id=play>▶ Play</button><button id=zero title="Set all dials to reference">Zero</button>
 <select id=speed aria-label="Play speed"><option value="1">1 day / s</option><option value="7" selected>7 days / s</option><option value="30">30 days / s</option><option value="365.25">1 year / s</option><option value="-7">Reverse</option></select>
@@ -27,6 +42,12 @@ main>*{min-width:0}h1{line-height:1.12}#part{max-width:100%}#card{overflow-wrap:
 <input type=range min=0 max=76 step=0.00001 id=time value=0 aria-label="Model years">
 <button id="back">− Month</button><button id="next">+ Month</button><button id="more">+ Year</button></footer>
 </main>
+<dialog id="inscriptions" aria-labelledby="readtitle">
+<div class="line"><h2 id="readtitle">Reading the bronze</h2><button id="closeRead">Close ✕</button></div>
+<p class="intro">The surviving fragments suggest a wooden box roughly 33 × 18 cm and over 8 cm deep. The viewer fits that outline to the enlarged model. Full-height removable covers are one possibility. Their attachments remain unknown.</p>
+<p class="intro">These are selected Greek readings with short English glosses. <em>[Brackets]</em> mark supplied letters. A dot below a letter marks a doubtful reading. The viewer enlarges and reflows excerpts. Dotted rows on the metal indicate omitted or lost writing, with no claim about its length.</p>
+<p class="intro">The zodiac preserves parts of Virgo, Libra and Scorpio. In the case view the upper spiral repeats twelve Greek month names. A second Machaneus is attested in year 11. Repeating it six more times is a hypothesis. The central numeral, dial positions and remaining English labels are viewing aids.</p>
+<div class="options"><a href="https://github.com/jmrothberg/Antikythera/blob/main/CASE.md" target="_blank">Case evidence ↗</a><a href="https://archive.nyu.edu/handle/2451/71597" target="_blank">2016 critical edition ↗</a><a href="https://doi.org/10.1007/s00407-019-00229-9" target="_blank">2019 eclipse text ↗</a></div><div id="readings"></div></dialog>
 <dialog id="gallery"><div class=line><h2>Fragment A &nbsp; / &nbsp; Scan 6</h2><button id=close>Close ✕</button></div>
 <div class="bar"><button id=prevImg>←</button><select id=images></select><button id=nextImg>→</button><span class=muted>Click image to enlarge</span></div>
 <img id=photo><p id=caption></p><p class=compact>X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005. Equipment loaned by X-Tek Systems Ltd (now owned by Nikon Metrology) was used to collect the data. <a href="https://doi.org/10.7910/DVN/UCXZWU" target="_blank">Pakzad et al. / Harvard Dataverse ↗</a></p></dialog>

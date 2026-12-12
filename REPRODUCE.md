@@ -46,12 +46,13 @@ The browser build needs Node.js, npm, the extracted CT and projection PNGs and t
 npm ci --prefix Tools
 bash Tools/viewers.sh
 node Tools/test.cjs
+node Tools/case-test.cjs
 python Tools/templates.py
 python Tools/research.py
 python Tools/pdfcheck.py Workshop Templates Research
 ```
 
-The headless browser smoke test expects Chrome at its standard macOS path. It captures the views used in the reports. The document source uses Arial, Georgia and Courier New from the local macOS supplemental fonts. The final check uses pdftoppm. The comparison script and documentation are development tools. No such dependencies are needed to run the HTML.
+The headless browser checks expect Chrome at its standard macOS path. The case test checks both editions, four PDF paths, five inscription panels, mobile sizing, the year 11 repeat and restoration of the previous view. It captures the case images for page 9 of the research report. It captures the views used in the reports. The document source uses Arial, Georgia and Courier New from the local macOS supplemental fonts. The final check uses pdftoppm. The comparison script and documentation are development tools. No such dependencies are needed to run the HTML.
 
 ## Reading the outputs
 

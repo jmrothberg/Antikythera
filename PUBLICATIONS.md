@@ -7,7 +7,7 @@ The literature review is a targeted selection through 12 December 2026. It inclu
 ## Direct evidence
 
 - **[Fragment A, A6 X-rays and CT stack](https://doi.org/10.7910/DVN/UCXZWU)**. The project examined raw projections 1, 151 and 305, sampled the stack and used selected TIFF sections for frequency analysis. [Pakzad et al. 2018](https://doi.org/10.1371/journal.pone.0207430) explain missing projections and reconstruction artifacts.
-- **[Fragment C, mean hole positions and composite](https://doi.org/10.7910/DVN/VJGLVS)**. Thoeni, Budiselic and Ramsey provide the measurement table and fracture assignments. [Budiselic et al. 2020](https://bhi.co.uk/antikythera-mechansim) argue for a lunar interpretation.
+- **[Fragment C, mean hole positions and composite](https://doi.org/10.7910/DVN/VJGLVS)**. Thoeni, Budiselic and Ramsey provide the measurement table, fracture assignments and [numbered composite PDF](Evidence/composite.pdf). [Budiselic et al. 2020](https://bhi.co.uk/antikythera-mechansim) argue for a lunar interpretation.
 - [Antikythera Mechanism Research Project](https://new.antikythera-mechanism.gr/data) describes the broader archive and access limits.
 
 ## Research from 2024 to 2026
@@ -20,6 +20,11 @@ The literature review is a targeted selection through 12 December 2026. It inclu
 - [New reconstruction designs based on the Re-decrypt calendar dial, 2026 issue](https://doi.org/10.1016/j.rineng.2025.108632) explores alternative gear trains for a 354-division interpretation.
 - [Voulgaris et al., Heritage, 2026](https://doi.org/10.3390/heritage9030095) examine b1 supports, the input axis and a lunisolar interpretation. Their reconstruction of the cover plate is not reproduced here.
 - [Front cover plate text and planetary positions, July 2026 preprint](https://doi.org/10.21203/rs.3.rs-10333250/v1) considers how the front-cover text could support calculation without dedicated planetary pointers.
+
+## Case, calendar and lettering
+
+- [The Inscriptions of the Antikythera Mechanism, Almagest 7.1 (2016)](https://archive.nyu.edu/handle/2451/71597) provides the critical editions and fragment images. See IAM 1 fig. 1.2 for the exterior, IAM 3 for the star calendars, IAM 4 §4.5 for the corrected intercalary month, IAM 5 for the rear sheet and IAM 6 for the front. The [August 2026 correction](https://archive.nyu.edu/bitstream/2451/71597/11/IAM%206A%20Corrigendum%2020260809.pdf) concerns planetary formulas.
+- [Iversen & Jones 2019](https://doi.org/10.1007/s00407-019-00229-9) supply the revised eclipse text. The [case notes](CASE.md) identify the passages and our choices of scale, layout and display.
 
 ## Baseline gearing and inscriptions
 

@@ -9,7 +9,7 @@ from pathlib import Path
 for folder in [Path('.'),Path('Variant228')]:
  second=folder.name=='Variant228'
  s=Path('Tools/view.html').read_text()
- if second:s=s.replace('href="output/', 'href="../output/').replace('href="Variant228/Antikythera.html"','href="../Antikythera.html"').replace('229T · Switch to 228T','228T · Switch to 229T')
+ if second:s=s.replace('href="Evidence/', 'href="../Evidence/').replace('href="output/', 'href="../output/').replace('href="Variant228/Antikythera.html"','href="../Antikythera.html"').replace('229T · Switch to 228T','228T · Switch to 229T')
  for k in ['data','main']:s=s.replace('/*'+k.upper()+'*/',((folder if k=='data' else Path('.'))/('tmp/'+k+'.js')).read_text().replace('</script>',r'<\/script>'))
  (folder/'Antikythera.html').write_text(s)
 PY
