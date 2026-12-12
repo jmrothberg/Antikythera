@@ -17,7 +17,8 @@ Turn the instrument through 76 model years. Follow the Moon’s changing speed, 
 **The model runs by hand. There is no spring or motor.** Face the Sun and Moon dial. Turn the ridged copper knob at the center **clockwise** to advance. One knob turn takes the Moon hand once around the dial. A model year takes about 13.37 turns on average. The lunar correction makes the exact advance vary.
 
 - **In the viewer** select **Show knob** and drag around the engraved arrow. Press **1 turn** to watch a full revolution or **Play** for continuous simulated turning. **Full front** takes you back to the dial. The counter reports turns of the Moon shaft.
-- **On the print** use [Input.stl](Parts/Input.stl) on [plate 18](Plates/18_Display.3mf). Point the engraved arrow outward and bond Input to the 8 mm inner Bcore shaft only. Keep the outer Bpipe free. See [Workshop, pp. 7 and 12](output/pdf/Workshop.pdf#page=12) for the assembly sequence, arrow and spiral resets.
+- **On the H2C edition** use Input 03.51 on the 6 mm Bcore shaft. Follow the [H2C guide](output/pdf/H2C-Assembly.pdf#page=13).
+- **On the full-size print** use [Input.stl](Parts/Input.stl) on [plate 18](Plates/18_Display.3mf). Point the engraved arrow outward and bond Input to the 8 mm inner Bcore shaft only. Keep the outer Bpipe free. See [Workshop, pp. 7 and 12](output/pdf/Workshop.pdf#page=12) for the assembly sequence, arrow and spiral resets.
 
 The central input follows a proposal by [Voulgaris and colleagues (2026)](https://doi.org/10.3390/heritage9030095). Other researchers propose a side drive. The knob, its engraved arrow and the hand controls are modern design choices.
 
@@ -34,6 +35,7 @@ The viewer starts on **Front** with **Case off**. Use **Case** at the top to cha
 | Document | Contents |
 |---|---|
 | [Research](output/pdf/Research.pdf) | Evidence, ratios, calendar correction and illustrated case study on page 9 |
+| [H2C assembly](output/pdf/H2C-Assembly.pdf) | Six plate maps, alignment patterns, shaft dimensions and all gear pairs for the 75% kit |
 | [Workshop](output/pdf/Workshop.pdf) | Print settings, fit checks and assembly |
 | [Templates](output/pdf/Templates.pdf) | Print plate maps and full-size dial artwork |
 | [Fragment C composite](Evidence/composite.pdf) | Original numbered calendar-hole image from [Thoeni, Budiselic & Ramsey](https://doi.org/10.7910/DVN/VJGLVS) |
@@ -53,6 +55,18 @@ Could two proposed draconic gear trains be compared while keeping the frame, lun
 The difference in angular drift is below ordinary printed play. The [audit](Validation/node-audit.csv) also identifies a numerical discrepancy in a published preprint. The [independent hole fit](Evidence/hole-fit.csv) and [angular frequency tests](Evidence/periods.csv) address different parts of the surviving object. None identifies a unique original instrument.
 
 ## Print and assemble
+
+### Bambu Lab H2C · six prints at 75% scale
+
+**[Download the six projects and illustrated guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip)** · [Individual 3MF files](H2C) · [Read the guide](output/pdf/H2C-Assembly.pdf)
+
+This kit uses the 229-tooth train, 354-mark ring and open frame. The 168 instrument parts include 41 gears. Eight extra pieces on the first plate check the fits. Allow about 732 g of PLA and 50 h 47 min in the tested configuration. This is a digital prototype awaiting a physical build.
+
+1. Open **01** as a project in Bambu Studio. Use one 0.4 mm standard nozzle and Generic PLA. Verify the selected bed. Keep **100%** in Studio. The scaled parts already include adjusted running clearances.
+2. Slice locally and check Preview. Follow page 2 of the guide before printing **02–06**. Label every piece before lifting it using the six maps. Keep this edition separate from the full-size parts and templates.
+3. Use the H2C guide for assembly. The test results and stock H2C tool-code diagnostics are documented in [Reproduce](REPRODUCE.md#h2c-edition).
+
+### X1 Carbon · full-size editions
 
 1. Read the [workshop manual](output/pdf/Workshop.pdf). Start with [00 Fit](Plates/00_Fit.3mf), which takes about 28 g and 69 minutes in the test profile. Check the shaft and bearing fits and turn the test pair before committing to the build.
 2. Use **one** complete set of plates 01–20 from [229T](Plates) or [228T](Variant228/Plates). The two optional rings replace the default 354-division scale. The 3MF files are arranged geometry. Select your printer, material and process in Bambu Studio and slice locally. No printer commands are distributed.

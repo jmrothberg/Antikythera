@@ -34,6 +34,23 @@ python Tools/audit.py
 
 The comparison script regenerates the alternate geometry and plates, then runs the same slicer and verification. Each 3MF is an independent build plate containing named, positioned geometry. Select the matching process in the GUI. The slice estimates are not guaranteed job times.
 
+## H2C edition
+
+Use the main 229T build from the project root, the Python environment above and Bambu Studio 02.09.02.62 on macOS. The generator reads the H2C machine, all six machine templates, matching process and Generic PLA 0.4 mm presets directly from that installation. It writes editable single-plate projects without sliced toolpaths. It does not connect to a printer.
+
+```sh
+python Tools/h2c.py
+python Tools/h2c_check.py
+python Tools/h2c_guide.py
+python Tools/pdfcheck.py H2C-Assembly
+```
+
+The source layout in [H2C-layout.json](Tools/H2C-layout.json) lists part ID, X, Y and rotation in degrees. All six beds fit inside the shared reach of the two nozzle positions in the local machine profile. The H2C kit reduces pitch, centers and overall dimensions to 75%. It restores the original diametral working clearances at the main journal holes, sleeve bores and stepped pin mechanism. Scale the toolpath in Studio at 100%. The 229T train has a minimum nominal tooth tip of about 0.42 mm here. See [Bambu Lab’s H2C specifications](https://blog.bambulab.com/bambu-lab-h2c-where-multi-material-vortek-system-meets-engineering-precision/).
+
+The generator checks the assembled reference pose, plate margins and part separation. The verifier checks object names, transforms, mesh volumes, manifold status, template contents, slice results and object heights. For each of the 2,385 teeth it checks for an extrusion endpoint beyond the pitch radius in that tooth’s angular sector on layers 1 and 8. This sample does not measure backlash or predict physical performance.
+
+All six projects returned successful slices with empty result warnings. The command-line G-code processor separately logged T1001 at startup and T65535 and T65279 at shutdown. These codes occur in Bambu’s supplied H2C templates. The same diagnostics appeared on a single stock test wheel using each unmodified process preset. The checker verifies that the three codes are confined to those machine blocks and reports them. Keep Bambu’s printer settings intact and re-slice on your own setup. Resolve any machine or nozzle mismatch before printing.
+
 ## Reanalyse the images
 
 Run `bash Tools/fetch.sh` with the environment activated. This retrieves about 3.2 GB of source archives from Harvard Dataverse outside Git and checks both MD5 values against the dataset metadata. A network connection, curl and available disk space are required. The scripts extract the selected images and regenerate the CSV files. The small [hole table](Evidence/holes.tab) is already included. Its source is [Dataverse file 3407326](https://dataverse.harvard.edu/api/access/datafile/3407326). The image analysis uses pixel coordinates referenced to the top left corner of the TIFF. See [credits](THIRD_PARTY.md).
