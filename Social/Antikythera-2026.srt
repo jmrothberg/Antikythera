@@ -1,0 +1,39 @@
+1
+00:00:00,370 --> 00:00:02,951
+How do you predict an eclipse with nothing but gears?
+
+2
+00:00:03,688 --> 00:00:07,976
+This is Jonathan Rothberg’s 2026 Antikythera project.
+
+3
+00:00:08,563 --> 00:00:13,555
+We studied X-rays of the surviving fragments, looking for the traces of individual teeth.
+
+4
+00:00:14,230 --> 00:00:17,793
+Our reconstruction has 41 gears. What makes them move?
+
+5
+00:00:18,438 --> 00:00:21,852
+Your hand. Turn the copper knob clockwise. There’s no spring.
+
+6
+00:00:22,522 --> 00:00:26,084
+The silver hand follows the Moon. The gold one tracks the Sun.
+
+7
+00:00:26,730 --> 00:00:31,338
+Look closely. A pin sliding in a slot makes the Moon speed up and slow down.
+
+8
+00:00:31,980 --> 00:00:37,271
+On the back, this spiral marks possible eclipses over 223 lunar months.
+
+9
+00:00:37,938 --> 00:00:42,461
+Much of the case is lost. The brackets show where scholars filled gaps in the Greek.
+
+10
+00:00:43,105 --> 00:00:48,332
+Which design fits the evidence? Try both models, and download the parts to print your own.

@@ -1,5 +1,7 @@
 # Data and software credits
 
+The [50-second video](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4) uses the project's 3D models, original music and narration synthesized locally with Kokoro. It includes a resized, cropped and tinted view of CT section 310 from the Fragment A dataset credited below.
+
 The viewer includes grayscale reductions of selected images from [Harvard Dataverse A6](https://doi.org/10.7910/DVN/UCXZWU), provided for attribution under [CC BY](https://creativecommons.org/licenses/by/4.0/). X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005. Equipment loaned by X-Tek Systems Ltd (now owned by Nikon Metrology) was used to collect the data. The projections have square-root contrast applied. The CT images are reduced JPEG representations of reconstructed TIFFs. The research document includes crops.
 
 The Fragment C data are from Thoeni, Andrew, Chris Budiselic, and Andrew Ramsey. “Replication Data for Antikythera Mechanism Shows Evidence of Disputed Egyptian Lunar Calendar.” Harvard Dataverse, 2019. [Dataset and terms](https://doi.org/10.7910/DVN/VJGLVS). The tabular download contains mean positions. We have kept the accompanying measurement notes. The [numbered composite](Evidence/composite.pdf) is the unmodified [Dataverse file 3407329](https://dataverse.harvard.edu/api/access/datafile/3407329) under the dataset’s [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/).

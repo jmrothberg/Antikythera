@@ -1,8 +1,10 @@
 # Jonathan Rothberg's 2026 Antikythera
 
-**[Run the interactive 3D mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html)** · **[View in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
+**[▶ Watch how it works in 50 seconds](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4)** · Narrated and captioned · [English captions (SRT)](Social/Antikythera-2026.srt)
 
-[![Jonathan Rothberg’s 2026 Antikythera, showing the front dial and hand drive](Social/Antikythera-2026.jpg)](https://jmrothberg.github.io/Antikythera/Antikythera.html)
+[![The copper knob turns the Sun and Moon hands around the front dial. Watch the full video.](Social/Antikythera-2026.gif)](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4)
+
+**[Run the interactive 3D mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html)** · **[View in its case](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)** · [Compare the 228-tooth train](https://jmrothberg.github.io/Antikythera/Variant228/Antikythera.html) · [Publications and primary data](PUBLICATIONS.md) · [Jonathan Rothberg’s contributions](CONTRIBUTIONS.md)
 
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
