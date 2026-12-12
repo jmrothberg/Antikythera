@@ -10,6 +10,8 @@
 
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
+**[Choose a print kit](#print-and-assemble)** · [H2C 100% ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) · [H2C 75% ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip)
+
 ## How do I turn it?
 
 [**Show the drive knob**](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive) · [Viewer screenshot](Preview.png) · [Animated GIF](Social/Antikythera-2026.gif) · [Link preview](Social/front-2026.jpg) · [Social poster](Social/Antikythera-2026.jpg)
@@ -17,8 +19,9 @@ Turn the instrument through 76 model years. Follow the Moon’s changing speed, 
 **The model runs by hand. There is no spring or motor.** Face the Sun and Moon dial. Turn the ridged copper knob at the center **clockwise** to advance. One knob turn takes the Moon hand once around the dial. A model year takes about 13.37 turns on average. The lunar correction makes the exact advance vary.
 
 - **In the viewer** select **Show knob** and drag around the engraved arrow. Press **1 turn** to watch a full revolution or **Play** for continuous simulated turning. **Full front** takes you back to the dial. The counter reports turns of the Moon shaft.
-- **On the H2C edition** use Input 03.51 on the 6 mm Bcore shaft. Follow the [H2C guide](output/pdf/H2C-Assembly.pdf#page=13).
-- **On the full-size print** use [Input.stl](Parts/Input.stl) on [plate 18](Plates/18_Display.3mf). Point the engraved arrow outward and bond Input to the 8 mm inner Bcore shaft only. Keep the outer Bpipe free. See [Workshop, pp. 7 and 12](output/pdf/Workshop.pdf#page=12) for the assembly sequence, arrow and spiral resets.
+- **On the 100% H2C edition** use Input 03.46 on the 8 mm Bcore shaft. See [page 19](output/pdf/H2C-100-Assembly.pdf#page=19).
+- **On the 75% H2C edition** use Input 03.51 on the 6 mm Bcore shaft. Follow the [H2C guide](output/pdf/H2C-Assembly.pdf#page=13).
+- **On the X1 Carbon editions** use [Input.stl](Parts/Input.stl) on [plate 18](Plates/18_Display.3mf). Point the engraved arrow outward and bond Input to the 8 mm inner Bcore shaft only. Keep the outer Bpipe free. See [Workshop, pp. 7 and 12](output/pdf/Workshop.pdf#page=12) for the assembly sequence, arrow and spiral resets.
 
 The central input follows a proposal by [Voulgaris and colleagues (2026)](https://doi.org/10.3390/heritage9030095). Other researchers propose a side drive. The knob, its engraved arrow and the hand controls are modern design choices.
 
@@ -35,7 +38,8 @@ The viewer starts on **Front** with **Case off**. Use **Case** at the top to cha
 | Document | Contents |
 |---|---|
 | [Research](output/pdf/Research.pdf) | Evidence, ratios, calendar correction and illustrated case study on page 9 |
-| [H2C assembly](output/pdf/H2C-Assembly.pdf) | Six plate maps, alignment patterns, shaft dimensions and all gear pairs for the 75% kit |
+| [H2C 100% assembly](output/pdf/H2C-100-Assembly.pdf) | Twelve maps, assembly sequence, gear pairs and A3 templates |
+| [H2C 75% assembly](output/pdf/H2C-Assembly.pdf) | Six plate maps, alignment patterns, shaft dimensions and all gear pairs for the 75% kit |
 | [Workshop](output/pdf/Workshop.pdf) | Print settings, fit checks and assembly |
 | [Templates](output/pdf/Templates.pdf) | Print plate maps and full-size dial artwork |
 | [Fragment C composite](Evidence/composite.pdf) | Original numbered calendar-hole image from [Thoeni, Budiselic & Ramsey](https://doi.org/10.7910/DVN/VJGLVS) |
@@ -56,15 +60,20 @@ The difference in angular drift is below ordinary printed play. The [audit](Vali
 
 ## Print and assemble
 
-### Bambu Lab H2C · six prints at 75% scale
+**For a first working H2C build, I recommend 100%.** The thinnest nominal gear tip grows from about 0.42 mm to 0.56 mm. With a 0.4 mm nozzle that gives more room for print variation. The larger parts are easier to handle. Longer shafts can still bow, and larger dials need a flat bed. Neither edition has been physically tested.
 
-**[Download the six projects and illustrated guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip)** · [Individual 3MF files](H2C) · [Read the guide](output/pdf/H2C-Assembly.pdf)
+| Printer and size | Train | Projects | PLA estimate | Time estimate | Guide |
+|---|---|---|---|---|---|
+| [H2C 100%](H2C/100%25/) | 229T | [12 plates ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) | 1,523 g | 92 h 10 min | [100% PDF](output/pdf/H2C-100-Assembly.pdf) |
+| [H2C 75%](H2C/75%25/) | 229T | [6 plates ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip) | 732 g | 50 h 47 min | [75% PDF](output/pdf/H2C-Assembly.pdf) |
+| [X1 Carbon 100%](Plates/) | 229T | 20 + fit and options | 1,515 g | 52 h 45 min | [Workshop](output/pdf/Workshop.pdf) |
+| [X1 Carbon 100% alternative](Variant228/Plates/) | 228T | 20 + fit and options | 1,516 g | 52 h 44 min | [Workshop](output/pdf/Workshop.pdf) |
 
-This kit uses the 229-tooth train, 354-mark ring and open frame. The 168 instrument parts include 41 gears. Eight extra pieces on the first plate check the fits. Allow about 732 g of PLA and 50 h 47 min in the tested configuration. This is a digital prototype awaiting a physical build.
+The original X1 Carbon layouts remain available and current. X1 estimates exclude calibration and optional rings. H2C estimates include the fit pieces and use different speed and layer settings. These times compare print jobs, not printer speeds.
 
-1. Open **01** as a project in Bambu Studio. Use one 0.4 mm standard nozzle and Generic PLA. Verify the selected bed. Keep **100%** in Studio. The scaled parts already include adjusted running clearances.
-2. Slice locally and check Preview. Follow page 2 of the guide before printing **02–06**. Label every piece before lifting it using the six maps. Keep this edition separate from the full-size parts and templates.
-3. Use the H2C guide for assembly. The test results and stock H2C tool-code diagnostics are documented in [Reproduce](REPRODUCE.md#h2c-edition).
+### H2C printing
+
+Choose one ZIP and use its enclosed instructions. Open each 3MF as a project at **100% in Studio**. Both kits already have the intended dimensions. Use one standard 0.4 mm nozzle and Generic PLA. Confirm the bed and nozzle in Preview. Start with 01 and test the fits on page 2 before printing the rest. See [scale notes](H2C/README.md) and [validation details](REPRODUCE.md#h2c-edition).
 
 ### X1 Carbon · full-size editions
 

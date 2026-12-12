@@ -303,9 +303,9 @@ c.save()
 Path('Downloads').mkdir(exist_ok=True)
 with zipfile.ZipFile('Downloads/Antikythera-H2C.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  z.write(path,'Antikythera-H2C/00_Assembly_Guide.pdf')
- for t in stats:z.write(Path('H2C')/t['file'],'Antikythera-H2C/'+t['file'])
+ for t in stats:z.write(Path('H2C','75%')/t['file'],'Antikythera-H2C/'+t['file'])
 with zipfile.ZipFile('Downloads/Antikythera-H2C.zip') as zipped:
  assert zipped.testzip()==None and len(zipped.namelist())==7
  assert zipped.read('Antikythera-H2C/00_Assembly_Guide.pdf')==path.read_bytes()
- for t in stats:assert zipped.read('Antikythera-H2C/'+t['file'])==(Path('H2C')/t['file']).read_bytes()
+ for t in stats:assert zipped.read('Antikythera-H2C/'+t['file'])==(Path('H2C','75%')/t['file']).read_bytes()
 print('Saved',path)

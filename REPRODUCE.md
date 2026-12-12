@@ -43,13 +43,19 @@ python Tools/h2c.py
 python Tools/h2c_check.py
 python Tools/h2c_guide.py
 python Tools/pdfcheck.py H2C-Assembly
+
+# Full-size 229T geometry on twelve H2C beds
+python Tools/h2c.py --full
+python Tools/h2c_check.py --full
+python Tools/h2c_full_guide.py
+python Tools/pdfcheck.py H2C-100-Assembly
 ```
 
-The source layout in [H2C-layout.json](Tools/H2C-layout.json) lists part ID, X, Y and rotation in degrees. All six beds fit inside the shared reach of the two nozzle positions in the local machine profile. The H2C kit reduces pitch, centers and overall dimensions to 75%. It restores the original diametral working clearances at the main journal holes, sleeve bores and stepped pin mechanism. Scale the toolpath in Studio at 100%. The 229T train has a minimum nominal tooth tip of about 0.42 mm here. See [Bambu Lab’s H2C specifications](https://blog.bambulab.com/bambu-lab-h2c-where-multi-material-vortek-system-meets-engineering-precision/).
+The 100% generator uses the original main solids and [full-size layout](Tools/H2C-full.json). Its projects use 0.16 mm layers except plate 03 at 0.10 mm. For the compact kit, the source layout in [H2C-layout.json](Tools/H2C-layout.json) lists part ID, X, Y and rotation in degrees. All six beds fit inside the shared reach of the two nozzle positions in the local machine profile. The 75% kit reduces pitch, centers and overall dimensions to 75%. It restores the original diametral working clearances at the main journal holes, sleeve bores and stepped pin mechanism. Scale the toolpath in Studio at 100%. The 229T train has a minimum nominal tooth tip of about 0.42 mm here. See [Bambu Lab’s H2C specifications](https://blog.bambulab.com/bambu-lab-h2c-where-multi-material-vortek-system-meets-engineering-precision/).
 
 The generator checks the assembled reference pose, plate margins and part separation. The verifier checks object names, transforms, mesh volumes, manifold status, template contents, slice results and object heights. For each of the 2,385 teeth it checks for an extrusion endpoint beyond the pitch radius in that tooth’s angular sector on layers 1 and 8. This sample does not measure backlash or predict physical performance.
 
-All six projects returned successful slices with empty result warnings. The command-line G-code processor separately logged T1001 at startup and T65535 and T65279 at shutdown. These codes occur in Bambu’s supplied H2C templates. The same diagnostics appeared on a single stock test wheel using each unmodified process preset. The checker verifies that the three codes are confined to those machine blocks and reports them. Keep Bambu’s printer settings intact and re-slice on your own setup. Resolve any machine or nozzle mismatch before printing.
+All eighteen H2C projects returned successful slices with empty result warnings. The command-line G-code processor separately logged T1001 at startup and T65535 and T65279 at shutdown. These codes occur in Bambu’s supplied H2C templates. The same diagnostics appeared on a single stock test wheel using each unmodified process preset. The checker verifies that the three codes are confined to those machine blocks and reports them. Keep Bambu’s printer settings intact and re-slice on your own setup. Resolve any machine or nozzle mismatch before printing.
 
 ## Reanalyse the images
 

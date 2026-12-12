@@ -1,14 +1,18 @@
-"""Build and re-slice six H2C projects from the primary Antikythera solids."""
+"""Build and re-slice H2C projects from the primary Antikythera solids."""
 from build import *
 from PIL import Image,ImageDraw
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import subprocess, re, pickle,xml.etree.ElementTree as ET
-scale=.75
-P=json.load(open('Tools/H2C-layout.json'))
+full='--full' in sys.argv
+scale=1 if full else .75
+P=json.load(open('Tools/H2C-full.json' if full else 'Tools/H2C-layout.json'))
 titles=['01_Fit_and_bridges','02_Deck_and_shafts','03_Front_and_readers','04_Metonic_and_main_wheel','05_Carrier_and_calendar','06_Saros_and_zodiac']
 colors=['#AD7944','#4F7774','#AF8144','#BF8E4B','#B77946','#C99957']
-work=Path('tmp/h2c').resolve(); out=Path('H2C').resolve()
+if full:
+ titles=['%02d_%s'%(i+1,k) for i,k in enumerate('Fit_and_return Deck_and_shafts Middle_and_spacers Face_and_pointers Deck_center Keystone_and_deck Main_wheel Carrier Calendar Metonic Zodiac Saros'.split())]
+ colors*=2
+work=Path('tmp/full' if full else 'tmp/h2c').resolve();out=Path('H2C','100%' if full else '75%').resolve()
 for p in [work,out]:p.mkdir(exist_ok=True,parents=True)
 bb=Path('/Applications/BambuStudio.app/Contents/Resources/profiles/BBL')
 exe=bb.parent.parent.parent/'MacOS/BambuStudio'
@@ -28,15 +32,17 @@ def settings():
  F=preset('filament','Generic PLA @BBL H2C 0.4 nozzle')
  assert X['name'] in F['compatible_printers']
  for k,d in [('X',X),('F',F)]:json.dump(d,open(work/(k+'.json'),'w'))
- for i in range(6):
+ for i in range(len(P)):
   a=preset('process',('0.12' if i==2 else '0.16')+'mm High Quality @BBL H2C')
   assert X['name'] in a['compatible_printers']
   a.update(wall_loops='4',sparse_infill_density='22%',wall_generator='arachne',brim_type='no_brim',elefant_foot_compensation='0.12',enable_support='0',enable_prime_tower='0',curr_bed_type='Textured PEI Plate',layer_height='0.10' if i==2 else '0.15',initial_layer_print_height='0.20' if i==2 else '0.15',initial_layer_line_width='0.42',print_sequence='by layer')
   for k,s in [('initial_layer_speed',25),('outer_wall_speed',40),('inner_wall_speed',65 if i==1 else 95),('outer_wall_acceleration',800 if i==1 else 1250)]:
    a[k]=[str(s)]*len(a[k])
   if i==1:a.update(brim_type='outer_only',brim_width='3.5',brim_object_gap='0.10')
+  if full and i!=2:a.update(layer_height='0.16',initial_layer_print_height='0.16')
   json.dump(a,open(work/('P%d.json'%i),'w'))
 def component(k):
+ if full:return pose(k),parts[k]['bore'],solids[k],geo[k].bounds.mean(0)[:2]
  # Apply XY fit allowances to the model before a single 3-axis reduction.
  # Original absolute radial play = original hole minus shaft radius.
  a=parts[k];h=a['h'];body=solids[k].translate([-a['x'],-a['y'],-a['z']])
@@ -172,4 +178,4 @@ def project(i):
 if __name__=='__main__':
  settings()
  if 'fast' not in sys.argv:geometry()
- with ThreadPoolExecutor(2) as pool:list(pool.map(project,range(6)))
+ with ThreadPoolExecutor(2) as pool:list(pool.map(project,range(len(P))))

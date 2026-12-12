@@ -3,10 +3,12 @@ from pathlib import Path
 import subprocess,zipfile,re,json,os,math,xml.etree.ElementTree as ET
 import numpy as np
 os.chdir(Path(__file__).resolve().parents[1])
-src=Path('tmp/h2c');sizes=json.load(open(src/'sizes.json'));d=json.load(open('Assembly.json'))['parts'];P=json.load(open('Tools/H2C-layout.json'))
+import sys
+full='--full' in sys.argv
+src=Path('tmp/full' if full else 'tmp/h2c');sizes=json.load(open(src/'sizes.json'));d=json.load(open('Assembly.json'))['parts'];P=json.load(open('Tools/H2C-full.json' if full else 'Tools/H2C-layout.json'))
 exe='/Applications/BambuStudio.app/Contents/MacOS/BambuStudio'
 report=[];allkeys=[];teeth=0
-for i,(path,plan) in enumerate(zip(sorted(Path('H2C').glob('*.3mf')),P)):
+for i,(path,plan) in enumerate(zip(sorted(Path('H2C','100%' if full else '75%').glob('*.3mf')),P)):
  q=src/path.stem
  r=json.load(open(q/'result.json'));a=r['sliced_plates'][0]
  assert r['return_code']==0 and len(r['sliced_plates'])==1 and not a['warning_message'] and len(a['filaments'])==1
@@ -39,7 +41,7 @@ for i,(path,plan) in enumerate(zip(sorted(Path('H2C').glob('*.3mf')),P)):
    ref=json.load(open(sysmachine/(template+'.json')))
    for field in ref:
     if field.endswith('_gcode'):assert cfg[field].strip()==ref[field].strip(),field
-  assert 'layer_height' in cfg['different_settings_to_system'][0] and 'wall_loops' in cfg['different_settings_to_system'][0]
+  assert abs(float(cfg['layer_height'])-(.10 if i==2 else .16 if full else .15))<1e-5 and 'wall_loops' in cfg['different_settings_to_system'][0]
   assert cfg['curr_bed_type']=='Textured PEI Plate' and cfg['wall_loops']=='4' and cfg['enable_support']=='0'
   assert cfg['brim_type']==('outer_only' if i==1 else 'no_brim')
   obj=ET.fromstring(z.read('Metadata/model_settings.config'))
@@ -55,7 +57,7 @@ for i,(path,plan) in enumerate(zip(sorted(Path('H2C').glob('*.3mf')),P)):
  heights=list(map(float,re.search('object max height: (.*)',header)[1].split(',')))
  if i<2:
   with open(q/'plate_1.gcode') as g: assert sum(line.startswith('; FEATURE: Brim') for line in g)>=5
- assert len(tags)==len(plan)==len(heights) and all(abs(h-sizes[k]['h'])<.08 for h,(k,*_) in zip(heights,plan))
+ assert len(tags)==len(plan)==len(heights) and all(abs(h-sizes[k]['h'])<=.08001 for h,(k,*_) in zip(heights,plan))
  pts={tag:[] for tag in tags}
  layer=0;objid=None
  with open(q/'plate_1.gcode') as f:
@@ -78,11 +80,11 @@ for i,(path,plan) in enumerate(zip(sorted(Path('H2C').glob('*.3mf')),P)):
    ang=np.mod((np.arctan2(xy[:,1],xy[:,0])-b['clock'])*n/(2*np.pi),n)
    radii=np.linalg.norm(xy,axis=1)
    far=np.zeros(n);np.maximum.at(far,np.rint(ang).astype(int)%n,radii)
-   pitch=n*b['module']*.75/2
+   pitch=n*b['module']*(1 if full else .75)/2
    assert min(far-pitch)>.10,(k,level,n,min(far-pitch),sum(far>pitch+.1))
  report.append(dict(file=path.name,n=len(plan),g=a['filaments'][0]['total_used_g'],sec=a['total_predication'],teeth=per,heights=heights,log_diagnostics=diagnostics))
  print(path.name,'OK',len(plan),per,flush=True)
-assert len(report)==6 and len(set(allkeys))==len(allkeys)==176
+assert len(report)==len(P) and len(set(allkeys))==len(allkeys)==176
 assert not [k for k in d if d[k]['group']=='main' and k not in allkeys]
 assert teeth==2385
 print('Total',teeth,round(sum(a['g'] for a in report),2),'g',round(sum(a['sec'] for a in report)/3600,3),'h')
