@@ -1,0 +1,39 @@
+1
+00:00:00,370 --> 00:00:03,549
+What if an ancient eclipse calculator could also tell time?
+
+2
+00:00:05,230 --> 00:00:08,345
+Push the crown all the way in. Turn it to wind the watch.
+
+3
+00:00:10,230 --> 00:00:12,641
+Each turn stores energy in a coiled spring.
+
+4
+00:00:15,230 --> 00:00:18,537
+The escapement releases that energy, one beat at a time.
+
+5
+00:00:20,230 --> 00:00:23,025
+These gears drive three hands at three different speeds.
+
+6
+00:00:25,230 --> 00:00:28,366
+Watch the red hand. It takes six steps every second.
+
+7
+00:00:30,230 --> 00:00:32,491
+Pull the crown out two clicks to set the time.
+
+8
+00:00:35,230 --> 00:00:38,302
+One click lets you move the Moon without changing the time.
+
+9
+00:00:40,230 --> 00:00:43,281
+On the back, the lower spiral marks possible eclipses.
+
+10
+00:00:45,230 --> 00:00:48,771
+Push the crown back in to start the watch. Now try it yourself.

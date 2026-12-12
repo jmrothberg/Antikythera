@@ -8,7 +8,7 @@
 
 **Share the live model** with the Share button at the top of the viewer or copy <https://jmrothberg.github.io/Antikythera/Antikythera.html#case>. It opens directly on the exposed front dial.
 
-**[JMR's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
+**[JMR's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [▶ Watch the 50-second tour](https://jmrothberg.github.io/Antikythera/Social/Watch-functions.mp4) · [English captions](Social/Watch-functions.srt) · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
 
 [![JMR's Antikythera Watch — open the interactive 3D prototype](Watch.png)](https://jmrothberg.github.io/Antikythera/Watch.html)
 
