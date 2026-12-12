@@ -5,7 +5,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jmrothberg.github.io/Antikythera/Watch.html">
 <meta property="og:title" content="Jonathan Rothberg's Antikythera Watch">
-<meta property="og:description" content="Wind the spring and explore 41 astronomical gears in 3D. Copyright 2026 JMR Enterprises, all rights reserved.">
+<meta property="og:description" content="Explore the ruby bearings, lift the cap jewel and open the watch in 3D. Copyright 2026 JMR Enterprises, all rights reserved.">
 <meta property="og:image" content="https://jmrothberg.github.io/Antikythera/Social/Watch-JMR-2026.jpg">
 <meta property="og:image:secure_url" content="https://jmrothberg.github.io/Antikythera/Social/Watch-JMR-2026.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -14,7 +14,7 @@
 <meta property="og:image:alt" content="Jonathan Rothberg's Antikythera Watch, an interactive 3D model with exposed astronomical gears and a side crown. Copyright 2026 JMR Enterprises, all rights reserved.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jonathan Rothberg's Antikythera Watch">
-<meta name="twitter:description" content="Wind the spring and explore 41 astronomical gears in 3D. Copyright 2026 JMR Enterprises, all rights reserved.">
+<meta name="twitter:description" content="Explore the ruby bearings, lift the cap jewel and open the watch in 3D. Copyright 2026 JMR Enterprises, all rights reserved.">
 <meta name="twitter:image" content="https://jmrothberg.github.io/Antikythera/Social/Watch-JMR-2026.jpg">
 <meta name="twitter:image:alt" content="Jonathan Rothberg's Antikythera Watch, an interactive 3D model with exposed astronomical gears and a side crown. Copyright 2026 JMR Enterprises, all rights reserved.">
 <style>
@@ -50,14 +50,16 @@ h1 span{display:block;font-size:.62em;margin-bottom:3px;color:#e9c68f}
 @media(max-width:820px){h1{margin:0 0 12px;font-size:clamp(25px,7vw,32px)}}
 .copyright{font-size:12px;color:#adbfbe;line-height:1.35;margin:5px 0 9px}
 @media(max-width:820px){h1{margin-bottom:0}.copyright{order:-5;font-size:11.5px}}
+#meshStrip{width:100%}#inward{display:block;width:98%;margin:10px 0}#serviceNav{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}#serviceNav[hidden]{display:none}#serviceNav button{color:#f4ce97;border:1px solid #796241}#serviceNav button.active{color:#10242b}#assemblyStrip{width:100%}#spread{vertical-align:middle;width:60%}
 </style></head>
 <body><main><div id=space><div id=zoom><button id=less aria-label="Zoom out">−</button><button id=more aria-label="Zoom in">+</button><button id=fit>Fit</button></div><div id=status>Drag to rotate · Scroll to zoom</div></div><section>
 <small>229T &nbsp; / &nbsp; 42 mm design study</small><h1><span>Jonathan Rothberg's</span> Antikythera Watch</h1>
 <div class="copyright">Copyright 2026 JMR Enterprises, all rights reserved.</div>
-<p><a style="color:#efc389" href="https://jmrothberg.github.io/Antikythera/Social/Watch-functions.mp4">▶ Watch the 50-second tour</a></p>
+<p><a style="color:#efc389" href="https://jmrothberg.github.io/Antikythera/Social/Watch-movement.mp4">▶ Inside the movement · 50 seconds</a></p>
 <div id=versions role=group aria-label="Compare mechanisms"><button id=baseVersion>Original mechanism</button><button id=watchVersion>12-hour watch</button></div>
 <p id=count></p>
 <nav id=views><button id=front>Front</button><button id=rear>Rear</button><button id=spring>Spring</button><button id=train>Drive</button><button id=beat>Escape</button><button id=gears>Gears</button></nav>
+<nav id=serviceNav><button id=bearings>Jewels</button><button id=shockView>Balance</button><button id=assembly>Assembly</button><button id=meshFit>Gear fit</button><div id=meshStrip hidden><output id=fitState></output><input aria-label="Reduction in center distance, micrometers" type=range id=inward min=0 max=35.795 step=0.005 value=10><button id=tightFit>Proposed</button> <button id=looseFit>Original limit</button></div><label id=assemblyStrip hidden>Case separation <input id=spread type=range min=0 max=100 value=78></label><label id=shockStrip hidden>Lift cap jewel <input id=liftCap type=range min=0 max=100 value=0></label></nav>
 <div id=dialControls><output id=readTime aria-label="Simulated time"></output>
 <button id=dial>Time dial</button><button id=works>Time gears</button><button id=crownView>Crown</button></div>
 <div id=calendar><select id=focus aria-label="Inspect a display"><option value="">Inspect a display</option><option value=Zodiac>Sun &amp; zodiac</option><option value=Phase>Moon &amp; phase</option><option value=Node>Node</option><option value=SpiralN>Metonic</option><option value=handO>Games</option><option value=handQ>Callippic</option><option value=SpiralG>Saros</option><option value=handI>Exeligmos</option></select>
@@ -81,11 +83,12 @@ h1 span{display:block;font-size:.62em;margin-bottom:3px;color:#e9c68f}
 <p>The hands start at local time. Only the mechanism advances them after setting.</p>
 <div class=row><input type=time step=1 id=setTime aria-label="Hand setting"><button id=applyTime>Set hands</button><button id=sync>Local time</button></div></details>
 <details id=test><summary>Test the transmission</summary>
+<label><input type=checkbox id=jam> Block astronomy · let the clutch slip</label>
 <label><input type=checkbox id=lock> Lock the escape wheel</label>
 <label><input type=checkbox id=disconnect> Remove the 21T astronomical pinion</label>
 <label>Reflected load <input type=range id=load min=0 max=850 step=5 value=35><span id=drag>35</span> µN·m</label>
 <p id=angles></p><div class=row><button id=step>One beat</button><button id=reset>Reset unwound</button></div>
 </details>
-<details><summary>Model assumptions</summary><p id=assumeDial>Two unbroken sapphire crystals. The selector uses ideal clutches. The simulation holds the train during adjustment. Detents, seals and added friction need engineering and testing.</p><p>The original comparison uses a square key. Both assume an ideal one-way hold. The 185 mm active strip bends between an arbor and a geared drum. The drum drives the 229T wheel and a 15-pin escapement. One beat releases half a pin pitch. A manual nudge is assumed on starting.</p><p>Initial wind is two turns. The balance uses an assumed 3 Hz frequency, damping and impulse efficiency. The spiral packing preserves length. Local stresses, pallet contact and bearing friction need physical tests. The spiral readers reset virtually at their ends.</p></details>
-<p id=limits>Spring and gear simulation · Unbuilt prototype</p>
-</section></main><script src="mechanism.js"></script><script src="watch.js"></script></body></html>
+<details><summary>Model assumptions</summary><p id=assumeDial>Proposed 20 bearing stones plus two pallet contacts and one roller jewel. Bridge seats, shock springs, captive followers, selector and removable case are visual concepts. The overload test assumes perfect isolation. The selector uses ideal clutches. The simulation holds the train during adjustment. Detents, seals and added friction need engineering and testing.</p><p>The original comparison uses a square key. Both assume an ideal one-way hold. The 185 mm active strip bends between an arbor and a geared drum. The drum drives the 229T wheel and a 15-pin escapement. One beat releases half a pin pitch. A manual nudge is assumed on starting.</p><p>Initial wind is two turns. The balance uses an assumed 3 Hz frequency, damping and impulse efficiency. The spiral packing preserves length. Local stresses, pallet contact and bearing friction need physical tests. The spiral readers reset virtually at their ends.</p></details>
+<p id=limits>Mechanical design study · Unbuilt prototype</p>
+</section></main><script src="mechanism.js"></script><script src="watch.js?v=movement-1"></script></body></html>
