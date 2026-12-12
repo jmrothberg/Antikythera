@@ -10,7 +10,34 @@
 
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
-**[Choose a print kit](#print-and-assemble)** · [H2C 100% ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) · [H2C 75% ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip)
+**[Download a print kit](Downloads/README.md)** · [H2C plate lists](H2C/README.md) · [X1 Carbon 229T](Plates/) · [X1 Carbon 228T](Variant228/Plates/)
+
+## Print and assemble
+
+Each ZIP includes the matching 3MF plates and assembly instructions. **229T** and **228T** identify the tooth count on the main wheel. Each build uses 41 gears and 168 instrument parts.
+
+**For a first working H2C build, I recommend 100%.** The thinnest nominal gear tip grows from about 0.42 mm to 0.56 mm. With a 0.4 mm nozzle that gives more room for print variation. The larger parts are easier to handle. Longer shafts can still bow, and larger dials need a flat bed. Neither edition has been physically tested.
+
+| Printer and size | Train | Projects | PLA estimate | Time estimate | Guide |
+|---|---|---|---|---|---|
+| [H2C 100%](H2C/100%25/) | 229T | [12 plates ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) | 1,523 g | 92 h 10 min | [100% PDF](output/pdf/H2C-100-Assembly.pdf) |
+| [H2C 75%](H2C/75%25/) | 229T | [6 plates ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip) | 732 g | 50 h 47 min | [75% PDF](output/pdf/H2C-Assembly.pdf) |
+| [X1 Carbon 100%](Plates/) | 229T | [20 + fit and options ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-229T.zip) | 1,515 g | 52 h 45 min | [Workshop](output/pdf/Workshop.pdf) |
+| [X1 Carbon 100% alternative](Variant228/Plates/) | 228T | [20 + fit and options ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-228T.zip) | 1,516 g | 52 h 44 min | [Workshop](output/pdf/Workshop.pdf) |
+
+The original X1 Carbon layouts remain available and current. X1 estimates exclude calibration and optional rings. H2C estimates include the fit pieces and use different speed and layer settings. The estimates reflect different print settings and plate layouts.
+
+### H2C printing
+
+Choose one ZIP and use its enclosed instructions. Open each 3MF as a project at **100% in Studio**. Both kits already have the intended dimensions. Use one standard 0.4 mm nozzle and Generic PLA. Confirm the bed and nozzle in Preview. Start with 01 and test the fits on page 2 before printing the rest. See [scale notes](H2C/README.md) and [validation details](REPRODUCE.md#h2c-edition).
+
+### X1 Carbon · full-size editions
+
+1. Read the [workshop manual](output/pdf/Workshop.pdf). Start with [00 Fit](Plates/00_Fit.3mf), which takes about 28 g and 69 minutes in the test profile. Check the shaft and bearing fits and turn the test pair before committing to the build.
+2. Use **one** complete set of plates 01–20 from [229T](Plates) or [228T](Variant228/Plates). The two optional rings replace the default 354-division scale. The 3MF files are arranged geometry. Select your printer, material and process in Bambu Studio and slice locally. No printer commands are distributed.
+3. Use the [plate maps and full-size dial artwork](output/pdf/Templates.pdf), the [parts list](Parts.csv) and the [assembly coordinates](Assembly.json). Each part is also an individual [STL](Parts). The 228T folder has its own plate layout.
+
+**Validation status.** The [229T](Validation/Bambu.csv) and [228T](Variant228/Validation/Bambu.csv) X1 Carbon kits passed the Bambu Studio slice check, [gear-profile tests](Validation/mesh.csv) and [kinematic checks](Validation/kinematics.txt). The assembly has yet to be physically printed, built and run. Treat this as a prototype. The digital model assumes ideal motion and resets the spiral sliders automatically. Lift the physical sliders before reaching a track end.
 
 ## How do I turn it?
 
@@ -57,31 +84,6 @@ Could two proposed draconic gear trains be compared while keeping the frame, lun
 | X1 Carbon slice estimate | 1,515 g · 52.75 h | 1,516 g · 52.74 h |
 
 The difference in angular drift is below ordinary printed play. The [audit](Validation/node-audit.csv) also identifies a numerical discrepancy in a published preprint. The [independent hole fit](Evidence/hole-fit.csv) and [angular frequency tests](Evidence/periods.csv) address different parts of the surviving object. None identifies a unique original instrument.
-
-## Print and assemble
-
-**For a first working H2C build, I recommend 100%.** The thinnest nominal gear tip grows from about 0.42 mm to 0.56 mm. With a 0.4 mm nozzle that gives more room for print variation. The larger parts are easier to handle. Longer shafts can still bow, and larger dials need a flat bed. Neither edition has been physically tested.
-
-| Printer and size | Train | Projects | PLA estimate | Time estimate | Guide |
-|---|---|---|---|---|---|
-| [H2C 100%](H2C/100%25/) | 229T | [12 plates ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) | 1,523 g | 92 h 10 min | [100% PDF](output/pdf/H2C-100-Assembly.pdf) |
-| [H2C 75%](H2C/75%25/) | 229T | [6 plates ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip) | 732 g | 50 h 47 min | [75% PDF](output/pdf/H2C-Assembly.pdf) |
-| [X1 Carbon 100%](Plates/) | 229T | 20 + fit and options | 1,515 g | 52 h 45 min | [Workshop](output/pdf/Workshop.pdf) |
-| [X1 Carbon 100% alternative](Variant228/Plates/) | 228T | 20 + fit and options | 1,516 g | 52 h 44 min | [Workshop](output/pdf/Workshop.pdf) |
-
-The original X1 Carbon layouts remain available and current. X1 estimates exclude calibration and optional rings. H2C estimates include the fit pieces and use different speed and layer settings. These times compare print jobs, not printer speeds.
-
-### H2C printing
-
-Choose one ZIP and use its enclosed instructions. Open each 3MF as a project at **100% in Studio**. Both kits already have the intended dimensions. Use one standard 0.4 mm nozzle and Generic PLA. Confirm the bed and nozzle in Preview. Start with 01 and test the fits on page 2 before printing the rest. See [scale notes](H2C/README.md) and [validation details](REPRODUCE.md#h2c-edition).
-
-### X1 Carbon · full-size editions
-
-1. Read the [workshop manual](output/pdf/Workshop.pdf). Start with [00 Fit](Plates/00_Fit.3mf), which takes about 28 g and 69 minutes in the test profile. Check the shaft and bearing fits and turn the test pair before committing to the build.
-2. Use **one** complete set of plates 01–20 from [229T](Plates) or [228T](Variant228/Plates). The two optional rings replace the default 354-division scale. The 3MF files are arranged geometry. Select your printer, material and process in Bambu Studio and slice locally. No printer commands are distributed.
-3. Use the [plate maps and full-size dial artwork](output/pdf/Templates.pdf), the [parts list](Parts.csv) and the [assembly coordinates](Assembly.json). Each part is also an individual [STL](Parts). The 228T folder has its own plate layout.
-
-**Validation status.** Both versions passed the [Bambu Studio slice check](Validation/Bambu.csv), [gear-profile tests](Validation/mesh.csv) and [kinematic checks](Validation/kinematics.txt). The assembly has yet to be physically printed, built and run. Treat this as a prototype. The digital model assumes ideal motion and resets the spiral sliders automatically. Lift the physical sliders before reaching a track end.
 
 ## Historical scope
 
