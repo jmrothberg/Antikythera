@@ -8,6 +8,10 @@
 
 **Share the live model** with the Share button at the top of the viewer or copy <https://jmrothberg.github.io/Antikythera/Antikythera.html#case>. It opens directly on the exposed front dial.
 
+**[JMR's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
+
+[![JMR's Antikythera Watch — open the interactive 3D prototype](Watch.png)](https://jmrothberg.github.io/Antikythera/Watch.html)
+
 Turn the instrument through 76 model years. Follow the Moon’s changing speed, inspect a proposed role for Fragment D and watch two spiral pointers count lunar months. The viewer and the printable gears come from the same geometry.
 
 **[Download a print kit](Downloads/README.md)** · [H2C plate lists](H2C/README.md) · [X1 Carbon 229T](Plates/) · [X1 Carbon 228T](Variant228/Plates/)
