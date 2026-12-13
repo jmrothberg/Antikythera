@@ -2,11 +2,11 @@
 
 **Engineering review · 13 December 2026 · Unbuilt 42 mm prototype**
 
-[Try the three crown positions](https://jmrothberg.github.io/Antikythera/Watch.html#changeover) · [Inspect all 25 revisions](https://jmrothberg.github.io/Antikythera/Watch.html#revisions) · [Inspect the carrier](https://jmrothberg.github.io/Antikythera/Watch.html#joint-Carrier) · [Watch the 36-second changeover film](https://jmrothberg.github.io/Antikythera/Social/Watch-changeover.mp4)
+[Try the three crown positions](https://jmrothberg.github.io/Antikythera/Watch.html#changeover) · [Inspect the carrier](https://jmrothberg.github.io/Antikythera/Watch.html#joint-Carrier) · [Watch the 36-second changeover film](https://jmrothberg.github.io/Antikythera/Social/Watch-changeover.mp4)
 
 ## Critical assemblies and sizing
 
-Choose **Critical assemblies → All 18** to isolate a live group. The orthographic scale bar follows zoom. Select a part for its material, then open **Joint** or its assembly step. **⅒ speed** slows the simulation and **One beat** pauses it after one advance. Return the crown to Wind for normal running. [Watch the 36-second power and regulator film](https://jmrothberg.github.io/Antikythera/Social/Watch-regulator.mp4).
+Select any of the 18 **Critical assemblies** to isolate it. On smaller screens, use **Assemblies**. The same navigation stays in place for the watch, parts and assembly steps. **More views** opens service cutaways and **Displays** goes directly to the astronomical indications. The orthographic scale bar follows zoom. Select a part for its material, then open **Joint** or its assembly step. **⅒ speed** slows the simulation and **One beat** pauses it after one advance. Return the crown to Wind for normal running. [Watch the 36-second power and regulator film](https://jmrothberg.github.io/Antikythera/Social/Watch-regulator.mp4).
 
 | Power | Regulation | Displays and supports |
 |---|---|---|
@@ -43,7 +43,7 @@ Choose **Critical assemblies → All 18** to isolate a live group. The orthograp
 
 **204 operations cover 546 modeled solids.** A headed screw may have separate geometry for the head and shank. Order a single screw. The default build uses the 365-day scale. Substitute scales use the same plated brass, finish and two-foot mounting. The strap ends extend to the edge of the display. The rest of the band and buckle are outside this watch-head study.
 
-Use **Build watch** to step forward or backward. Each bench fixture shows its own workpiece. The completed module returns to the movement when it is fitted. The number on the fixture counts the pieces on that workpiece. **Show entry** or **Preview** moves the incoming group toward its seat. Where sequence matters, the part list numbers successive groups. **Locate** isolates a part in gold, **Inspect joint** opens its supports and **Assembly step** takes you back to its first fitting. **Full view** shows the whole workpiece at the current step.
+Use **Build** to step forward or backward. Each bench fixture shows its own workpiece. The completed module returns to the movement when it is fitted. The number on the fixture counts the pieces on that workpiece. **Show entry** or **Preview** moves the incoming group toward its seat. Where sequence matters, the part list numbers successive groups. **Locate** isolates a part in gold, **Inspect joint** opens its supports and **Assembly step** takes you back to its first fitting. **Full view** shows the whole workpiece at the current step.
 
 | Steps | Work | Stop and verify |
 |---|---|---|
@@ -90,7 +90,7 @@ The build script tracks the solids on each fixture, transfers each completed mod
 
 ## How to read the model
 
-Select **Attachments**, then choose or tap a part. Gold marks the selected part, green marks its immediate supports and gray marks related pieces. **Trace to case** shows the modeled support branches and lists one route as clickable links. **Separate layers** offsets the pieces for inspection. Return the slider to zero to see their actual reference positions. The exploded view does not simulate a physical extraction. The moving watch and static inspection share the same geometry.
+Select **Attachments** (**Parts** on smaller screens), then choose or tap a part. Gold marks the selected part, green marks its immediate supports and gray marks related pieces. **Trace to case** shows the modeled support branches and lists one route as clickable links. **Separate layers** offsets the pieces for inspection. Return the slider to zero to see their actual reference positions. The exploded view does not simulate a physical extraction. The moving watch and static inspection share the same geometry.
 
 Each of the 546 registered solids in the default watch has an entry. Separate regions of an integral piece can have separate names, such as the head and shank of a screw. This is a geometry count, not a purchasing quantity. The alternate calendar scales, optional explanatory overlays and decorative strap hardware are outside this register. The case middle is called CaseWall in the inspector and Case/Seat.stl in the geometry archive.
 
