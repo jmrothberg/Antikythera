@@ -1,27 +1,21 @@
 # H2C print kits
 
-**Choose one complete kit.** Both versions use a 229-tooth main wheel, 41 gears, 168 working parts, eight fit pieces and a 354-mark outer ring. The scale refers to the project’s printable model. Both use the open frame.
+Choose **100%** for a first build if space permits. Its thinnest gear tip measures 0.56 mm, compared with 0.42 mm on the six-plate kit. Both sizes use the same 229-tooth train and a 354-division ring.
 
 | Size | Download with instructions | Numbered projects | Approximate overall span | Assembly guide |
 |---|---|---|---|---|
 | 100% | [Full-size ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) | [01–12](100%25/) | 310 × 564 mm | [32 pages](../output/pdf/H2C-100-Assembly.pdf) |
 | 75% | [Compact ZIP](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip) | [01–06](75%25/) | 233 × 423 mm | [26 pages](../output/pdf/H2C-Assembly.pdf) |
 
-For a first working build, choose **100%** if space permits. Its thinnest nominal tooth tip is about 0.56 mm versus 0.42 mm at 75%. The extra width gives a 0.4 mm nozzle more room to form the tooth. Both versions have the same theoretical ratios. The 75% kit preserves key running clearances. Enlarging those files in Studio would also enlarge the clearances.
+Keep the supplied layout and **100% scale in Bambu Studio**. Each kit has its own running clearances. Use one standard 0.4 mm nozzle and Generic PLA. Start with plate 01 and the fit checks on page 2. Label parts before lifting them, check long shafts for bow and test each gear stage before bonding.
 
-The full-size series uses about 1.52 kg of PLA in 92 h 10 min. The compact set uses about 732 g in 50 h 47 min. Both are slicer estimates. Actual smoothness, friction and backlash need a physical comparison. Before gluing anything, check the journal fits, roll long rods on a flat surface and turn the gears one stage at a time.
-
-Keep the original plate positions. Open one project at a time at 100% in Bambu Studio with one standard 0.4 mm nozzle and Generic PLA. Confirm the bed and nozzle. Start with 01 and perform the tests on page 2 of the matching guide. Use the printed maps to sort pieces before lifting them.
-
-## Find the right instructions
+## Guide pages
 
 | Edition | Plate maps | Assembly | Shaft tables | Gear pairs | Patterns |
 |---|---|---|---|---|---|
 | 100% | 3–14 | 15–19 | 20–23 | 24–25 | 26–32 · A3 |
 | 75% | 3–8 | 9–13 | 14–17 | 25–26 | 18–24 · US Letter |
 
-Both guides start with a print schedule and fit checks. Print patterns at Actual Size. Verify the 100 mm line before using them for alignment.
+Print the patterns at **Actual Size** and measure the 100 mm reference line.
 
-[All downloads](../Downloads/README.md) · [H2C validation notes](../REPRODUCE.md#h2c-edition) · [Explore the hand drive](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive)
-
-The [X1 Carbon main plates](../Plates/) and [X1 Carbon alternate plates](../Variant228/Plates/) use a different layout and numbering. Both are full size.
+[Downloads and print estimates](../Downloads/README.md) · [H2C validation](../REPRODUCE.md#h2c-edition) · [Hand drive](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive)

@@ -2,11 +2,12 @@
 
 **[Download the complete 229T kit](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-229T.zip)** · [Workshop](../output/pdf/Workshop.pdf) · [Maps and patterns](../output/pdf/Templates.pdf) · [All editions](../Downloads/README.md)
 
-This full-size layout remains current. The ZIP contains arranged geometry for the X1 Carbon. Select the 0.4 mm profile and follow [Workshop page 2](https://jmrothberg.github.io/Antikythera/output/pdf/Workshop.pdf#page=2) for the PLA settings. Preserve the layout and scale when importing.
+Open the projects at **100% scale** with the supplied layout. Select the X1 Carbon 0.4 mm profile and [PLA settings](https://jmrothberg.github.io/Antikythera/output/pdf/Workshop.pdf#page=2), then slice locally.
 
-1. Print **00 Fit** and check the bores, pegs and test gears.
-2. Print **01–20** in order. Use the 4 mm outer brim on **19 Shafts**. Label the spacers on 20 before removing them.
-3. Use the supplied 354-division ring or substitute one optional ring. Keep all wheels from this 229T kit together.
+1. Print **00 Fit**. Check the bores, pegs and test gears.
+2. Print **01–20** in order. Use a 4 mm outer brim on **19 Shafts**. Label the spacers on 20 before lifting them.
+3. Keep the 229T gear set together. Choose one ring with 354, 355 or 365 divisions.
+4. Bond the plate 18 knob to the 8 mm Bcore shaft only, arrow out. Keep Bpipe free. Lift the spiral sliders before they reach the track ends.
 
 | Plate and direct 3MF download | Objects | PLA | Estimate |
 |---|---:|---:|---:|
@@ -36,4 +37,4 @@ This full-size layout remains current. The ZIP contains arranged geometry for th
 
 [Parts list](../Parts.csv) · [Plate coordinates](layout.json) · [Slice results](../Validation/Bambu.csv) · [Interactive 229T model](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)
 
-These times are slicer estimates. The instrument still needs a physical build and motion test.
+Times and PLA use are slicer estimates. Physical fit and operation remain untested.

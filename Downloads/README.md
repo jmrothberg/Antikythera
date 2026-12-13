@@ -1,14 +1,16 @@
-# Jonathan Rothberg’s 2026 Antikythera · Print kits
+# Antikythera print kits
 
-[Run the 3D model](https://jmrothberg.github.io/Antikythera/Antikythera.html#case) · [Watch the demonstration](https://jmrothberg.github.io/Antikythera/Social/Antikythera-2026.mp4) · [Compare print settings](../README.md#print-and-assemble)
+Each ZIP contains the 3MF projects and instructions for one 41-gear, 168-part hand-driven instrument. Choose one kit and keep its plates together. The tooth count identifies the main wheel.
 
-Download one complete kit. Keep the object scale at **100% in Bambu Studio** for every edition. Start with the fit checks before committing to the rest of the build. The kits reproduce the open instrument. They have been digitally sliced and still need physical testing.
+| Printer | Scale | Main wheel | Download | PLA | Print time | Plate list |
+|---|---:|---:|---|---:|---:|---|
+| H2C | 100% | 229 | [12 projects and guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) | 1,523 g | 92 h 10 min | [01–12](../H2C/100%25/README.md) |
+| H2C | 75% | 229 | [6 projects and guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip) | 732 g | 50 h 47 min | [01–06](../H2C/75%25/README.md) |
+| X1 Carbon | 100% | 229 | [20 plates, fit, options and manuals](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-229T.zip) | 1,515 g | 52 h 45 min | [229T](../Plates/README.md) |
+| X1 Carbon | 100% | 228 | [20 plates, fit, options and manuals](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-228T.zip) | 1,516 g | 52 h 44 min | [228T](../Variant228/Plates/README.md) |
 
-| Printer | Edition | Complete ZIP | First print | Plate list |
-|---|---|---|---|---|
-| H2C | 100% · 229T | [12 projects and guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip) | 01 | [100% plates](../H2C/100%25/) |
-| H2C | 75% · 229T | [6 projects and guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C.zip) | 01 | [75% plates](../H2C/75%25/) |
-| X1 Carbon | 100% · 229T | [20 build plates, fit, options and manuals](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-229T.zip) | 00 | [229T plates](../Plates/) |
-| X1 Carbon | 100% · 228T | [20 build plates, fit, options and manuals](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-X1C-228T.zip) | 00 | [228T plates](../Variant228/Plates/) |
+Slicer estimates include H2C fit pieces and exclude X1 Carbon calibration and optional rings. The printers use different profiles. Physical fit and operation remain untested.
 
-For an H2C first build, choose 100% if you have room for the larger dials. Choose 75% to fit the build on six plates. The X1 Carbon editions use the original full-size layout. The 228T train is an alternative reconstruction. Keep each set with its own instructions.
+Open each project at **100% scale**, including the compact edition. Check the nozzle, bed and PLA settings before slicing. Start with **01** on H2C or **00 Fit** on X1 Carbon.
+
+[Compare H2C sizes](../H2C/README.md) · [X1 Carbon workshop](../output/pdf/Workshop.pdf) · [Dial templates](../output/pdf/Templates.pdf) · [Explore the mechanism](https://jmrothberg.github.io/Antikythera/Antikythera.html#case)

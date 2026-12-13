@@ -2,11 +2,11 @@
 
 **[Download all 12 projects and the guide](https://jmrothberg.github.io/Antikythera/Downloads/Antikythera-H2C-100.zip)** · [Assembly PDF](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf) · [Compare sizes](../README.md)
 
-Allow **1,523 g of PLA** and **92 h 10 min** according to Bambu Studio. The estimates include eight fit pieces. The assembled instrument measures about 310 × 564 mm.
+**310 × 564 mm assembled.** Bambu Studio estimates 1,523 g of PLA and 92 h 10 min, including eight fit pieces.
 
-1. Open **01** as a project. Keep the layout and **100% scale**. The 100% dimensions are already built into these files.
-2. Confirm one standard 0.4 mm nozzle, Generic PLA and the installed bed type. Slice locally and review Preview. Follow the [fit checks on page 2](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf#page=2) before continuing.
-3. Use the maps to label the pieces before lifting them. A part ID such as **03.46** identifies the drive knob on plate 03. Keep each shim with its label.
+1. Open **01** as a project at **100% scale**. Keep the supplied layout.
+2. Confirm the bed, one standard 0.4 mm nozzle and Generic PLA. Slice locally and complete the [page 2 fit checks](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf#page=2).
+3. Label parts and shims from the maps before lifting them.
 
 | Plate and direct 3MF download | Objects | PLA | Estimate | Map |
 |---|---:|---:|---:|---|
@@ -27,8 +27,8 @@ Allow **1,523 g of PLA** and **92 h 10 min** according to Bambu Studio. The esti
 
 [Frame and drive](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf#page=15) · [Shaft dimensions](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf#page=20) · [Gear pairs](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf#page=24) · [Actual-size patterns](https://jmrothberg.github.io/Antikythera/output/pdf/H2C-100-Assembly.pdf#page=26)
 
-Print the patterns on A3 paper at Actual Size. Measure the 100 mm reference line before aligning parts. Keep the 8 mm Bcore shaft free inside Bpipe. Bond the knob only to Bcore with the arrow facing out.
+Print on A3 at **Actual Size** and check the 100 mm line. Bond knob **03.46** to the 8 mm Bcore shaft only, arrow out. Bcore must turn freely inside Bpipe. Lift the spiral sliders before they reach the track ends.
 
 [See the hand drive](https://jmrothberg.github.io/Antikythera/Antikythera.html#drive) · [Slice checks and H2C diagnostics](../../REPRODUCE.md#h2c-edition)
 
-This prototype has passed digital checks. Printed fit and operation still need a physical test.
+Physical fit and operation remain untested.
