@@ -8,15 +8,19 @@
 
 **Share the live model** with the Share button at the top of the viewer or copy <https://jmrothberg.github.io/Antikythera/Antikythera.html#case>. It opens directly on the exposed front dial.
 
-**[Jonathan Rothberg's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [▶ Previous movement · 50-second film](https://jmrothberg.github.io/Antikythera/Social/Watch-movement.mp4) · [English captions](Social/Watch-movement.srt) · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
+**[Jonathan Rothberg's Antikythera Watch](https://jmrothberg.github.io/Antikythera/Watch.html)** · [▶ Inside the new winding system · 36 seconds](https://jmrothberg.github.io/Antikythera/Social/Watch-changeover.mp4) · [Download the offline viewer](https://github.com/jmrothberg/Antikythera/raw/refs/heads/main/Watch-offline.html)
 
 Copyright 2026 JMR Enterprises, all rights reserved.
 
-**[Movement 04 · Trace the attachments](https://jmrothberg.github.io/Antikythera/Watch.html#joint-Carrier)** · [▶ New assembly film · 36 seconds](https://jmrothberg.github.io/Antikythera/Social/Watch-attachments.mp4) · [Assembly guide and outstanding checks](ATTACHMENTS.md)
+### Movement 05
 
-Choose **Attachments**, select a pin or bridge, then use **Trace to case** or **Separate layers**. The 501 modeled solids include the movement ring, case locators, winding saddle, bridge sleeves and slotted fasteners. Select **Open design** to review unresolved joints.
+[Pull the crown in 3D](https://jmrothberg.github.io/Antikythera/Watch.html#changeover) and choose **Wind**, **Astronomy** or **Time**. Use **Cam & fork** to see the stem move the selector. In **Drive dogs**, the gold lugs slide inside the hollow arbor and the selected hub turns green. The original 41 astronomical gears, ratios and lunar motion are preserved.
 
-The watch uses the 6 mm crown and revised bearing seats. Inspect **Ratchet**, **Stem section**, **Lunar pin**, **Plate bearings** and **Spiral keeper**. Open **Jewels** to inspect the running train, **Balance** to lift the cap jewel, or **Assembly** to separate the case. **Gear fit** compares two center-distance errors at a fixed tooth phase. This is an unbuilt design study. [Earlier crown tour](https://jmrothberg.github.io/Antikythera/Social/Watch-functions.mp4)
+[Inspect the 25 revised parts](https://jmrothberg.github.io/Antikythera/Watch.html#revisions) to see each joint and its proposed bench check. The revisions cover the crown and winding drive, spring anchors, dial mounting, balance cap springs, crystal seals, lunar keeper and spiral followers. In [Attachments](https://jmrothberg.github.io/Antikythera/Watch.html#joint-Carrier), select any of the 536 solids and use **Trace to case** or **Separate layers**.
+
+This is an unbuilt mechanical study. The selector cleared 97 sampled positions with the slots aligned. The viewer prescribes alignment during neutral travel and assumes ideal friction take-up. Torque limits, real shifts, shock response, sealing and the complete assembly sequence still need physical validation. See the [assembly guide](ATTACHMENTS.md) and [25-part test register](Validation/watch-revisions.csv).
+
+Earlier films remain available · [Movement 04 assembly](https://jmrothberg.github.io/Antikythera/Social/Watch-attachments.mp4) · [Movement tour](https://jmrothberg.github.io/Antikythera/Social/Watch-movement.mp4) ([captions](Social/Watch-movement.srt)) · [Crown and functions](https://jmrothberg.github.io/Antikythera/Social/Watch-functions.mp4)
 
 [![Jonathan Rothberg's Antikythera Watch — open the interactive 3D prototype](Social/Watch-JMR-2026.jpg)](https://jmrothberg.github.io/Antikythera/Watch.html)
 

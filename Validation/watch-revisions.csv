@@ -1,0 +1,26 @@
+part,design,required_bench_check
+Calendar_extension,Turn a continuous staff. The stepped spigot marks the interface between two inspection regions of the same blank.,Check runout after pivot finishing and slip torque on the driven wheel.
+ClickLeaf,The extended spring root enters a heel mortise and is cross-pinned. The free end bears against the click.,"Measure installed preload, click return and fatigue."
+Dial_rim,Front retaining lip overlaps the dial edge. Press the rim onto the metal substrate before fitting the hands.,Check rim retention and firing allowance.
+Enamel,Two spigots fit blind sockets in the metal dial backing. Braze the feet to the backing before applying the enamel.,Check flatness and hand clearance after firing.
+End_setting_1,A piloted cup locates the cap over the hole jewel. A removable tension ring bridges the stone.,"Measure spring preload, travel and return under shock. This is an axial retainer."
+End_setting_2,A piloted cup locates the cap over the hole jewel. A removable tension ring bridges the stone.,"Measure spring preload, travel and return under shock. This is an axial retainer."
+Front_gasket,The bezel recess confines a face gasket above the crystal. Installed section is 0.179 mm.,Trial compression with the selected free section. Check crystal stress and leakage.
+Hairspring,A split collet and outer stud provide terminal weld lands. Set beat before locking the stud. The active strip length remains 47.13 mm.,Qualify terminal welds and measure elastic rate and flatness on the regulator.
+Kcap,A slotted screw enters a blind pilot in the eccentric step. Its flange traps k2. Support the boss during release.,Confirm thread holding torque and k2 endshake.
+KeeperG,"Split retaining clip seats in a turned groove below the reader. At cycle end open the back, remove the clip, lift the slotted follower and return it to the inner turn.",Cycle the clip and verify tip clearance. On-screen resets are automatic.
+KeeperN,"Split retaining clip seats in a turned groove below the reader. At cycle end open the back, remove the clip, lift the slotted follower and return it to the inner turn.",Cycle the clip and verify tip clearance. On-screen resets are automatic.
+Minute_extension,Turn a continuous staff. The stepped spigot marks the interface between two inspection regions of the same blank.,Check runout after pivot finishing and slip torque on the driven wheel.
+Miter_output,The broached bevel wheel turns the long square. The spindle translates without losing drive.,"Confirm lash, square wear and axial thrust under crown torque."
+NodeDial,Two integral locating feet seat in matched blind holes in Face. Press in squarely and lift evenly at both feet to service.,Trial fit on a spare plate and measure indication error after seating.
+Rear_seat,A stepped seal locates in the rear counterbore. The outer flange seats against the middle and the inner shelf supports the rear crystal.,"Measure assembled squeeze, thermal clearance and leak rate."
+Ribbon,The hooked inner tab slides into an axial undercut. Weld the outer tab to the split bridle. The bridle provides a slipping interface at full wind.,Calibrate slip and running torque experimentally. The viewer caps the wind at six turns.
+Set_spindle,"Opposed dogs on a sliding spindle select the hollow arbor, astronomy hub or time hub. The square runs through the miter and a fork moves the grooved collar.",Verify engagement from arbitrary rotational phases. The simulation indexes the slots automatically.
+Socket,Insert the socket and inner flange through both bushes. Tighten the stepped outer lock collar on the reduced end before inserting the square.,"Measure endshake, locking torque and withdrawal clearance."
+Spring_land,Slotted collet grips the staff. Attach the inner terminal at the outer land opposite the slit.,Set interference and check concentricity and poise.
+Spring_stud,The outer turn ends at the side of a fixed stud. Weld the terminal with the stud supported off the movement.,Verify joint fatigue and active length before installing.
+Stem,The groove captures a removable clip which pulls the three-notch cam. Release the clip before stem withdrawal.,"Measure clip pull-out force, wear and detent repeatability."
+Stem_tube,Screw the pilot into the case and compress the shoulder gasket. Two internal glands seal the stem. Thread profile is represented by its envelope.,"Specify thread, seal compound and squeeze. Pressure test after cycling."
+Winding_shaft,The hollow shaft receives the dogs in wind only. Front shoulders and a collar under the rear bearing constrain axial movement.,"Measure endshake, tube twist and keyway stress."
+Zodiac,Two integral locating feet seat in matched blind holes in Face. Press in squarely and lift evenly at both feet to service.,Trial fit on a spare plate and measure indication error after seating.
+scale365,Two integral locating feet seat in matched blind holes in Face. Press in squarely and lift evenly at both feet to service.,Trial fit on a spare plate and measure indication error after seating.
