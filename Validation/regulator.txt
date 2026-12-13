@@ -1,0 +1,11 @@
+Arbor diameter / thickness 27.5
+Area fill %, previous and proposed 16.83731 49.369751
+Main mm, length/height/thickness 323.948864 1.073864 0.095455
+Hair mm, length/height/thickness 96.647727 0.119318 0.011644
+Hair stiffness N m/rad, target Hz 3.2485551146528795e-8 3.0000000000000004
+Rim, pin circle, pin, pallet diameters mm 3.848011 3.519886 0.137216 0.173011
+Fourth staff clearance and minimum pin web mm 0.092472 0.095455
+Full wind N mm 1.811517
+Main minimum sampled neighbour gap µm 6.498082
+Hair minimum sampled neighbour gap µm 82.679926
+One release per half-cycle, both directions at 12 wind levels. Release increment 12 degrees.

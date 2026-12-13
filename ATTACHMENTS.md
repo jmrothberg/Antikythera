@@ -1,8 +1,41 @@
-# JMR’s Antikythera Watch · Movement 06
+# JMR’s Antikythera Watch · Movement 07
 
 **Engineering review · 13 December 2026 · Unbuilt 42 mm prototype**
 
 [Try the three crown positions](https://jmrothberg.github.io/Antikythera/Watch.html#changeover) · [Inspect all 25 revisions](https://jmrothberg.github.io/Antikythera/Watch.html#revisions) · [Inspect the carrier](https://jmrothberg.github.io/Antikythera/Watch.html#joint-Carrier) · [Watch the 36-second changeover film](https://jmrothberg.github.io/Antikythera/Social/Watch-changeover.mp4)
+
+## Critical assemblies and sizing
+
+Choose **Critical assemblies → All 18** to isolate a live group. The orthographic scale bar follows zoom. Select a part for its material, then open **Joint** or its assembly step. **⅒ speed** slows the simulation and **One beat** pauses it after one advance. Return the crown to Wind for normal running. [Watch the 36-second power and regulator film](https://jmrothberg.github.io/Antikythera/Social/Watch-regulator.mp4).
+
+| Power | Regulation | Displays and supports |
+|---|---|---|
+| [Mainspring](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-mainspring) | [Escapement](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-escapement) | [Annual drive](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-annual) |
+| [Barrel and arbor](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-barrel) | [Fork and roller](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-fork) | [Lunar anomaly](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-lunar) |
+| [Ratchet and click](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-ratchet) | [Balance](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-balance) | [Moon phase](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-phase) |
+| [Crown and stem](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-stem) | [Hairspring](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-hairspring) | [Spiral readers](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-readers) |
+| [Cam and detent](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-selector) | [Balance jewels](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-pivots) | [Plate supports](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-supports) |
+| [Going train](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-train) | [Motion works](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-hands) | [Case and lugs](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-casing) |
+
+| Measured or specified quantity | Movement 06 | Movement 07 |
+|---|---:|---:|
+| Active mainspring length × height × thickness, mm | 184.94 × 1.074 × 0.0597 | 323.95 × 1.074 × 0.0955 |
+| Barrel arbor diameter | 1.790 mm | 2.625 mm |
+| Active strip area / working annulus | 16.84% | 49.37% |
+| Linear full-wind torque estimate | 0.775 N·mm | 1.812 N·mm |
+| Hairspring turns at rest | 6 | 12 |
+| Hairspring active length × height × thickness, mm | 47.13 × 0.1193 × 0.00917 | 96.65 × 0.1193 × 0.01164 |
+| Escape wheel outside diameter | 3.580 mm | 3.848 mm |
+| Steel pin diameter | 0.119 mm | 0.137 mm |
+| Ruby pallet diameter | 0.149 mm | 0.173 mm |
+
+**Mainspring.** [David Boettcher’s mainspring sizing analysis](https://www.vintagewatchstraps.com/mainsprings.php) gives two useful comparisons, the area occupied by the strip and the diameter of its arbor relative to strip thickness. The 9.308 mm working bore is measured inside the slipping bridle. Divide active length times thickness by the area between that bore and the arbor. The selected diameter is 27.5 strip thicknesses. The updated barrel lid and axial keyway match the larger arbor. The 1.074 mm strip height leaves about 0.060 mm per side. Measure the torque curve, permanent set, wall slip, hook strength and usable turns on a barrel fixture before setting either slip limit.
+
+**Hairspring.** [Horopedia’s balance reference](https://horopedia.org/balance/) describes the coupling between inertia and restoring torque. For a 3 Hz target and modeled inertia of 9.143 × 10⁻¹¹ kg·m², the target torsional stiffness is 3.249 × 10⁻⁸ N·m/rad. Solve the rectangular-strip approximation E h t³ / (12 L) for thickness using 200 GPa as a provisional modulus. This gives a trial section for the 12-turn spring. The choice of 12 turns is a design assumption. Terminal geometry, the active length between the welds, supplier modulus, collet and spring inertia, positional rate and beat error need measurement.
+
+**Escapement.** This remains a custom pin wheel with two cylindrical ruby contacts. Its impulse geometry differs from a [Swiss lever escapement](https://horopedia.org/swiss-lever-escapement/). The 3.520 mm pin circle and thicker rim leave at least 0.095 mm of radial metal at each bore and 0.092 mm between rim and fourth staff at nominal size. The fork remains at its stop through the free arc, including swings beyond 180°. The two prescribed locks release half a 24° pitch per beat. Pin spacing and ideal lock geometry alone cannot establish impulse, safety action, draw, drop, wear or self-starting.
+
+**Numerical checks.** The [regulator sweep](Validation/watch-regulator.csv) tests both half-cycles at twelve winding levels. The model clears the prescribed pin paths at 501 points per half-pitch, with contact at lock. The two spring packing checks sample 121 positions each. The smallest sampled adjacent-turn gaps are 6.5 µm for the mainspring and 82.7 µm for the hairspring. A linear spring, 35 µN·m reflected load, Q of 100 and assumed 8% impulse efficiency give approximately 212° swing after 100 seconds from full wind and 34.61 hours to simulated stall. These are sensitivity estimates. A bench test must establish actual power reserve and amplitude. [Calculation output](Validation/regulator.txt)
 
 ## Assemble the watch
 
@@ -143,7 +176,7 @@ Each link opens the actual part in the inspector. The final column lists checks 
 
 ## Limits before manufacture
 
-The larger round spindle section is 0.334 mm in diameter. At a modeled spring torque of 0.775 N·mm, the nominal round-section shear estimate is 106 MPa. At a hypothetical 3 N·mm input it rises to 410 MPa. These figures use the solid round-shaft expression 16T/(πd³). The flat, sleeve, lugs, local fillets and contacts need their own strength analysis. A split friction bush inside the crown is intended to limit torque. Its breakaway torque has to be measured against actual running resistance, setting resistance and the weakest loaded interface.
+The larger round spindle section is 0.334 mm in diameter. At a modeled spring torque of 1.812 N·mm, the nominal round-section shear estimate is 247 MPa. At a hypothetical 3 N·mm input it rises to 410 MPa. These figures use the solid round-shaft expression 16T/(πd³). The flat, sleeve, lugs, local fillets and contacts need their own strength analysis. A split friction bush inside the crown is intended to limit torque. Its breakaway torque has to be measured against actual running resistance, setting resistance and the weakest loaded interface.
 
 The new hardware defines a proposal for each previously flagged interface. It remains an unbuilt prototype. Thread envelopes omit thread forms and fits are nominal. No production tolerance stack, physical assembly trial, fatigue life, shock rating, seal pressure, winding life or timekeeping accuracy has been established. The movement should stay at design review until tested.
 

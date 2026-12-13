@@ -5,7 +5,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jmrothberg.github.io/Antikythera/Watch.html">
 <meta property="og:title" content="Jonathan Rothberg's Antikythera Watch">
-<meta property="og:description" content="Build JMR’s Antikythera Watch in 204 steps and inspect the materials and attachments of 546 modeled solids. Copyright 2026 JMR Enterprises, all rights reserved.">
+<meta property="og:description" content="Explore 18 live assemblies in JMR’s Antikythera Watch, from the mainspring and escapement to the lunar mechanism. Copyright 2026 JMR Enterprises, all rights reserved.">
 <meta property="og:image" content="https://jmrothberg.github.io/Antikythera/Social/Watch-JMR-2026.jpg">
 <meta property="og:image:secure_url" content="https://jmrothberg.github.io/Antikythera/Social/Watch-JMR-2026.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -14,7 +14,7 @@
 <meta property="og:image:alt" content="Jonathan Rothberg's Antikythera Watch, an interactive 3D model with exposed astronomical gears and a side crown. Copyright 2026 JMR Enterprises, all rights reserved.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jonathan Rothberg's Antikythera Watch">
-<meta name="twitter:description" content="Build JMR’s Antikythera Watch in 204 steps and inspect the materials and attachments of 546 modeled solids. Copyright 2026 JMR Enterprises, all rights reserved.">
+<meta name="twitter:description" content="Explore 18 live assemblies in JMR’s Antikythera Watch, from the mainspring and escapement to the lunar mechanism. Copyright 2026 JMR Enterprises, all rights reserved.">
 <meta name="twitter:image" content="https://jmrothberg.github.io/Antikythera/Social/Watch-JMR-2026.jpg">
 <meta name="twitter:image:alt" content="Jonathan Rothberg's Antikythera Watch, an interactive 3D model with exposed astronomical gears and a side crown. Copyright 2026 JMR Enterprises, all rights reserved.">
 <style>
@@ -89,19 +89,42 @@ h1 span{display:block;font-size:.62em;margin-bottom:3px;color:#e9c68f}
 #wMat{color:#ffda9f}#wHost{color:#85ded0}#wTotal,#wMeta,#wCaution{font-size:12px;color:#abc6c8}
 #wCaution{line-height:1.35}#wPart{padding:5px}#wTitle{overflow-wrap:anywhere}
 @media(max-width:820px){.building #space{height:40dvh}.building section>small{display:none}#workPanel h2{font-size:21px}}
+#critical{border-block:1px solid #345154;margin:9px 0;padding:9px 0}
+#critical .jt{margin-bottom:6px}#critical .jt strong{font-size:13px;color:#f5d5a4;font-weight:600}
+#groupGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#groupGrid button{font-size:12px;line-height:1.15;padding:7px 2px;color:#97e1d4;border:1px solid #386966;min-width:0}
+#groupGrid button.active,#groupGrid button:hover{color:#08171c;background:#8ad7c7}
+body:not(.studying) #groupGrid:not(.expanded) button:nth-child(n+7),body:not(.studying) #groupBack,.studying #moreGroups{display:none}
+#studyPanel{padding-top:10px}#groupName{font:23px Georgia,serif;color:#ffd998}
+#groupSize{margin:4px 0;color:#92ded1;font-size:13px}#groupNote{margin:6px 0 8px;line-height:1.38}
+#groupStock{color:#b6cdd1;font-size:12px}#groupSlow,#groupStep{flex:1}
+.studying #serviceNav,.studying #inspect,.studying #note,.studying #calendar,.studying #dialControls,.studying #count,.studying .copyright,.studying section>p:has(a){display:none!important}
+@media(max-width:820px){.studying #space{position:sticky;top:0;height:40dvh;background:#0b1b20;z-index:4}.studying section{padding:6px 12px}.studying #critical{order:-3;margin:4px 0}.studying #views{order:-4}.studying h1,.studying #versions{display:none}.studying #selector{order:0}#groupGrid button{font-size:12px;min-height:30px}}
+#scaleGroup{display:none;pointer-events:none;position:absolute;top:18px;left:15px;text-align:center;color:#ffdfad;font:12px system-ui;border-bottom:2px solid currentColor;padding-bottom:3px;text-shadow:0 1px 2px #07191b}
+.studying #scaleGroup{display:block}
 </style></head>
-<body><main><div id=space><div id=jointLabels></div><div id=zoom><button id=less aria-label="Zoom out">−</button><button id=more aria-label="Zoom in">+</button><button id=fit>Fit</button></div><div id=status>Drag to rotate · Scroll to zoom</div></div><section>
-<small>Movement 06 &nbsp; / &nbsp; 42 mm case</small><h1><span>Jonathan Rothberg's</span> Antikythera Watch</h1>
+<body><main><div id=space><div id=scaleGroup></div><div id=jointLabels></div><div id=zoom><button id=less aria-label="Zoom out">−</button><button id=more aria-label="Zoom in">+</button><button id=fit>Fit</button></div><div id=status>Drag to rotate · Scroll to zoom</div></div><section>
+<small>Movement 07 &nbsp; / &nbsp; 42 mm case</small><h1><span>Jonathan Rothberg's</span> Antikythera Watch</h1>
 <div class="copyright">Copyright 2026 JMR Enterprises, all rights reserved.</div>
-<p><a style="color:#efc389" href="https://jmrothberg.github.io/Antikythera/Social/Watch-changeover.mp4">▶ Inside the new winding system · 36 s</a></p>
+<p><a style="color:#efc389" href="https://jmrothberg.github.io/Antikythera/Social/Watch-regulator.mp4">▶ Springs and escapement · 36 s</a></p>
 <div id=versions role=group aria-label="Compare mechanisms"><button id=baseVersion>Original mechanism</button><button id=watchVersion>12-hour watch</button></div>
 <p id=count></p>
 <label id=guideRow><input type=checkbox id=guides> Show enlarged bearings and illustrative supports</label>
 <nav id=views><button id=front>Front</button><button id=rear>Rear</button><button id=spring>Spring</button><button id=train>Drive</button><button id=beat>Escape</button><button id=gears>Gears</button></nav>
+<div id=critical>
+<div class=jt><strong>Critical assemblies</strong><button id=moreGroups aria-expanded=false>All 18</button><button id=groupBack>Back to watch</button></div>
+<nav id=groupGrid aria-label="Live component groups"></nav>
+<div id=studyPanel hidden>
+<div id=groupName></div><div id=groupSize></div>
+<p id=groupNote></p>
+<div class=jt><button id=groupSlow>⅒ speed</button><button id=groupStep>One beat</button></div>
+<div class=jt><select aria-label="Assembly component" id=groupSelect></select><button id=groupInspect>Joint</button><button id=groupBuild>Build</button></div>
+<div id=groupStock></div>
+</div></div>
 <nav id=serviceNav><button id=buildWatch>Build watch</button><button id=shiftView>Changeover</button><button id=mounts>Attachments</button><button id=revisions>25 revisions</button>
 <div id=shiftPanel hidden><div class=jt><button id=shaftFocus>Drive dogs</button><button id=camFocus>Cam &amp; fork</button><button id=fullFocus>Overview</button></div><output id=shiftState></output>
 <div class=jt><button id=shift0>Wind</button><button id=shift1>Astronomy</button><button id=shift2>Time</button></div>
-<small>Pull the crown with the three buttons. Gold marks the sliding drive. Green marks the engaged hub. Slot alignment in neutral is simulated.</small></div><button id=clickView>Ratchet</button><button id=stemView>Stem section</button><div id=stemStrip hidden style="width:100%"><label>Withdraw stem <input type=range min=0 max=165 value=0 id=extract style="width:54%"></label><br><output id=stemStats></output></div><button id=bearings>Jewels</button><button id=shockView>Balance</button><button id=assembly>Case</button><button id=meshFit>Gear fit</button><div id=meshStrip hidden><output id=fitState></output><input aria-label="Reduction in center distance, micrometers" type=range id=inward min=0 max=35.795 step=0.005 value=10><button id=tightFit>Proposed</button> <button id=looseFit>Original limit</button></div><label id=assemblyStrip hidden>Case separation <input id=spread type=range min=0 max=100 value=78></label><label id=shockStrip hidden>Lift cap jewel <input id=liftCap type=range min=0 max=100 value=0></label></nav>
+<small>Pull the crown with the three buttons. Gold marks the sliding drive. Green marks the engaged hub. Slot alignment in neutral is simulated.</small></div><button id=clickView>Ratchet</button><button id=stemView>Stem section</button><div id=stemStrip hidden style="width:100%"><label>Withdraw stem <input type=range min=0 max=165 value=0 id=extract style="width:54%"></label><br><output id=stemStats></output></div><button id=bearings>Jewels</button><button id=shockView>Shock study</button><button id=assembly>Case</button><button id=meshFit>Gear fit</button><div id=meshStrip hidden><output id=fitState></output><input aria-label="Reduction in center distance, micrometers" type=range id=inward min=0 max=35.795 step=0.005 value=10><button id=tightFit>Proposed</button> <button id=looseFit>Original limit</button></div><label id=assemblyStrip hidden>Case separation <input id=spread type=range min=0 max=100 value=78></label><label id=shockStrip hidden>Lift cap jewel <input id=liftCap type=range min=0 max=100 value=0></label></nav>
 <div id=workPanel hidden>
 <div class=jt><span id=wTotal></span><button id=wExit>Back to watch</button></div>
 <div class=jt><select id=wChapter aria-label="Assembly chapter"></select></div>
@@ -153,9 +176,9 @@ h1 span{display:block;font-size:.62em;margin-bottom:3px;color:#e9c68f}
 <label><input type=checkbox id=jam> Block astronomy · let the clutch slip</label>
 <label><input type=checkbox id=lock> Lock the escape wheel</label>
 <label><input type=checkbox id=disconnect> Remove the 21T astronomical pinion</label>
-<label>Reflected load <input type=range id=load min=0 max=850 step=5 value=35><span id=drag>35</span> µN·m</label>
+<label>Reflected load <input type=range id=load min=0 max=2000 step=5 value=35><span id=drag>35</span> µN·m</label>
 <p id=angles></p><div class=row><button id=step>One beat</button><button id=reset>Reset unwound</button></div>
 </details>
-<details><summary>Model assumptions</summary><p id=assumeDial>Proposed 20 bearing stones plus two pallet contacts and one roller jewel. The exported geometry includes bored pin seats, 18 hole jewels, two cap jewels, 51 bushes in the bearing schedule and captive rear readers. The main watch views use the modeled bearing sizes by default. Balance always shows an enlarged shock setting. The enlarged bearing overlays and strap hardware are illustrative. The true-size cap springs are axial retainers. Running fits are nominal. The overload test assumes perfect isolation. The sliding selector uses prescribed slot alignment and ideal friction take-up. Spring load, wear, detent forces and sealing require bench tests. The simulation holds the train during adjustment. </p><p>The original comparison uses a square key. Both assume an ideal one-way hold. The 185 mm active strip bends between an arbor and a geared drum. The drum drives the 229T wheel and a 15-pin escapement. One beat releases half a pin pitch. A manual nudge is assumed on starting.</p><p>Initial wind is two turns. The balance uses an assumed 3 Hz frequency, damping and impulse efficiency. The spiral packing preserves length. Local stresses, pallet contact and bearing friction need physical tests. The spiral readers reset virtually at their ends.</p></details>
-<p id=limits>Movement 06 · 6 mm crown · Nominal fits · Unbuilt prototype</p>
-</section></main><script src="watch-astronomy-06.js"></script><script src="watch.js?v=movement-06"></script></body></html>
+<details><summary>Model assumptions</summary><p id=assumeDial>Proposed 20 bearing stones plus two pallet contacts and one roller jewel. The exported geometry includes bored pin seats, 18 hole jewels, two cap jewels, 51 bushes in the bearing schedule and captive rear readers. The main watch views use the modeled bearing sizes by default. The shock-setting illustration is enlarged. Critical assemblies use model dimensions. Pin-wheel release follows a prescribed motion. Spring torque is a linear estimate. The true-size cap springs are axial retainers. Running fits are nominal. The overload test assumes perfect isolation. The sliding selector uses prescribed slot alignment and ideal friction take-up. Spring load, wear, detent forces and sealing require bench tests. The simulation holds the train during adjustment. </p><p>The original comparison uses a square key. Both assume an ideal one-way hold. The 324 mm active strip bends between an arbor and a geared drum. The drum drives the 229T wheel and a 15-pin escapement. One beat releases half a pin pitch. A manual nudge is assumed on starting.</p><p>Initial wind is two turns. The balance uses an assumed 3 Hz frequency, damping and impulse efficiency. The spiral packing preserves length. Local stresses, pallet contact and bearing friction need physical tests. The spiral readers reset virtually at their ends.</p></details>
+<p id=limits>Movement 07 · 6 mm crown · Nominal fits · Unbuilt prototype</p>
+</section></main><script src="watch-astronomy-06.js"></script><script src="watch.js?v=movement-07"></script></body></html>

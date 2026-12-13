@@ -12,7 +12,13 @@
 
 Copyright 2026 JMR Enterprises, all rights reserved.
 
-### Movement 06
+### Movement 07
+
+**[Mainspring](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-mainspring) · [Hairspring](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-hairspring) · [Escapement](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-escapement) · [Balance](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-balance) · [Fork and roller](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-fork) · [Jewel settings](https://jmrothberg.github.io/Antikythera/Watch.html#inspect-pivots)**
+
+Choose **Critical assemblies → All 18** to open a live cutaway. The scale follows the zoom. Slow the watch down, advance one beat or select a part to see its stock, joint and installation step. [Watch the new 36-second regulator film](https://jmrothberg.github.io/Antikythera/Social/Watch-regulator.mp4).
+
+The revised mainspring fills 49.4% of the annulus around a 2.625 mm arbor. A 12-turn hairspring targets 3 Hz, and the 3.848 mm pin wheel releases 12° per beat. The [sizing review](ATTACHMENTS.md#critical-assemblies-and-sizing) includes the dimensions, calculation assumptions and [wind-level tests](Validation/watch-regulator.csv). The escapement motion is prescribed. Actual impulse, amplitude, run time and fatigue life require hardware tests.
 
 [Build the watch in 3D](https://jmrothberg.github.io/Antikythera/Watch.html#build-1) in **204 steps**, from the bare train bridge to the two strap bars. Jump to the [regulator](https://jmrothberg.github.io/Antikythera/Watch.html#build-28), [astronomical train](https://jmrothberg.github.io/Antikythera/Watch.html#build-104), [crown transmission](https://jmrothberg.github.io/Antikythera/Watch.html#build-136) or [casing](https://jmrothberg.github.io/Antikythera/Watch.html#build-176). Use the entry slider, select a part and choose **Inspect joint** to trace its supports to the case.
 
